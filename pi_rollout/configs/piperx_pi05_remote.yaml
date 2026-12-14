@@ -9,7 +9,7 @@ execution:
   # Model horizon must cover chunk_steps + overlap_steps (+ blending.steps if RTC).
   chunk_steps: 25
   first_chunk_steps: 25
-  async_inference: true
+  async_inference: false
   overlap_steps: 20
 blending:
   method: sigmoid

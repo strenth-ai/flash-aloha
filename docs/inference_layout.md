@@ -1,7 +1,8 @@
 # Inference layout
 
-Training lives in `src/policy`; execution and WebSocket serving live in
-`src/inference`. The operator launcher `scripts/infer.py` (modes `direct`, `remote`, `serve`) executes these modules.
+Pi0.5 execution lives in `pi_rollout/`; its operator commands are documented in
+[pi_rollout/README.md](../pi_rollout/README.md). Shared execution helpers remain in
+`src/inference`. Standalone ACT/Flow training and serving entry points were removed.
 Both live entry points reuse `contracts.standard_capture.capture_observation`.
 Recording persists that observation's exact fields through the shared recorders.
 

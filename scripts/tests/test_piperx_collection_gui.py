@@ -76,11 +76,11 @@ def test_piperx_joint_shm_source_live_stale_and_waiting():
     shm_name = 'test_piperx_gui_joint_shm'
     now = [100.0]
 
-    source = PiperXJointShmSource('can4', 'left', max_age_s=0.2, shm_name=shm_name, clock=lambda: now[0])
+    source = PiperXJointShmSource('can0', 'left', max_age_s=0.2, shm_name=shm_name, clock=lambda: now[0])
     try:
         assert source.poll().status == 'waiting'
 
-        writer = PiperXJointStreamWriter('can4', 'left', name=shm_name)
+        writer = PiperXJointStreamWriter('can0', 'left', name=shm_name)
         try:
             qpos = [0.1, -0.2, 0.3, -0.4, 0.5, -0.6, 0.045]
             qvel = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.0]
@@ -220,7 +220,7 @@ def test_web_gui_serves_urdf_vendor_sse_and_mjpeg_from_shm():
     except FileNotFoundError:
         pass
 
-    writer = PiperXJointStreamWriter('can4', 'left', name=joint_shm_name)
+    writer = PiperXJointStreamWriter('can0', 'left', name=joint_shm_name)
     cam_shm = shared_memory.SharedMemory(name=cam_shm_name, create=True, size=total)
     clock_file = Path('/dev/shm') / f'{cam_shm_name}.clock.json'
     server = None

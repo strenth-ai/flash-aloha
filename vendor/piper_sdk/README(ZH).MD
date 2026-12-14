@@ -210,14 +210,14 @@ piper-can find
 
 ```bash
 Both ethtool and can-utils are installed.
-Interface can4 is connected to USB port 3-1.4:1.0
+Interface can0 is connected to USB port 3-1.4:1.0
 ```
 
 如果有多个，输出类似如下：
 
 ```bash
 Both ethtool and can-utils are installed.
-Interface can4 is connected to USB port 3-1.4:1.0
+Interface can0 is connected to USB port 3-1.4:1.0
 Interface can1 is connected to USB port 3-1.1:1.0
 ```
 
@@ -230,7 +230,7 @@ Interface can1 is connected to USB port 3-1.1:1.0
 ```bash
 Both ethtool and can-utils are installed.
 Interface can_piper is connected to USB port 3-1.4:1.0
-Interface can4 is connected to USB port 3-1.1:1.0
+Interface can0 is connected to USB port 3-1.1:1.0
 ```
 
 如果没有检测到can模块，则只会输出如下：
@@ -260,10 +260,10 @@ piper-can activate -h
 直接执行
 
 ```bash
-piper-can activate can4 1000000
+piper-can activate can0 1000000
 ```
 
-此处`can4`可以改为任意名字，`1000000`为波特率，不可更改
+此处`can0`可以改为任意名字，`1000000`为波特率，不可更改
 
 #### 2.2.2 pc插入多个usb转can模块， 但每次只激活一个can模块
 
@@ -317,7 +317,7 @@ piper-can find
 
 记录下第二个can模块的`USB port`的数值，例如`3-1.1:1.0`
 
-注：**如果未曾激活过，则第一个插入的can模块会默认是can4，第二个为can1，若激活过，名字为之前激活过的名称**
+注：**如果未曾激活过，则第一个插入的can模块会默认是can0，第二个为can1，若激活过，名字为之前激活过的名称**
 
 #### 2.3.2 预定义USB 端口、目标接口名称及其比特率
 
@@ -347,7 +347,7 @@ USB_PORTS["3-1.1:1.0"]="can_right:1000000"
   <summary><h2 style="display:inline">3 简单开始</h2></summary>
   <div>
 
-固件/interface 选择说明：示例中使用 `C_PiperInterface` 的代码为旧版/默认 interface 写法。固件版本 `1.8-8` 及以后需要使用 `C_PiperInterface_V3`，例如 `piper = C_PiperInterface_V3("can4")`。V3 专用行为请参考 [Interface_V3 README](./assets/V3/INTERFACE_V3.MD)。
+固件/interface 选择说明：示例中使用 `C_PiperInterface` 的代码为旧版/默认 interface 写法。固件版本 `1.8-8` 及以后需要使用 `C_PiperInterface_V3`，例如 `piper = C_PiperInterface_V3("can0")`。V3 专用行为请参考 [Interface_V3 README](./assets/V3/INTERFACE_V3.MD)。
 
 从一个最简单的读取机械臂关节角开始
 
@@ -358,7 +358,7 @@ from piper_sdk import *
 
 if __name__ == "__main__":
     # 实例化interface，形参的默认参数如下
-    # can_name(str -> default 'can4'): can port name
+    # can_name(str -> default 'can0'): can port name
     # judge_flag(bool -> default True): 创建该实例时是否开启判断can模块，若使用的是非官方模块，请将其设置False
     # can_auto_init(bool): 创建该实例时是否自动进行初始化来打开can bus，如果设置为False，请在ConnectPort参数中将can_init形参设置为True
     # dh_is_offset([0,1] -> default 0x01): 使用的dh参数是新版dh还是旧版dh，S-V1.6-3以前的为旧版，S-V1.6-3固件及以后的为新版，对应fk的计算
@@ -376,7 +376,7 @@ if __name__ == "__main__":
     #               LogLevel.SILENT
     # log_to_file(bool -> default False):是否打开log写入文件功能，True则打开，默认关闭
     # log_file_path(str -> default False):设定log写入文件的路径，默认在sdk路径下的log文件夹
-    piper = C_PiperInterface(can_name="can4",
+    piper = C_PiperInterface(can_name="can0",
                             judge_flag=False,
                             can_auto_init=True,
                             dh_is_offset=1,
@@ -411,7 +411,7 @@ if __name__ == "__main__":
 import time
 from piper_sdk import *
 if __name__ == "__main__":
-    piper = C_PiperInterface("can4")
+    piper = C_PiperInterface("can0")
     piper.ConnectPort()
     time.sleep(0.03) # 需要时间去读取固件反馈帧，否则会反馈-0x4AF
     print(piper.GetPiperFirmwareVersion())
@@ -426,7 +426,7 @@ if __name__ == "__main__":
 - C_PiperInterface 接口类在实例化时可传入激活的can路由名称，这个名称可以通过`ifconfig`得到
 - 固件版本 `1.8-8` 及以后请使用 `C_PiperInterface_V3`。如果示例中使用的是 `C_PiperInterface`，在 V3 固件/协议下运行时请替换为 `C_PiperInterface_V3`
 - 执行can发送，终端反馈`SendCanMessage(SEND_MESSAGE_FAILED (100017))`，是can模块没有成功连接设备，先检查模块与机械臂的连接状态，然后将机械臂断电后上电，再尝试发送
-- sdk的interface在创建实例后会检测是否激活自带的can模块，如果是其它can设备，可以将第二个形参设定为False，如：`piper = C_PiperInterface_V2("can4",False)`
+- sdk的interface在创建实例后会检测是否激活自带的can模块，如果是其它can设备，可以将第二个形参设定为False，如：`piper = C_PiperInterface_V2("can0",False)`
 - **机械臂的mit协议控制单关节电机为高级功能,使用时需注意,此协议的使用不当会导致机械臂损坏！！！**
 
 ## 联系我们

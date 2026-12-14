@@ -69,7 +69,7 @@ Miscellaneous
   - Documents that V3 IK joint feedback starts after MOVE P mode and an end-pose control command are sent
 - 📃 docs(demo): Adds the V3 MOVE P plus IK-feedback example and separates trigger-and-read guidance from the read-only IK-feedback example
 - 📃 docs(demo): Aligns V2/V3 end-pose zero, initial, and test references for Piper, Piper L, and Piper X; reuses initial-pose definitions in motion demos
-- 📃 docs(demo): Standardizes demo interface construction with explicit `can_name="can4"` and documents manual serial/PCIe CAN-bus creation, including `can_auto_init` and `judge_flag` behavior
+- 📃 docs(demo): Standardizes demo interface construction with explicit `can_name="can0"` and documents manual serial/PCIe CAN-bus creation, including `can_auto_init` and `judge_flag` behavior
 - 📃 docs(protocol): Updates V2/V3 MIT frame bit descriptions, gripper effort wording, installation-position notes, and SDK-side legacy flange limit notes
 - 📃 docs(protocol): Clarifies the firmware-dependent `max_joint_spd` unit and raw range
   - Documents that `max_joint_spd` uses `0.001 rad/s` before V1.5-8, excluding V1.5-8, and `0.01 rad/s` from V1.5-8 onward, including V1.5-8
@@ -363,7 +363,7 @@ Features
 - Initialized `rx_message` to `Message()` type in the `C_STD_CAN` class
 - Modified the location of obtaining the timestamp of the feedback information, from obtaining the current system time from the interface to obtaining the timestamp in the decoding function to increase the accuracy of the data timestamp
 - Added the `piper_param_manager` file, which contains the angle and gripper range limits and applies constraints to feedback and control messages
-  - Use the parameters in the interface to turn on the sdk limit function: `piper = C_PiperInterface_V2("can4", start_sdk_joint_limit=True, start_sdk_gripper_limit=True)`
+  - Use the parameters in the interface to turn on the sdk limit function: `piper = C_PiperInterface_V2("can0", start_sdk_joint_limit=True, start_sdk_gripper_limit=True)`
   - If the feedback or control message exceeds the set limit, the value will be clamped within the boundary value
   - Default limits already exist in the program. To customize the configuration limit range, use the `SetSDKJointLimitParam` and `SetSDKGripperRangeParam` functions to set software constraints
 
@@ -583,7 +583,7 @@ The following sections mainly explain the differences between the 0.1.x-V1 versi
 
 ##### 1.2.1 Interface Features
 
-- Added conditional instantiation for the class. The condition is the `can_name` passed to the interface. For example, in a loop, repeatedly calling `piper = C_PiperInterface(can_name="can4")` will only create one instance. Subsequent instantiations will recognize that an instance with `can_name="can4"` has already been created and will not create a new one.
+- Added conditional instantiation for the class. The condition is the `can_name` passed to the interface. For example, in a loop, repeatedly calling `piper = C_PiperInterface(can_name="can0")` will only create one instance. Subsequent instantiations will recognize that an instance with `can_name="can0"` has already been created and will not create a new one.
 - The class now includes frame rate calculation. You can use the `isOk` function to check if CAN data transmission is normal. A True feedback indicates normal data transmission, while False indicates that the data has been disconnected.
 - Added forward kinematics (FK) calculation. The pose of each joint relative to the base_link is calculated by extending the DH parameters. This can be obtained through the `GetFK` function, which returns the pose of link1 to link6 in a 6*6 list. The last element represents the pose of link6.
 

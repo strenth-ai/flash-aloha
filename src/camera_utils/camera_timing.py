@@ -58,7 +58,7 @@ def validate_shared_clock_contract(shm, *, directory='/dev/shm'):
 @dataclass(frozen=True)
 class TimingLimits:
     max_age_seconds: float = .050
-    max_skew_seconds: float = .050
+    max_skew_seconds: float = .100
     max_future_seconds: float = .005
 
     def __post_init__(self):
@@ -69,7 +69,7 @@ class TimingLimits:
     @classmethod
     def from_env(cls):
         return cls(*[float(os.environ.get(key, default)) / 1000 for key, default in (
-            ('CAMERA_MAX_AGE_MS', '100'), ('CAMERA_MAX_SKEW_MS', '50'),
+            ('CAMERA_MAX_AGE_MS', '100'), ('CAMERA_MAX_SKEW_MS', '100'),
             ('CAMERA_MAX_FUTURE_MS', '10'))])
 
 

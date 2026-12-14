@@ -14,8 +14,7 @@ from camera_utils.camera_settings_contract import normalize_camera_settings, met
 
 CONFIG_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = CONFIG_ROOT.parents[1]
-# Repo-relative start poses: the shared file, and optional per-task
-# files written by scripts/setup/set_up_recording.py --task_name.
+# Repo-relative start poses retained for existing recording and replay configurations.
 SHARED_START_POSITION_PATHS = {'arx': 'calibration/start_position.npz'}
 TASK_START_POSITION_DIR = 'calibration/start_positions'
 

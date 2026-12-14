@@ -1,5 +1,14 @@
 # Hand-guided recording (operator-run)
 
+For PiperX, follow the [collection workflow](../README.md#collect-demonstrations):
+start the RealSense camera server and optional joint stream, then run
+`python scripts/run.py collect piperx_single`. Press `s` to start/end a take,
+`d` to delete the last saved take, and Ctrl+C to exit.
+
+The remaining sections describe the retained ARX recorder and replay support.
+
+## ARX recording compatibility
+
 ```bash
 bash scripts/cameras/camera_servers_tmux.sh start left overhead
 uv run scripts/record.py single --task_name single_arm
@@ -10,15 +19,15 @@ Start the camera server only if it is not already running. The recorder is
 ARX L5 arms. Takes are started and stopped with the `1` key or the left pedal
 only.
 
-In **motion mode**, the recorder moves to the task's start pose (see
-[saved start poses](arm_bringup.md#saving-start-poses)), including the saved
+In **motion mode**, the recorder moves to the task's existing start pose,
+including the saved
 gripper value, and holds all six joints and the gripper with the collection
 tracking gains. Each take reloads the start-pose file and prints its gripper
 target. Add `--no-start-position` to hold the arm where it is instead of moving.
 Press `1` to enter **recording mode**: the arms and grippers go passive
 (kp = kd = 0 with the SDK's gravity and friction feedforward; friction
-feedforward is off whenever the arm holds, moves or replays). The start-pose setup
-tool and DAgger corrections during inference follow the same rule: friction
+feedforward is off whenever the arm holds, moves or replays). DAgger
+corrections during inference follow the same rule: friction
 feedforward is on only while the operator is moving the arm or gripper by hand. Move the arm by
 hand and press `1` to stop early (otherwise the task duration ends the take).
 The recorder returns to motion mode, holding the measured arm and gripper pose

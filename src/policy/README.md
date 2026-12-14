@@ -1,11 +1,10 @@
-# Policies and training
+# Shared policy dependencies
 
-`act.py` contains `ACTPolicy`, a decoder-only ACT and the default policy.
-`policy.py` contains `LeRobotFlowPolicy` (Flow matching on the LeRobot U-Net and
-visual backbone). `model_util.py` accepts `ACT` and `Flow`. Both support
-optional training-time RTC prefix conditioning.
+The standalone ACT/Flow trainer has been removed. Retained modules support the
+shared inference code and offline episode previews imported by the PiperX workflow.
+`training_utils.py` includes frame preparation used by the masking tuner.
+Image transforms reuse `contracts/standard_image_processing.py`; episode readers
+preserve saved frame references, timestamps, and continuity boundaries.
 
-Train with `scripts/policy/imitate_episodes_train.py --training-config single_arm_act`
-(or `bimanual_act`, or a `*_flow` recipe). Image transforms reuse
-`contracts/standard_image_processing.py`. Raw data readers preserve saved
-references, timestamps and continuity boundaries.
+For PiperX dataset conversion and masking, use `pi_training/examples/piperx/`.
+For Pi0.5 execution, see [`pi_rollout/README.md`](../../pi_rollout/README.md).

@@ -18,6 +18,7 @@ from pi_rollout.smoothing import (
     TemporalAggregator,
     blend_actions,
     blend_rtc_boundary,
+    bridge_from_command,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -62,6 +63,25 @@ def test_blend_rtc_boundary_rejects_short_previous_plan():
     new_chunk = np.ones((1, 20, 7), dtype=np.float32)
     with pytest.raises(ValueError, match="previous plan has only"):
         blend_rtc_boundary(prev_plan, new_chunk, prev_next_index=10, boundary=8, steps=5)
+
+
+@pytest.mark.parametrize("method", ["linear", "exponential", "sigmoid"])
+def test_command_bridge_preserves_aligned_ramp_and_bounds_gripper(method):
+    # A coherent trajectory needs no correction, including all seven outputs.
+    incoming = np.broadcast_to(np.arange(10, 35)[None, :, None], (1, 25, 7)).astype(np.float32)
+    actual = bridge_from_command(incoming, np.full(7, 9), np.full(7, 8), steps=5, interp_type=method)
+    np.testing.assert_allclose(actual, incoming)
+
+    # A fast prior closing velocity must not extrapolate through zero or away
+    # from a new opening target. Conversely, opening must not overshoot closing.
+    for last_width, previous_width, target_width in [(.001, .07, .04), (.06, 0, .01)]:
+        target = np.full((1, 25, 7), target_width, dtype=np.float32)
+        result = bridge_from_command(target, np.full(7, last_width), np.full(7, previous_width),
+                                     steps=5, interp_type=method)
+        np.testing.assert_allclose(result[0, 0], last_width)
+        np.testing.assert_allclose(result[:, 4:], target[:, 4:])
+        assert np.all(result >= min(last_width, target_width) - 1e-7)
+        assert np.all(result <= max(last_width, target_width) + 1e-7)
 
 
 def test_temporal_aggregator_exponential_weights_and_wraparound():
@@ -224,6 +244,236 @@ def test_smoothed_session_async_worker_blends_on_handoff():
         assert session.queries >= 2
     finally:
         session.close()
+
+
+@pytest.mark.parametrize("execution,overlap", [(25, 25), (25, 20), (30, 20)])
+@pytest.mark.parametrize("blending", ["none", "sigmoid"])
+@pytest.mark.parametrize("slow_response", [False, True])
+def test_async_ramp_alignment_across_handoffs_and_holds(
+    monkeypatch, execution, overlap, blending, slow_response,
+):
+    from inference import policy_chunks
+    from inference.policy_transport import TimingStats
+    ticks, deadlines = [0], []
+    response_steps = 30 if slow_response else overlap - 1
+
+    class Worker:
+        def __init__(self, **kwargs):
+            self.request = None
+            deadlines.append(kwargs['max_delay_s'])
+
+        def start(self):
+            pass
+
+        def stop(self, **kwargs):
+            pass
+
+        def reset(self):
+            self.request = None
+
+        def has_work_pending(self):
+            return self.request is not None
+
+        def raise_if_failed(self):
+            pass
+
+        def submit(self, **request):
+            request['sent_tick'] = ticks[0]
+            self.request = request
+            return True
+
+        def poll_result(self):
+            request = self.request
+            if request is None:
+                return None
+            if request['query_index'] and ticks[0] - request['sent_tick'] < response_steps:
+                return None
+            self.request = None
+            # Each prediction describes the next 50 time-aligned joint/gripper targets.
+            ramp = request['qpos'][0] + np.arange(50, dtype=np.float32)
+            actions = np.broadcast_to(ramp[None, :, None], (1, 50, 7)).copy()
+            return dict(request, action_chunk=actions, query_timing={}, latency_s=response_steps / 60)
+
+    monkeypatch.setattr(policy_chunks, 'AsyncOpenPIQueryWorker', Worker)
+    args = SimpleNamespace(async_inference=True, fps=60, query_frequency=execution,
+                           async_prefetch_steps=overlap, rtc=False,
+                           inference_timeout_ms=667 if slow_response else None)
+    runtime = SimpleNamespace(args=args, client=None, query=lambda: None, horizon=50,
+                              timing=TimingStats(enabled=False, interval=1), rtc_metadata=lambda prefix: {})
+    session = SmoothedPolicySession(runtime, blending_method=blending)
+    outputs, holds = [], 0
+    try:
+        for tick in range(500):
+            ticks[0] = tick
+            action = session.tick(lambda: SimpleNamespace(images={}, qpos=np.full(7, session.step)), '')
+            if action is not None:
+                outputs.append(action[0])
+                session.committed(action[0])
+            elif outputs:
+                holds += 1
+            if len(outputs) == 200:
+                break
+    finally:
+        session.close()
+    expected = np.broadcast_to(np.arange(200)[:, None], (200, 7))
+    if slow_response and blending != 'none' and execution + overlap == 50:
+        # A timed hold means resuming from rest, rather than extrapolating the
+        # pre-hold velocity. Only the five-action bridge differs from the ramp;
+        # its indices still catch up without moving backward or skipping ahead.
+        untouched = np.ones(200, dtype=bool)
+        for boundary in range(2 * execution, 200 - 4, execution):
+            untouched[boundary:boundary + 5] = False
+            np.testing.assert_allclose(outputs[boundary], boundary - 1, atol=1e-5)
+            np.testing.assert_allclose(outputs[boundary + 4], boundary + 4, atol=1e-5)
+        np.testing.assert_allclose(np.asarray(outputs)[untouched], expected[untouched], atol=1e-5)
+        assert np.all(np.diff(outputs, axis=0) >= -1e-5)
+    else:
+        np.testing.assert_allclose(outputs, expected, atol=1e-5)
+    assert deadlines == [0.667 if slow_response else overlap / 60]
+    assert bool(holds) is slow_response
+
+
+@pytest.mark.parametrize("slow_response", [False, True])
+def test_async_bridges_three_later_disagreeing_handoffs(monkeypatch, slow_response):
+    from inference import policy_chunks
+    from inference.policy_transport import TimingStats
+
+    ticks = [0]
+    response_steps = 30 if slow_response else 24
+    levels = [.01, .05, .02, .06, .03, .04]
+
+    class Worker:
+        def __init__(self, **kwargs):
+            self.request = None
+
+        def start(self):
+            pass
+
+        def stop(self, **kwargs):
+            pass
+
+        def reset(self):
+            self.request = None
+
+        def has_work_pending(self):
+            return self.request is not None
+
+        def raise_if_failed(self):
+            pass
+
+        def submit(self, **request):
+            self.request = dict(request, sent_tick=ticks[0])
+
+        def poll_result(self):
+            request = self.request
+            if request is None or ticks[0] - request['sent_tick'] < response_steps:
+                return None
+            self.request = None
+            target = np.full((1, 50, 7), levels[request['query_index']], dtype=np.float32)
+            return dict(request, action_chunk=target, query_timing={}, latency_s=response_steps / 60)
+
+    monkeypatch.setattr(policy_chunks, 'AsyncOpenPIQueryWorker', Worker)
+    args = SimpleNamespace(async_inference=True, fps=60, query_frequency=25,
+                           async_prefetch_steps=25, rtc=False, inference_timeout_ms=667)
+    runtime = SimpleNamespace(args=args, client=None, query=lambda: None, horizon=50,
+                              timing=TimingStats(enabled=False, interval=1), rtc_metadata=lambda prefix: {})
+    session = SmoothedPolicySession(runtime, blending_method='sigmoid', mixing_steps=5)
+    outputs = []
+    holds = 0
+    try:
+        for tick in range(400):
+            ticks[0] = tick
+            action = session.tick(lambda: SimpleNamespace(images={}, qpos=np.zeros(7)), '')
+            if action is not None:
+                outputs.append(action[0].copy())
+                session.committed(action[0])
+            elif outputs:
+                holds += 1
+            if len(outputs) == 125:
+                break
+        assert len(outputs) == 125
+        outputs = np.asarray(outputs)
+        # The first handoff has a genuine old future crossfade. Each of the
+        # next THREE handoffs has no future reserve and needs a command bridge.
+        for boundary, old, new in [(50, .05, .02), (75, .02, .06), (100, .06, .03)]:
+            window = outputs[boundary:boundary + 5]
+            np.testing.assert_allclose(window[0], old)
+            np.testing.assert_allclose(window[-1], new)
+            assert np.all((window[1:-1] > min(old, new)) & (window[1:-1] < max(old, new)))
+            assert np.all(np.diff(window, axis=0) * np.sign(new - old) >= -1e-7)
+        assert bool(holds) is slow_response
+        session.reset()
+        assert session.prev_action is None and session.prev_prev_action is None
+    finally:
+        session.close()
+
+
+def test_inference_hold_discards_command_velocity(monkeypatch):
+    from inference import policy_chunks
+    from inference.policy_transport import TimingStats
+
+    class Worker:
+        def __init__(self, **kwargs):
+            pass
+
+        def start(self):
+            pass
+
+        def stop(self, **kwargs):
+            pass
+
+        def reset(self):
+            pass
+
+        def has_work_pending(self):
+            return True
+
+        def raise_if_failed(self):
+            pass
+
+        def poll_result(self):
+            return None
+
+    monkeypatch.setattr(policy_chunks, 'AsyncOpenPIQueryWorker', Worker)
+    args = SimpleNamespace(async_inference=True, fps=60, query_frequency=25,
+                           async_prefetch_steps=25, rtc=False, inference_timeout_ms=667)
+    runtime = SimpleNamespace(args=args, client=None, query=lambda: None, horizon=50,
+                              timing=TimingStats(enabled=False, interval=1))
+    session = SmoothedPolicySession(runtime, mixing_steps=5)
+    try:
+        session.actions = session.full_actions = np.full((1, 25, 7), .03, dtype=np.float32)
+        session.step = session.chunk_step = 25
+        session.prev_action = np.full(7, .03, dtype=np.float32)
+        session.prev_prev_action = np.full(7, .02, dtype=np.float32)
+        assert session.tick(lambda: pytest.fail('Unexpected observation during hold'), '') is None
+        assert session.prev_prev_action is None
+        target = np.full((1, 25, 7), .06, dtype=np.float32)
+        bridged = session._merge_with_blending(target, 0, 25)
+        np.testing.assert_allclose(bridged[0, 0], .03)
+        np.testing.assert_allclose(bridged[0, 4], .06)
+    finally:
+        session.close()
+
+
+def test_async_rejects_execution_window_shorter_than_overlap():
+    from inference.policy_transport import TimingStats
+
+    args = SimpleNamespace(async_inference=True, fps=60, query_frequency=10,
+                           async_prefetch_steps=40, rtc=False)
+    runtime = SimpleNamespace(args=args, horizon=50, client=None, query=lambda: None,
+                              timing=TimingStats(enabled=False, interval=1))
+    with pytest.raises(ValueError, match="execution window.*overlap"):
+        SmoothedPolicySession(runtime)
+
+
+def test_exhausted_chunk_raises_instead_of_repeating_last_target():
+    from inference.policy_chunks import InferenceDelayExceeded, select_action_from_openpi_chunk
+
+    actions = np.broadcast_to(np.arange(10)[None, :, None], (1, 10, 7)).copy()
+    np.testing.assert_array_equal(select_action_from_openpi_chunk(
+        all_actions=actions, elapsed_from_chunk_update=9, chunk_start_index=0), np.full((1, 7), 9))
+    with pytest.raises(InferenceDelayExceeded, match="exhausted"):
+        select_action_from_openpi_chunk(all_actions=actions, elapsed_from_chunk_update=10, chunk_start_index=0)
 
 
 def test_smoothed_session_applies_masker_without_mutating_observation():

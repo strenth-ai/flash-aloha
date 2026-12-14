@@ -182,19 +182,3 @@ def test_native_inference_rejects_mismatch_before_any_hardware_setup(params):
     exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), 'exec'), namespace)
     with pytest.raises(ValueError, match='camera settings mismatch'):
         namespace['eval_bc']({'camera_settings': expected}, 'unused')
-
-
-def test_checkpoint_server_metadata_reaches_remote_inference_check(params):
-    import torch
-    from test_policy_server import make_config, make_stats, DummyPolicy
-    from inference.serve_policy import LocalPolicyServer
-    from inference.inference_remote import validate_policy_metadata
-    config = make_config()
-    expected = contract.snapshot_camera_settings(['video_overhead'])
-    config['camera_settings'] = expected
-    server = LocalPolicyServer(policy=DummyPolicy(), stats=make_stats(), config=config,
-        ckpt_path='unused', host='127.0.0.1', port=8000, device=torch.device('cpu'), use_fill_in=False)
-    assert server.metadata['camera_settings'] == expected
-    tuned(params, exposure=200)
-    with pytest.raises(ValueError, match='camera settings mismatch'):
-        validate_policy_metadata(server.metadata)

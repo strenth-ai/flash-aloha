@@ -1,0 +1,35 @@
+{
+  "actions": 900,
+  "first_step": 0,
+  "last_step": 899,
+  "inference_wait_messages": 23,
+  "tracebacks": 0,
+  "normal_persistent_menu_after_last_action": true,
+  "evidence_steps": [
+    {
+      "step": 850,
+      "command_m": 0.0637,
+      "measured_m": 0.0646
+    },
+    {
+      "step": 874,
+      "command_m": 0.0287,
+      "measured_m": 0.0344
+    },
+    {
+      "step": 875,
+      "command_m": 0.0287,
+      "measured_m": 0.034
+    },
+    {
+      "step": 879,
+      "command_m": 0.0612,
+      "measured_m": 0.0371
+    },
+    {
+      "step": 899,
+      "command_m": 0.0332,
+      "measured_m": 0.0361
+    }
+  ]
+}

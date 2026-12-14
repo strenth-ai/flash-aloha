@@ -8,7 +8,7 @@ robot:
   type: arx
   arms:
     left:
-      can_interface: can4
+      can_interface: can0
     right:
       can_interface: can1
 cameras:

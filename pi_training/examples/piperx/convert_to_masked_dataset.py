@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Copy a local PiperX LeRobot dataset with calibrated masks applied to its videos.
 
-Run from ``pi_training``:
-    uv run examples/piperx/convert_to_masked_dataset.py \
+Run from the repository root in the shared environment:
+    uv run python pi_training/examples/piperx/convert_to_masked_dataset.py \
         --source-dir /path/to/lerobot/dataset \
         --repo-id <namespace>/piperx-single-masked \
         --masking-strategy end_effector
@@ -14,15 +14,16 @@ The default mask is ``calibration/masking/piperx/masking.tuned.yaml``.
 from __future__ import annotations
 
 from copy import deepcopy
+import argparse
 import json
 from pathlib import Path
 import sys
 
-from lerobot.common.constants import HF_LEROBOT_HOME
-from lerobot.common.datasets.lerobot_dataset import LeRobotDataset
+from lerobot.configs import RGBEncoderConfig
+from lerobot.utils.constants import HF_LEROBOT_HOME
+from lerobot.datasets.lerobot_dataset import LeRobotDataset
 import numpy as np
 import torch
-import tyro
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _SOURCE_ROOT = _REPO_ROOT / "src"
@@ -33,6 +34,7 @@ for import_root in (_SOURCE_ROOT, _KDL_PARSER_ROOT):
         sys.path.insert(0, str(import_root))
 
 from utils.masking import Masker  # noqa: E402
+from data_processing.lerobot_export import save_episode_with_timestamps  # noqa: E402
 
 IMAGE_WRITER_THREADS = 4
 MAX_TIMESTEP_ERROR_FRACTION = 0.5
@@ -110,13 +112,10 @@ def _video_frame_hwc(frame, feature: dict, key: str) -> np.ndarray:
 
 
 def _episode_rows(dataset: LeRobotDataset):
-    episodes = sorted(dataset.meta.episodes.items())
-    starts = dataset.episode_data_index["from"].tolist()
-    ends = dataset.episode_data_index["to"].tolist()
-    if len(episodes) != len(starts) or len(episodes) != len(ends):
-        raise ValueError("LeRobot episode metadata and data index disagree")
-    for position, (episode_index, episode_metadata) in enumerate(episodes):
-        start, end = starts[position], ends[position]
+    for episode_metadata in dataset.meta.episodes:
+        episode_index = episode_metadata["episode_index"]
+        start = episode_metadata["dataset_from_index"]
+        end = episode_metadata["dataset_to_index"]
         expected_length = episode_metadata["length"]
         if end - start != expected_length:
             raise ValueError(f"Episode {episode_index}: metadata length does not match its data rows")
@@ -138,6 +137,8 @@ def main(
         raise FileNotFoundError(f"LeRobot metadata not found under source directory: {source_dir}")
     with info_path.open(encoding="utf-8") as stream:
         source_info = json.load(stream)
+    if source_info.get("codebase_version") != "v3.0":
+        raise ValueError("Masking requires a LeRobot v3.0 dataset; migrate a separate copy of older data first")
     fps = source_info.get("fps")
     if type(fps) is not int or fps <= 0:
         raise ValueError(f"{info_path}: expected a positive integer FPS, got {fps!r}")
@@ -163,11 +164,13 @@ def main(
         root=source_dir,
         tolerance_s=tolerance_s,
         download_videos=False,
+        video_backend="pyav",
+        return_uint8=True,
     )
     camera_features = _camera_features(source, masker)
     missing_videos = [
         source.root / source.meta.get_video_file_path(episode_index, key)
-        for episode_index in source.meta.episodes
+        for episode_index, _ in _episode_rows(source)
         for key in source.meta.video_keys
         if not (source.root / source.meta.get_video_file_path(episode_index, key)).is_file()
     ]
@@ -198,14 +201,16 @@ def main(
         use_videos=True,
         tolerance_s=source.tolerance_s,
         image_writer_threads=IMAGE_WRITER_THREADS,
-        video_backend=source.video_backend,
+        video_backend="pyav",
+        rgb_encoder=RGBEncoderConfig(vcodec="h264", crf=23),
     )
-    dataset.meta.info["tolerance_s"] = dataset.tolerance_s
+    dataset.meta.info.tolerance_s = dataset.tolerance_s
 
     try:
         special_features = _DATASET_INDEX_FEATURES | {"timestamp"} | set(source.meta.camera_keys)
         for episode_index, row_indices in _episode_rows(source):
             print(f"Masking episode {episode_index} ...", flush=True)
+            timestamps = []
             for row_index in row_indices:
                 # LeRobot performs its normal timestamp/tolerance validation while decoding.
                 item = source[row_index]
@@ -222,9 +227,9 @@ def main(
                 masked_images, _ = masker.mask(images, state)
 
                 frame = {
-                    "timestamp": np.asarray([float(_numpy(item["timestamp"]).reshape(-1)[0])], dtype=np.float32),
                     "task": item["task"],
                 }
+                timestamps.append(float(_numpy(item["timestamp"]).reshape(-1)[0]))
                 for key in source.features:
                     if key not in special_features:
                         frame[key] = _numpy(item[key])
@@ -232,15 +237,18 @@ def main(
                     frame[key] = masked_images[camera_name]
                 dataset.add_frame(frame)
 
-            dataset.episode_buffer["timestamp"] = [
-                float(_numpy(value).reshape(-1)[0]) for value in dataset.episode_buffer["timestamp"]
-            ]
-            dataset.save_episode()
+            save_episode_with_timestamps(dataset, timestamps)
         print(f"Saved {dataset.num_episodes} masked episode(s) locally to {output_path}")
         print("No data was uploaded.")
     finally:
-        dataset.stop_image_writer()
+        dataset.finalize()
 
 
 if __name__ == "__main__":
-    tyro.cli(main)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-dir", type=Path, required=True)
+    parser.add_argument("--repo-id", required=True)
+    parser.add_argument("--masking-strategy", required=True)
+    parser.add_argument("--masking-config", type=Path, default=_PIPERX_MASKING_CONFIG)
+    parser.add_argument("--dry-run", action="store_true")
+    main(**vars(parser.parse_args()))

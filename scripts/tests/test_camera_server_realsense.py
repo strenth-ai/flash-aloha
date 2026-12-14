@@ -54,11 +54,11 @@ def test_config_refuses_a_missing_serial(tmp_path):
 
 def test_config_allows_wrist_only_subset(tmp_path):
     path = tmp_path / 'cam_config.yaml'
-    path.write_text('cameras:\n  wrist: "260422274698"\nfps: 30\n')
+    path.write_text('cameras:\n  wrist: "260422272463"\nfps: 30\n')
     specs, fps = load_cam_config(path)
-    assert specs == [{'role': 'wrist', 'serial': '260422274698', 'stream': 'left'}]
+    assert specs == [{'role': 'wrist', 'serial': '260422272463', 'stream': 'left'}]
     assert fps == 30
-    assert serial_for_camera('video_left', path) == ('260422274698', 30)
+    assert serial_for_camera('video_left', path) == ('260422272463', 30)
     with pytest.raises(ValueError, match='video_overhead'):
         serial_for_camera('video_overhead', path)
 

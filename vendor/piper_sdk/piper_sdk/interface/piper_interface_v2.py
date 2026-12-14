@@ -355,7 +355,7 @@ class C_PiperInterface_V2():
     _lock = threading.Lock()
 
     def __new__(cls,
-                can_name:str="can4",
+                can_name:str="can0",
                 judge_flag=True,
                 can_auto_init=True,
                 # reconnect_after_disconnection:bool = False,
@@ -383,7 +383,7 @@ class C_PiperInterface_V2():
         cls._JOINT_INDEX_LIST = [i for i in range(1, cls._JOINT_NUMS + 1)] + [255]
 
     def __init__(self,
-                can_name:str="can4",
+                can_name:str="can0",
                 judge_flag=True,
                 can_auto_init=True,
                 # reconnect_after_disconnection:bool = False,
@@ -583,7 +583,7 @@ class C_PiperInterface_V2():
         self._tx_local.msg = value
 
     @classmethod
-    def get_instance(cls, can_name="can4", judge_flag=True, can_auto_init=True):
+    def get_instance(cls, can_name="can0", judge_flag=True, can_auto_init=True):
         '''Get a class instance object
 
         Returns:
@@ -659,6 +659,9 @@ class C_PiperInterface_V2():
         with self._lock:
             if self._connected:
                 return
+            if any(worker is not None and worker.is_alive()
+                   for worker in (self._can_deal_th, self._can_monitor_th)):
+                raise RuntimeError("Previous CAN workers are still stopping; retry after disconnect completes")
             self._connected = True
             self._read_can_stop_event.clear()
             self._can_monitor_stop_event.clear()  # 允许线程运行
@@ -735,7 +738,7 @@ class C_PiperInterface_V2():
 
     def DisconnectPort(self, thread_timeout=0.1):
         '''
-        Disconnect the port without blocking the main thread
+        Close the port and wait up to thread_timeout for each CAN worker.
 
         Args:
             thread_timeout(float): Same as threading.Thread.join(timeout=thread_timeout)
@@ -745,22 +748,16 @@ class C_PiperInterface_V2():
                 return
             self._connected = False
             self._read_can_stop_event.set()
-
-        if hasattr(self, 'can_deal_th') and self._can_deal_th.is_alive():
-            self._can_deal_th.join(timeout=thread_timeout)  # 加入超时，避免无限阻塞
-            if self._can_deal_th.is_alive():
-                self.logger.warning("[DisconnectPort] The [ReadCan] thread failed to exit within the timeout period")
-
-        # if hasattr(self, 'can_monitor_th') and self._can_monitor_th.is_alive():
-        #     self._can_monitor_th.join(timeout=thread_timeout)
-        #     if self._can_monitor_th.is_alive():
-        #         self.logger.warning("The CanMonitor thread failed to exit within the timeout period")
-
-        try:
-            self._arm_can.Close()  # 关闭 CAN 端口
+            self._can_monitor_stop_event.set()
+            # Close before joining to release recv(); finish old workers before
+            # ConnectPort can clear their stop events on this cached instance.
+            self._arm_can.Close()
+            for worker in (self._can_deal_th, self._can_monitor_th):
+                if worker is not None and worker is not threading.current_thread():
+                    worker.join(timeout=thread_timeout)
+                    if worker.is_alive():
+                        raise TimeoutError("CAN worker did not stop before disconnect completed")
             self.logger.info("[DisconnectPort] CAN port is closed")
-        except Exception as e:
-            self.logger.error("[DisconnectPort] 'An exception occurred while closing the CAN port: %s'", e)
 
     def PiperInit(self):
         '''

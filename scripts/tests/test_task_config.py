@@ -55,12 +55,12 @@ def test_arm_override_preserves_other_arm():
     task = load_task_config(TASK_FIXTURES / 'arx_bimanual.yaml',
                             overrides={'robot': {'arms': {'right': {'can_interface': 'can7'}}}})
     assert task.as_dict()['robot']['arms'] == {
-        'left': {'can_interface': 'can4'}, 'right': {'can_interface': 'can7'}}
+        'left': {'can_interface': 'can0'}, 'right': {'can_interface': 'can7'}}
 
 
-def test_camera_less_left_task_is_the_left_arm_on_can4():
+def test_camera_less_left_task_is_the_left_arm_on_can0():
     task = load_task_config(TASK_FIXTURES / 'arx_left_no_camera.yaml')
-    assert task.as_dict()['robot']['arms']['left']['can_interface'] == 'can4'
+    assert task.as_dict()['robot']['arms']['left']['can_interface'] == 'can0'
     assert task.as_dict()['cameras']['names'] == []
     with pytest.raises(ValueError, match='Unknown robot.type'):
         load_task_config(TASK_FIXTURES / 'arx_left_no_camera.yaml', overrides={'robot': {'type': 'other'}})
@@ -138,7 +138,7 @@ def test_catalog_exposes_validated_task_configs():
         else:
             assert arms == {
                 side: {'can_interface': old.get('can_interface_' + side, default)}
-                for side, default in (('left', 'can4'), ('right', 'can1'))}
+                for side, default in (('left', 'can0'), ('right', 'can1'))}
 
 
 def test_nominal_rate_agreement_does_not_reject_measurement_jitter(tmp_path):

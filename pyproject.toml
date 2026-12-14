@@ -1,38 +1,44 @@
 [project]
 name = "flash_aloha"
 version = "0.1.0"
-description = "Flash ALOHA capture, recording, ACT/Flow training and inference"
+description = "PiperX collection, LeRobot dataset masking and Pi0.5 rollout"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "John Yao" }]
-requires-python = ">=3.10"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "av>=15.1.0",
     "evdev>=1.9.3; sys_platform == 'linux'",
     "getkey>=0.6.5",
     "ipython>=8.37.0",
-    "lerobot==0.4.4",
+    "lerobot[dataset,pi]==0.7.1",
     "matplotlib>=3.10.6",
     "msgpack>=1.0.5",
-    "opencv-python>=4.11.0.86",
+    "opencv-python==4.13.0.92",
     "python-can>=3.3.4",
+    "pyrealsense2==2.59.1.11053",
     "pyyaml>=6.0.2",
     "robotmq==0.1.15",
     "scipy>=1.15.3",
-    "torch==2.7.1",
-    "torchvision==0.22.1",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
     "tqdm>=4.67.1",
-    "transformers>=4.50.3,<4.52.0",
+    "transformers==5.22.2",
     "urdf-parser-py>=0.0.4",
     "wandb>=0.20.1",
     "websockets>=14.0",
     "zarr>=2.18.3,<3",
-    "numpy>=1.26",
-    "rerun-sdk==0.26.2",
+    "numpy==2.2.6",
+    "rerun-sdk==0.33.1",
 ]
 
 [tool.uv]
+# GUI OpenCV supplies cv2 for collection and mask calibration as well as datasets.
 exclude-dependencies = ["opencv-python-headless"]
+
+[tool.uv.sources]
+# Match the editable LeRobot checkout used by lerobot_env2, including local fixes.
+lerobot = { path = "../lerobot2dir", editable = true }
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
@@ -51,4 +57,4 @@ config = ["*.yaml", "tasks/*.yaml", "training/*.yaml", "inference/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["scripts/tests"]
-pythonpath = ["src", "scripts/tests"]
+pythonpath = ["src", "src/kdl_parser/kdl_parser_py", "scripts/tests"]

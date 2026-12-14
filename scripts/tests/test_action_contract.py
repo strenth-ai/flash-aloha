@@ -164,17 +164,13 @@ def test_relative_dataset_rejected_by_statistics_and_samples(tmp_path):
                                       np.array([0]), lengths, 3, 'Flow', observation_name=['qpos'])
 
 
-def test_relative_checkpoint_rejected_before_model_loading_and_serving():
+def test_relative_checkpoint_rejected_before_model_loading_and_remote_inference():
     import torch
     from inference import inference_direct
     from inference import inference_remote
-    from inference.serve_policy import LocalPolicyServer
     config = {'policy_config': {'action_command_style': 'relative_chunk_delta'}}
     with pytest.raises(ValueError, match='Only absolute'):
         inference_direct.load_policy_and_stats(config, 'nonexistent.ckpt')
-    with pytest.raises(ValueError, match='Only absolute'):
-        LocalPolicyServer(policy=None, stats={}, config=config, ckpt_path='synthetic',
-                          host='unused', port=0, device=torch.device('cpu'), use_fill_in=False)
     with pytest.raises(ValueError, match='Only absolute'):
         inference_remote.validate_policy_metadata(config)
 
@@ -192,5 +188,3 @@ def test_relative_recording_payload_rejected_before_write(tmp_path):
     with pytest.raises(ValueError, match='Only absolute'):
         publish_episode(output, [(source, [0, 1])], metadata={'action_command_style': 'relative_chunk_delta'})
     assert not output.exists()
-
-

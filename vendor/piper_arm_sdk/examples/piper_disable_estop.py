@@ -11,7 +11,7 @@ try:
             break
         time.sleep(0.1)
     else:
-        raise TimeoutError("No arm status feedback on can4")
+        raise TimeoutError("No arm status feedback on can0")
 
     status = feedback.arm_status
     if status.arm_status.value == 0x01:

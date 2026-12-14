@@ -7,6 +7,7 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
+import threading
 import time
 from types import SimpleNamespace
 
@@ -201,11 +202,12 @@ def test_cache_advances_while_consumer_gil_is_blocked(tmp_path, width, height):
         sources.close()
 
 
-def test_stopped_camera_fails_closed_while_other_readers_advance(cache, sources):
+def test_stopped_camera_fails_closed_while_other_readers_advance(cache, sources, monkeypatch):
+    monkeypatch.setenv('CAMERA_MAX_AGE_MS', '100')
     names = list(cache.specs)
     before = cache.snapshot(names)[1]
     sources.flags(frozen=['video_left'])
-    time.sleep(.09)
+    time.sleep(.14)
     with pytest.raises(CameraTimingError, match='video_left: frame age'):
         cache.snapshot(names)
     after = cache.snapshot(['video_right'])[1]
@@ -231,14 +233,62 @@ def test_failed_camera_addition_does_not_disturb_existing_leases(cache, tmp_path
     assert cache.snapshot(['video_right'])[1]['cameras']['video_right']
 
 
-def test_skew_is_rejected_without_relaxing_age(cache, sources, monkeypatch):
+def test_skew_uses_retained_frames_without_relaxing_age(cache, sources, monkeypatch):
     monkeypatch.setenv('CAMERA_MAX_SKEW_MS', '10')
     sources.flags(frozen=['video_right'])
     time.sleep(.04)
     sources.flags(delay={'video_right': .025})
     time.sleep(.03)
-    with pytest.raises(CameraTimingError, match='spread'):
-        cache.snapshot(list(cache.specs))
+    images, observation = cache.snapshot(list(cache.specs), copy_images=True)
+    stamps = [ref['capture_timestamp'] for ref in observation['cameras'].values()]
+    assert max(stamps) - min(stamps) <= .010
+    for name, ref in observation['cameras'].items():
+        assert np.all(images[name] == ref['frame_number'] % 251)
+
+
+@pytest.mark.parametrize('lag,history,valid', [
+    (.070, True, True),   # Latest pair is 56.2 ms apart; a retained pair is 40 ms apart.
+    (.070, False, False), # No aligned frame retained.
+    (.150, True, False),  # An aligned pair cannot hide a stale camera.
+])
+def test_snapshot_alignment_preserves_pixels_and_timing_limits(tmp_path, monkeypatch, lag, history, valid):
+    monkeypatch.setenv('CAMERA_MAX_AGE_MS', '100')
+    monkeypatch.setenv('CAMERA_MAX_SKEW_MS', '50')
+    now = time.monotonic()
+    cache = native.RobotMQCameraCache.__new__(native.RobotMQCameraCache)
+    cache.lock = threading.RLock()
+    cache.rings = {name: native.ImageRing(tmp_path / name, native.CameraSpec(name, '', 2, 2), create=True)
+                   for name in ('wrist', 'top')}
+    try:
+        packets = {'wrist': cache.rings['wrist'].write(bytes([1])*12, 1, now-lag)}
+        if history:
+            cache.rings['top'].write(bytes([2])*12, 2, now-lag+.040)
+        packets['top'] = cache.rings['top'].write(bytes([3])*12, 3, now-.0138)
+        cache._bundle = lambda names: (packets, now)
+        if not valid:
+            with pytest.raises(CameraTimingError, match='frame age' if lag > .1 else 'spread'):
+                cache.snapshot(list(packets))
+            return
+        images, observation = cache.snapshot(list(packets), copy_images=True)
+        assert observation['cameras']['top']['frame_number'] == 2
+        assert observation['cameras']['top']['capture_timestamp'] == now-lag+.040
+        assert np.all(images['top'] == 2) and np.all(images['wrist'] == 1)
+        # Repeating a snapshot must keep the same selected references.
+        assert cache.snapshot(list(packets))[1] == observation
+    finally:
+        for ring in cache.rings.values():
+            ring.close()
+
+
+def test_alignment_never_selects_a_frame_newer_than_the_published_bundle(tmp_path):
+    spec = native.CameraSpec('test', '', 2, 2)
+    ring = native.ImageRing(tmp_path / 'ring', spec, create=True)
+    try:
+        published = ring.write(bytes([1])*12, 1, 100.)
+        ring.write(bytes([2])*12, 2, 101.)
+        assert ring.reference_before(published, 102.) == published
+    finally:
+        ring.close()
 
 
 def test_helper_failure_is_reported_even_if_its_last_frame_is_fresh(cache):

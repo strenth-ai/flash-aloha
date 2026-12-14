@@ -5,7 +5,7 @@ import time
 from piper_sdk import *
 
 if __name__ == "__main__":
-    piper = C_PiperInterface_V3(can_name="can4")
+    piper = C_PiperInterface_V3(can_name="can0")
     piper.ConnectPort()
     while( not piper.EnablePiper()):
         time.sleep(0.01)
@@ -21,7 +21,7 @@ if __name__ == "__main__":
             range = 0
         elif(count == 300):
             print("2-----------")
-            range = 0.05 * 1000 * 1000 # 0.05m = 50mm
+            range = 0.01 * 1000 * 1000 # 0.05m = 50mm
         elif(count == 600):
             print("3-----------")
             range = 0

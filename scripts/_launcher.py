@@ -1,4 +1,4 @@
-"""Mode dispatch shared by scripts/infer.py, record.py and visualize.py.
+"""Mode dispatch shared by scripts/record.py and scripts/visualize.py.
 
 Each mode runs one unchanged entry point under src/ with the remaining
 arguments passed through as-is; ``MODE --help`` shows that entry point's options.

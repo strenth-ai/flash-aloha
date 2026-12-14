@@ -3,7 +3,7 @@ from argparse import Namespace
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
-from queue import Empty, Queue
+from queue import Queue
 from threading import Event
 from types import SimpleNamespace
 
@@ -55,7 +55,7 @@ def _args(tmp_path):
 
 
 @pytest.mark.parametrize('local, explicit_remote, chunk, overlap, rtc', [
-    (True, False, 10, 40, False),
+    (True, False, 25, 25, False),
     (False, False, 25, 20, True),
     (True, True, 25, 20, False),
 ])
@@ -77,6 +77,7 @@ def test_main_selects_backend_profile_and_respects_explicit_config(
     assert pi05_rollout.main() == 0
     args, = captured
     assert args.async_prefetch_steps == overlap
+    assert args.inference_timeout_ms == (667 if local and not explicit_remote else None)
     assert args.rtc is rtc
     assert args.fps == 60
     assert args.first_chunk_size == args.query_frequency == chunk
@@ -118,6 +119,14 @@ def test_local_pi05_rejects_untrained_rtc(tmp_path):
     args.rtc = True
     with pytest.raises(ValueError, match="no trained RTC"):
         LocalPi05Runtime(args, policy=FakePolicy(), preprocessor=lambda x: x, postprocessor=lambda x: x)
+
+
+def test_local_pi05_rejects_infeasible_overlap_before_loading_policy(tmp_path):
+    args = _args(tmp_path)
+    args.query_frequency = args.first_chunk_size = 10
+    args.async_prefetch_steps = 40
+    with pytest.raises(ValueError, match="execution window.*overlap"):
+        LocalPi05Runtime(args, policy=object())  # Must fail before touching the model.
 
 
 def test_local_pi05_reset_waits_for_active_prediction(tmp_path):
@@ -177,15 +186,19 @@ def test_local_raw_discovery_requires_complete_matching_piperx_recording(tmp_pat
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
-def test_local_live_uses_measured_start_masked_inputs_and_latest_hold(monkeypatch, tmp_path, asynchronous):
+@pytest.mark.parametrize("preloaded", [False, True])
+@pytest.mark.parametrize("camera_failure", [False, True])
+def test_local_live_uses_measured_start_masked_inputs_and_latest_hold(
+    monkeypatch, tmp_path, asynchronous, preloaded, camera_failure,
+):
     """Exercise the live control path with simulated hardware; never opens CAN or cameras."""
     from camera_utils import capture as camera_capture
+    from camera_utils.camera_timing import CameraTimingError
     from hardware import arm_factory, runtime as hardware_runtime
     from inference import inference_direct as direct
     from pi_rollout import local_pi05, pi05_rollout
     from recording import record_episode_single
     from utils import masking
-    import getkey
 
     cli = Namespace(
         remote_host=None, remote_port=None, api_key=None, prompt="pick up the blue box",
@@ -202,12 +215,24 @@ def test_local_live_uses_measured_start_masked_inputs_and_latest_hold(monkeypatc
     measured = np.array([0.1, -0.2, 0.3, -0.4, 0.5, -0.6, 0.04])
     commanded = measured + np.array([0.01, 0, 0, 0, 0, 0, 0.01])
     frame = np.full((480, 640, 3), 17, dtype=np.uint8)
-    mask_calls, queries, runtimes = [], [], []
+    mask_calls, queries, runtimes, camera_leases = [], [], [], []
     keys = Queue()
-    keys.put("c")
-    if not asynchronous:
-        keys.put("c")
-        keys.put("q")
+
+    def acquire_cameras(names, *, timeout):
+        assert names == args._yaml_task.legacy()["camera_names"]
+        assert timeout == 15
+        assert all(not runtime.connected for runtime in runtimes)
+        if camera_failure:
+            raise CameraTimingError("Required timestamped camera frames are not available")
+        lease = SimpleNamespace(ready=True, closed=False)
+
+        def close():
+            assert all(not runtime.connected for runtime in runtimes)
+            lease.closed = True
+
+        lease.close = close
+        camera_leases.append(lease)
+        return lease
 
     class FakePolicy:
         def __init__(self):
@@ -255,7 +280,7 @@ def test_local_live_uses_measured_start_masked_inputs_and_latest_hold(monkeypatc
 
     class FakeArm:
         def describe(self):
-            return SimpleNamespace(action_dim=7)
+            return SimpleNamespace(action_dim=7, backend="piperx")
 
         def validate_target(self, target, *, interval_s):
             assert interval_s == pytest.approx(1 / 60)
@@ -274,6 +299,7 @@ def test_local_live_uses_measured_start_masked_inputs_and_latest_hold(monkeypatc
             assert metadata["control_freq"] == 60
 
         def connect(self):
+            assert camera_leases and camera_leases[-1].ready and not camera_leases[-1].closed
             self.connected = True
 
         def read_state(self):
@@ -300,27 +326,48 @@ def test_local_live_uses_measured_start_masked_inputs_and_latest_hold(monkeypatc
         def live_arms(self):
             return self.arms
 
-    def next_key():
-        try:
-            return keys.get(timeout=1.0)
-        except Empty as exc:
-            raise EOFError from exc
+    loads = []
 
-    monkeypatch.setattr(local_pi05, "LocalPi05Runtime", lambda _: FakePolicy())
+    def load_policy(_):
+        loads.append(True)
+        return FakePolicy()
+
+    monkeypatch.setattr(local_pi05, "LocalPi05Runtime", load_policy)
     monkeypatch.setattr(arm_factory, "build_arms", lambda _: {"left": FakeArm()})
     monkeypatch.setattr(hardware_runtime, "HardwareRuntime", FakeHardware)
+    monkeypatch.setattr(camera_capture, "acquire_camera_readers", acquire_cameras)
+    # Old preview readiness can pass immediately using images from a previous run.
     monkeypatch.setattr(camera_capture, "capture_image_from_shared_memory", lambda *_args, **_kwargs: None)
     monkeypatch.setattr(record_episode_single, "wait_for_cameras", lambda *_args, **_kwargs: None)
     monkeypatch.setattr(masking, "Masker", FakeMasker)
-    monkeypatch.setattr(getkey, "getkey", next_key)
     monkeypatch.setattr(direct, "move_to_start_action", lambda *_args, **_kwargs: pytest.fail("saved pose move"))
     monkeypatch.setattr(pi05_rollout, "WebsocketOpenPIClient", lambda *_args: pytest.fail("websocket"))
 
-    run_live(args)
+    policy = FakePolicy() if preloaded else None
+    attempts = 2 if preloaded else 1
+    for _ in range(attempts):
+        keys.put("c")
+        if not asynchronous:
+            keys.put("c")
+            keys.put("q")
+        if camera_failure:
+            with pytest.raises(CameraTimingError, match="frames are not available"):
+                run_live(args, policy=policy, inputs=keys)
+        else:
+            run_live(args, policy=policy, inputs=keys)
 
-    assert queries == ([0, 1, 0] if asynchronous else [0, 0])
-    assert len(mask_calls) >= 2
-    assert len(runtimes) == 1 and not runtimes[0].connected
-    np.testing.assert_array_equal(runtimes[0].targets[0], measured)
-    first_action = next(i for i, target in enumerate(runtimes[0].targets) if np.array_equal(target, commanded))
-    assert all(np.array_equal(target, commanded) for target in runtimes[0].targets[first_action:])
+    assert len(loads) == (0 if preloaded else 1)
+    if camera_failure:
+        assert not queries and not camera_leases
+        assert len(runtimes) == attempts
+        assert all(not runtime.connected and not runtime.targets for runtime in runtimes)
+        return
+    assert queries == ([0, 1, 0] if asynchronous else [0, 0]) * attempts
+    assert len(mask_calls) >= 2 * attempts
+    assert len(runtimes) == len(camera_leases) == attempts
+    assert all(lease.closed for lease in camera_leases)
+    for runtime in runtimes:
+        assert not runtime.connected
+        np.testing.assert_array_equal(runtime.targets[0], measured)
+        first_action = next(i for i, target in enumerate(runtime.targets) if np.array_equal(target, commanded))
+        assert all(np.array_equal(target, commanded) for target in runtime.targets[first_action:])

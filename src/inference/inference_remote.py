@@ -114,8 +114,7 @@ class PolicyRuntime:
                 metadata.get('image_preprocessing'), self.cameras)
         if args.async_inference:
             validate_overlap_budget(args.fps, args.async_prefetch_steps, args.max_inference_delay_ms)
-            if args.query_frequency + args.async_prefetch_steps > self.horizon:
-                raise ValueError('Execution window plus overlap exceeds the policy horizon')
+            policy_chunks.validate_async_window(args.query_frequency, args.async_prefetch_steps, self.horizon)
         if args.rtc_prefix_steps < 0 or args.rtc_prefix_steps > self.horizon:
             raise ValueError('Invalid RTC prefix length')
         if self.openpi and args.rtc_prefix_steps > OPENPI_MAX_RTC_PREFIX_STEPS:

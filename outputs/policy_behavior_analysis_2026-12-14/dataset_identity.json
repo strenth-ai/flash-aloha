@@ -1,0 +1,26 @@
+[
+  {
+    "path": "data/chunk-000/file-000.parquet",
+    "local_bytes": 2052139,
+    "remote_bytes": 2052139,
+    "local_sha256": "beaa7c61e79697c1f07c0339938df6ad6e1cd07c47c89ca2d78a89009f1f8367",
+    "remote_sha256": "beaa7c61e79697c1f07c0339938df6ad6e1cd07c47c89ca2d78a89009f1f8367",
+    "same_sha256": true
+  },
+  {
+    "path": "videos/observation.images.video_left/chunk-000/file-000.mp4",
+    "local_bytes": 162318304,
+    "remote_bytes": 162318304,
+    "local_sha256": "0dd6eb5e4ed358e8dbfcefcbfd9ba81a4a5f1a36acc3399b0d7ccecc1d65a9e9",
+    "remote_sha256": "0dd6eb5e4ed358e8dbfcefcbfd9ba81a4a5f1a36acc3399b0d7ccecc1d65a9e9",
+    "same_sha256": true
+  },
+  {
+    "path": "videos/observation.images.video_overhead/chunk-000/file-000.mp4",
+    "local_bytes": 169812899,
+    "remote_bytes": 169812899,
+    "local_sha256": "3145149261140c0808e413764b3263fdd4ef42e901fd9513ad49c806c62315bc",
+    "remote_sha256": "3145149261140c0808e413764b3263fdd4ef42e901fd9513ad49c806c62315bc",
+    "same_sha256": true
+  }
+]

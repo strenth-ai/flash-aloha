@@ -111,6 +111,51 @@ def blend_rtc_boundary(
     return blended
 
 
+def bridge_from_command(
+    action_chunk: np.ndarray,
+    last_action: np.ndarray,
+    previous_action: np.ndarray | None,
+    *,
+    steps: int,
+    interp_type: str = "sigmoid",
+) -> np.ndarray:
+    """Ease a handoff from the current command when no old future plan remains.
+
+    Continue the last commanded velocity, bounded between the current command
+    and each incoming target, then fade to the new trajectory. No old trajectory
+    segment is replayed. Passing no previous action starts at rest, as required
+    after holding for inference.
+    """
+    if interp_type == "none" or steps <= 0:
+        return action_chunk
+    if interp_type not in ("linear", "exponential", "sigmoid"):
+        raise ValueError(f"Unknown blending method {interp_type!r}")
+    chunk = np.asarray(action_chunk, dtype=np.float32).copy()
+    count = min(int(steps), chunk.shape[1])
+    if count < 2:
+        return chunk
+    last = np.asarray(last_action, dtype=np.float32).reshape(1, 1, -1)
+    velocity = 0.0 if previous_action is None else last - np.asarray(
+        previous_action, dtype=np.float32
+    ).reshape(1, 1, -1)
+    incoming = chunk[:, :count]
+    continuation = last + np.arange(1, count + 1, dtype=np.float32)[None, :, None] * velocity
+    # In particular, extrapolation must not create negative gripper widths or
+    # continue an old direction away from the incoming target.
+    continuation = np.clip(continuation, np.minimum(last, incoming), np.maximum(last, incoming))
+    progress = np.linspace(0.0, 1.0, count, dtype=np.float32)
+    if interp_type == "linear":
+        weight = 1.0 - progress
+    elif interp_type == "exponential":
+        weight = 1.0 - progress ** 3
+    else:
+        sigmoid = 1.0 / (1.0 + np.exp(6.0 * (progress - 0.5)))
+        weight = (sigmoid - sigmoid[-1]) / (sigmoid[0] - sigmoid[-1])
+    weight = weight[None, :, None]
+    chunk[:, :count] = weight * continuation + (1.0 - weight) * incoming
+    return chunk
+
+
 class TemporalAggregator:
     """Circular-buffer temporal aggregation over overlapping action chunks."""
 

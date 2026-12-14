@@ -1,6 +1,8 @@
 # Recording
 
-Generic recording entry points and infrastructure live here. Shared capture,
+PiperX collection uses `record_piperx.py`, selected by
+`python scripts/run.py collect piperx_single`. The optional joint stream is
+`scripts/piperx_joint_stream.py`. Generic recording infrastructure also lives here. Shared capture,
 recording-adapter, action, and policy invariants remain in
 [`contracts/`](../contracts/README.md).
 
@@ -8,7 +10,6 @@ recording-adapter, action, and policy invariants remain in
 | --- | --- |
 | [record_episode_single.py](record_episode_single.py) | Hand-guided ARX collection, episode prompts, captured samples, and the shared ARX backend (`ARXBackend`) |
 | [record_hardware.py](record_hardware.py) | Recording of externally generated targets through the shared hardware runtime |
-| [replay_practice.py](replay_practice.py) | Record/replay practice without a task, cameras or saved data; `--graph` graphs each replay's commanded and achieved positions |
 | [pedal_keys.py](pedal_keys.py) | Foot-switch keys shared by the collector and review replay |
 | [distributed_recording.py](distributed_recording.py) | Camera lifecycle barriers, control-stream writer, coordinator, and episode publication |
 | [episode_buffer.py](episode_buffer.py) | Recording scopes, stream-backed sample buffers, lazy recorded images, and proprio logging |
@@ -18,8 +19,7 @@ recording-adapter, action, and policy invariants remain in
 | [recording_utils.py](recording_utils.py) | Episode indexing, atomic JSON metadata writes, and recording-rate diagnostics |
 
 The collector's review replay (`recording_replay.replay_take`) sends rows through
-`ARXBackend.replay_rows` on the collector's existing controllers; replay
-practice uses the same replay for its in-memory take. The
+`ARXBackend.replay_rows` on the collector's existing controllers. The
 [shared replay helpers](../utils/replay_utils.py) serve `--action_replay` in the
 [episode viewer](../visualization/visualize_episode.py). Neither appends replay
 motion to the original take.
@@ -151,7 +151,6 @@ PYTHONPATH=src:scripts:scripts/tests .venv/bin/python -m pytest \
   scripts/tests/test_recording_disk_buffer.py \
   scripts/tests/test_recording_rate.py \
   scripts/tests/test_episode_replay.py \
-  scripts/tests/test_replay_practice.py \
   scripts/tests/test_recording_publication.py
 ```
 

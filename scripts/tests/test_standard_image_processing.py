@@ -16,7 +16,6 @@ sys.path.insert(0, str(SRC))
 from contracts import standard_image_processing as images
 from contracts import standard_capture
 from policy import training_utils
-from inference import serve_policy
 
 
 def test_lerobot_pi05_native_rgb_training_inference_parity():
@@ -67,21 +66,6 @@ def test_actual_episode_loader_matches_inference(tmp_path, compressed, aloha, gr
             image_history_buffer=SimpleNamespace(get_images_with_history=lambda _: histories) if history else None)
         expected = dataset[index][0].reshape(-1, 3, 13, 19).unsqueeze(0)
         torch.testing.assert_close(actual, expected, rtol=0, atol=0)
-        if not history:
-            server = serve_policy.LocalPolicyServer(
-                policy=None, stats=stats,
-                config={"control_freq": 100, "policy_class": "Flow", "task_config": {"aloha": aloha},
-                        "grayscale": grayscale, "policy_config": {
-                            "camera_names": names, "height": 13, "width": 19,
-                            "state_dim": 7, "action_dim": 7, "num_queries": 2}},
-                ckpt_path="synthetic", host="localhost", port=0,
-                device=torch.device("cpu"), use_fill_in=False)
-            for color in ("RGB", "BGR"):
-                obs = {"client/image_color_space": color}
-                obs.update({f"observation/images/{name}": images.convert_color(decoded[name][index], "BGR", color) for name in names})
-                torch.testing.assert_close(server._process_images(obs), expected, rtol=0, atol=0)
-
-
 
 
 @pytest.mark.parametrize("filename", ["inference/inference_direct.py"])
@@ -112,8 +96,6 @@ def test_crop_color_scale_and_no_input_mutation():
         images.prepare_image(frame, images.ImageSpec(crop=(0, 0, 99, 99)))
     with pytest.raises(ValueError, match="color"):
         images.prepare_image(frame, source_color="unknown")
-
-
 
 
 def test_mask_configuration_cannot_silently_diverge():
@@ -201,20 +183,3 @@ def test_openpi_request_images_are_letterboxed_rgb_under_request_keys():
                                   images.letterbox_image(frames["video_right"][..., ::-1], 448, 448))
     with pytest.raises(ValueError, match="expected uint8"):
         images.openpi_request_images({**frames, "video_right": frames["video_right"][:700]}, contract)
-
-
-
-
-
-
-@pytest.mark.parametrize("unsupported", [{"masking_strategy": "robot"}, {"image_history_len": 2}])
-def test_server_rejects_unimplemented_preprocessing(unsupported):
-    with pytest.raises(ValueError, match="masking|single-frame checkpoint"):
-        serve_policy.LocalPolicyServer(
-            policy=None, stats={}, config={"policy_class": "Flow", "policy_config": {}, **unsupported},
-            ckpt_path="synthetic", host="localhost", port=0,
-            device=torch.device("cpu"), use_fill_in=False)
-
-
-
-

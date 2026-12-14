@@ -11,7 +11,6 @@ import torch
 SRC_ACT_DIR = Path(__file__).resolve().parents[2] / "src"
 sys.path.insert(0, str(SRC_ACT_DIR))
 
-from policy import imitate_episodes_train  # noqa: E402
 from policy.policy import LeRobotFlowPolicy  # noqa: E402
 
 
@@ -50,10 +49,6 @@ def make_policy(
     return policy
 
 
-
-
-
-
 class FlowTrainingTimeRTCTest(unittest.TestCase):
     def test_uniform_delay_sampling_uses_inclusive_bounds(self):
         policy = make_policy(prediction=torch.zeros((3, 2, 1)), min_delay=2, max_delay=4)
@@ -64,47 +59,6 @@ class FlowTrainingTimeRTCTest(unittest.TestCase):
         self.assertEqual(delays.tolist(), [2, 3, 4])
         self.assertEqual(randint.call_args.args[0], 2)
         self.assertEqual(randint.call_args.args[1], 5)
-
-    def test_training_config_validation_failures(self):
-        base = {
-            "no_training_time_rtc": False,
-            "training_time_rtc_min_delay": 0,
-            "training_time_rtc_max_delay": 2,
-            "training_time_rtc_delay_distribution": "uniform",
-            "training_time_rtc_exp_decay": 1.0,
-        }
-
-        for updates, message in [
-            ({"training_time_rtc_min_delay": -1}, "min_delay must be >= 0"),
-            ({"training_time_rtc_min_delay": 3, "training_time_rtc_max_delay": 2}, "max_delay must be >="),
-            ({"training_time_rtc_max_delay": 4}, "max_delay must be < chunk_size"),
-        ]:
-            args = dict(base)
-            args.update(updates)
-            with self.subTest(updates=updates):
-                with self.assertRaisesRegex(ValueError, message):
-                    imitate_episodes_train.validate_flow_training_time_rtc_args(args, chunk_size=4)
-
-    def test_flow_training_config_drops_delay_distribution_fields(self):
-        config = imitate_episodes_train.validate_flow_training_time_rtc_args(
-            {
-                "no_training_time_rtc": False,
-                "training_time_rtc_min_delay": 1,
-                "training_time_rtc_max_delay": 2,
-                "training_time_rtc_delay_distribution": "exp",
-                "training_time_rtc_exp_decay": 0.25,
-            },
-            chunk_size=4,
-        )
-
-        self.assertEqual(
-            config,
-            {
-                "training_time_rtc": True,
-                "training_time_rtc_min_delay": 1,
-                "training_time_rtc_max_delay": 2,
-            },
-        )
 
 
 if __name__ == "__main__":

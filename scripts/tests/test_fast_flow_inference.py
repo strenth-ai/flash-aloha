@@ -65,11 +65,9 @@ def test_accelerate_requires_cuda():
         accelerate_flow_policy(small_policy().eval())
 
 
-def test_fast_inference_is_a_typed_direct_option_and_a_server_flag(tmp_path):
+def test_fast_inference_is_a_typed_direct_option(tmp_path):
     from config.inference_config import load_inference_config
-    from inference.serve_policy import build_parser
     from test_inference_config import document, write_config
-    assert build_parser().parse_args(['--fast_inference']).fast_inference is True
     doc = document()
     doc['options'] = {'fast_inference': True}
     assert load_inference_config(write_config(tmp_path, doc))[1]['fast_inference'] is True

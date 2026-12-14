@@ -1,0 +1,1189 @@
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+Loading model from: /home/thor/.cache/huggingface/hub/models--Deviant65--pi05_piper_final_v3/snapshots/57df922652f7deaa7f063850f12c8cf413fb9127/checkpoints/009000/pretrained_model
+✓ Loaded state dict from model.safetensors
+WARNING:root:Vision embedding key might need handling: model.paligemma_with_expert.paligemma.model.vision_tower.embeddings.patch_embedding.bias
+WARNING:root:Vision embedding key might need handling: model.paligemma_with_expert.paligemma.model.vision_tower.embeddings.patch_embedding.weight
+All keys loaded successfully!
+[Pi0.5] Policy loaded. r: new run, q/x: unload and quit
+[Pi0.5] Waiting for fresh camera frames: ['video_overhead', 'video_left']
+[Camera cache] RobotMQ reader process started (PID 75147)
+[Pi0.5] Using the current measured PiperX pose as the start pose
+Policy warm-up: 2 queries, last 335 ms
+[Pi0.5] Ready. c: start/pause, s/f: finish, q: stop run, x: quit launcher
+[Pi0.5] received query=0 elapsed=0
+[Pi0.5] joints query=0 predicted span_deg=[1.70 2.75 7.10 5.01 2.15 1.73]
+[Pi0.5] gripper query=0 predicted native_units full[50] min=+0.026 max=+0.027 play[0:25] min=+0.026 max=+0.027
+[Pi0.5] gripper query=0 predicted full +0.026 +0.026 +0.027 +0.027 +0.027 +0.027 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.027 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027
+[Pi0.5] gripper query=0 predicted play +0.026 +0.026 +0.027 +0.027 +0.027 +0.027 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026
+[Pi0.5] joints step=0 cmd_deg=[-1.38 +12.51 -41.96 +26.47 -4.28 +12.11] measured_deg=[-1.91 +0.52 +0.00 +5.43 -1.07 +4.00] max_error_deg=41.964
+[Pi0.5] gripper step=0 cmd=+0.0265 measured=+0.0259
+[Pi0.5] gripper step=1 cmd=+0.0265 measured=+0.0259
+[Pi0.5] gripper step=2 cmd=+0.0266 measured=+0.0259
+[Pi0.5] gripper step=3 cmd=+0.0269 measured=+0.0259
+[Pi0.5] gripper step=4 cmd=+0.0266 measured=+0.0260
+[Pi0.5] gripper step=5 cmd=+0.0265 measured=+0.0261
+[Pi0.5] gripper step=6 cmd=+0.0263 measured=+0.0261
+[Pi0.5] gripper step=7 cmd=+0.0262 measured=+0.0261
+[Pi0.5] gripper step=8 cmd=+0.0265 measured=+0.0261
+[Pi0.5] gripper step=9 cmd=+0.0263 measured=+0.0261
+[Pi0.5] gripper step=10 cmd=+0.0263 measured=+0.0261
+[Pi0.5] gripper step=11 cmd=+0.0264 measured=+0.0261
+[Pi0.5] gripper step=12 cmd=+0.0263 measured=+0.0261
+[Pi0.5] gripper step=13 cmd=+0.0264 measured=+0.0261
+[Pi0.5] gripper step=14 cmd=+0.0261 measured=+0.0261
+[Pi0.5] gripper step=15 cmd=+0.0264 measured=+0.0261
+[Pi0.5] gripper step=16 cmd=+0.0261 measured=+0.0261
+[Pi0.5] gripper step=17 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=18 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=19 cmd=+0.0261 measured=+0.0261
+[Pi0.5] gripper step=20 cmd=+0.0263 measured=+0.0261
+[Pi0.5] gripper step=21 cmd=+0.0262 measured=+0.0261
+[Pi0.5] gripper step=22 cmd=+0.0264 measured=+0.0261
+[Pi0.5] gripper step=23 cmd=+0.0262 measured=+0.0261
+[Pi0.5] gripper step=24 cmd=+0.0262 measured=+0.0261
+[Pi0.5] received query=1 elapsed=25
+[Pi0.5] merged query=1 step=25 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=1 predicted span_deg=[1.29 2.67 6.23 4.02 1.07 2.33]
+[Pi0.5] gripper query=1 predicted native_units full[50] min=+0.025 max=+0.027 play[25:50] min=+0.026 max=+0.027
+[Pi0.5] gripper query=1 predicted full +0.026 +0.026 +0.026 +0.026 +0.025 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.025 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.027
+[Pi0.5] gripper query=1 predicted play +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.027
+[Pi0.5] joints step=25 cmd_deg=[-1.01 +10.10 -44.46 +28.82 -4.16 +12.08] measured_deg=[-0.56 +5.21 -4.68 +10.07 -4.48 +8.58] max_error_deg=39.778
+[Pi0.5] gripper step=25 cmd=+0.0264 measured=+0.0261
+[Pi0.5] gripper step=26 cmd=+0.0261 measured=+0.0261
+[Pi0.5] gripper step=27 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=28 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=29 cmd=+0.0259 measured=+0.0261
+[Pi0.5] gripper step=30 cmd=+0.0261 measured=+0.0261
+[Pi0.5] gripper step=31 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=32 cmd=+0.0258 measured=+0.0261
+[Pi0.5] gripper step=33 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=34 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=35 cmd=+0.0259 measured=+0.0261
+[Pi0.5] gripper step=36 cmd=+0.0259 measured=+0.0261
+[Pi0.5] gripper step=37 cmd=+0.0260 measured=+0.0261
+[Pi0.5] gripper step=38 cmd=+0.0257 measured=+0.0260
+[Pi0.5] gripper step=39 cmd=+0.0258 measured=+0.0260
+[Pi0.5] gripper step=40 cmd=+0.0259 measured=+0.0259
+[Pi0.5] gripper step=41 cmd=+0.0259 measured=+0.0259
+[Pi0.5] gripper step=42 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=43 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=44 cmd=+0.0262 measured=+0.0260
+[Pi0.5] gripper step=45 cmd=+0.0263 measured=+0.0260
+[Pi0.5] gripper step=46 cmd=+0.0263 measured=+0.0260
+[Pi0.5] gripper step=47 cmd=+0.0263 measured=+0.0260
+[Pi0.5] gripper step=48 cmd=+0.0263 measured=+0.0260
+[Pi0.5] received query=2 elapsed=24
+[Pi0.5] gripper step=49 cmd=+0.0266 measured=+0.0260
+[Pi0.5] merged query=2 step=50 configured_overlap=25 observed_steps=24
+[Pi0.5] joints query=2 predicted span_deg=[1.91 5.30 11.72 8.36 8.34 3.68]
+[Pi0.5] gripper query=2 predicted native_units full[50] min=+0.026 max=+0.027 play[25:50] min=+0.026 max=+0.027
+[Pi0.5] gripper query=2 predicted full +0.026 +0.026 +0.026 +0.027 +0.027 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.027 +0.027 +0.027 +0.027 +0.027
+[Pi0.5] gripper query=2 predicted play +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.027 +0.027 +0.027 +0.027 +0.027
+[Pi0.5] joints step=50 cmd_deg=[-0.49 +11.09 -48.68 +33.10 -3.14 +11.36] measured_deg=[-1.08 +11.66 -19.29 +23.72 -2.84 +12.62] max_error_deg=29.393
+[Pi0.5] gripper step=50 cmd=+0.0266 measured=+0.0260
+[Pi0.5] gripper step=51 cmd=+0.0265 measured=+0.0260
+[Pi0.5] gripper step=52 cmd=+0.0263 measured=+0.0260
+[Pi0.5] gripper step=53 cmd=+0.0262 measured=+0.0260
+[Pi0.5] gripper step=54 cmd=+0.0260 measured=+0.0260
+[Pi0.5] gripper step=55 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=56 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=57 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=58 cmd=+0.0257 measured=+0.0260
+[Pi0.5] gripper step=59 cmd=+0.0260 measured=+0.0260
+[Pi0.5] gripper step=60 cmd=+0.0260 measured=+0.0260
+[Pi0.5] gripper step=61 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=62 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=63 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=64 cmd=+0.0258 measured=+0.0260
+[Pi0.5] gripper step=65 cmd=+0.0262 measured=+0.0260
+[Pi0.5] gripper step=66 cmd=+0.0264 measured=+0.0260
+[Pi0.5] gripper step=67 cmd=+0.0260 measured=+0.0260
+[Pi0.5] gripper step=68 cmd=+0.0265 measured=+0.0260
+[Pi0.5] gripper step=69 cmd=+0.0261 measured=+0.0260
+[Pi0.5] gripper step=70 cmd=+0.0265 measured=+0.0260
+[Pi0.5] gripper step=71 cmd=+0.0267 measured=+0.0260
+[Pi0.5] gripper step=72 cmd=+0.0268 measured=+0.0260
+[Pi0.5] gripper step=73 cmd=+0.0266 measured=+0.0260
+[Pi0.5] gripper step=74 cmd=+0.0270 measured=+0.0261
+[Pi0.5] received query=3 elapsed=25
+[Pi0.5] merged query=3 step=75 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=3 predicted span_deg=[1.52 3.59 6.11 6.36 3.05 3.96]
+[Pi0.5] gripper query=3 predicted native_units full[50] min=+0.026 max=+0.027 play[25:50] min=+0.026 max=+0.026
+[Pi0.5] gripper query=3 predicted full +0.026 +0.026 +0.027 +0.026 +0.026 +0.026 +0.027 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026
+[Pi0.5] gripper query=3 predicted play +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026 +0.026
+[Pi0.5] joints step=75 cmd_deg=[+1.11 +19.65 -54.43 +40.59 -11.79 +12.64] measured_deg=[+0.97 +15.99 -39.70 +36.19 -5.77 +12.44] max_error_deg=14.728
+[Pi0.5] gripper step=75 cmd=+0.0270 measured=+0.0261
+[Pi0.5] gripper step=76 cmd=+0.0269 measured=+0.0262
+[Pi0.5] gripper step=77 cmd=+0.0266 measured=+0.0264
+[Pi0.5] gripper step=78 cmd=+0.0264 measured=+0.0265
+[Pi0.5] gripper step=79 cmd=+0.0263 measured=+0.0265
+[Pi0.5] gripper step=80 cmd=+0.0261 measured=+0.0265
+[Pi0.5] gripper step=81 cmd=+0.0261 measured=+0.0265
+[Pi0.5] gripper step=82 cmd=+0.0262 measured=+0.0265
+[Pi0.5] gripper step=83 cmd=+0.0261 measured=+0.0265
+[Pi0.5] gripper step=84 cmd=+0.0262 measured=+0.0265
+[Pi0.5] gripper step=85 cmd=+0.0261 measured=+0.0265
+[Pi0.5] gripper step=86 cmd=+0.0263 measured=+0.0265
+[Pi0.5] gripper step=87 cmd=+0.0262 measured=+0.0265
+[Pi0.5] gripper step=88 cmd=+0.0263 measured=+0.0265
+[Pi0.5] gripper step=89 cmd=+0.0263 measured=+0.0265
+[Pi0.5] gripper step=90 cmd=+0.0263 measured=+0.0265
+[Pi0.5] gripper step=91 cmd=+0.0260 measured=+0.0265
+[Pi0.5] gripper step=92 cmd=+0.0261 measured=+0.0265
+[Pi0.5] gripper step=93 cmd=+0.0262 measured=+0.0264
+[Pi0.5] gripper step=94 cmd=+0.0262 measured=+0.0264
+[Pi0.5] gripper step=95 cmd=+0.0263 measured=+0.0264
+[Pi0.5] gripper step=96 cmd=+0.0261 measured=+0.0264
+[Pi0.5] gripper step=97 cmd=+0.0264 measured=+0.0264
+[Pi0.5] gripper step=98 cmd=+0.0262 measured=+0.0264
+[Pi0.5] gripper step=99 cmd=+0.0261 measured=+0.0264
+[Pi0.5] received query=4 elapsed=25
+[Pi0.5] merged query=4 step=100 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=4 predicted span_deg=[5.81 5.04 10.85 12.92 2.05 9.42]
+[Pi0.5] gripper query=4 predicted native_units full[50] min=+0.027 max=+0.028 play[25:50] min=+0.027 max=+0.028
+[Pi0.5] gripper query=4 predicted full +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.028 +0.028 +0.028
+[Pi0.5] gripper query=4 predicted play +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.028 +0.028 +0.028
+[Pi0.5] joints step=100 cmd_deg=[-1.26 +20.28 -46.98 +38.00 -8.15 +11.97] measured_deg=[-1.49 +19.72 -51.85 +40.53 -10.52 +13.68] max_error_deg=4.864
+[Pi0.5] gripper step=100 cmd=+0.0261 measured=+0.0264
+[Pi0.5] gripper step=101 cmd=+0.0262 measured=+0.0264
+[Pi0.5] gripper step=102 cmd=+0.0267 measured=+0.0264
+[Pi0.5] gripper step=103 cmd=+0.0270 measured=+0.0264
+[Pi0.5] gripper step=104 cmd=+0.0270 measured=+0.0264
+[Pi0.5] gripper step=105 cmd=+0.0273 measured=+0.0265
+[Pi0.5] gripper step=106 cmd=+0.0273 measured=+0.0266
+[Pi0.5] gripper step=107 cmd=+0.0272 measured=+0.0266
+[Pi0.5] gripper step=108 cmd=+0.0271 measured=+0.0268
+[Pi0.5] gripper step=109 cmd=+0.0271 measured=+0.0268
+[Pi0.5] gripper step=110 cmd=+0.0269 measured=+0.0268
+[Pi0.5] gripper step=111 cmd=+0.0269 measured=+0.0268
+[Pi0.5] gripper step=112 cmd=+0.0271 measured=+0.0268
+[Pi0.5] gripper step=113 cmd=+0.0271 measured=+0.0268
+[Pi0.5] gripper step=114 cmd=+0.0269 measured=+0.0268
+[Pi0.5] gripper step=115 cmd=+0.0270 measured=+0.0268
+[Pi0.5] gripper step=116 cmd=+0.0270 measured=+0.0268
+[Pi0.5] gripper step=117 cmd=+0.0268 measured=+0.0268
+[Pi0.5] gripper step=118 cmd=+0.0271 measured=+0.0268
+[Pi0.5] gripper step=119 cmd=+0.0272 measured=+0.0268
+[Pi0.5] gripper step=120 cmd=+0.0270 measured=+0.0268
+[Pi0.5] gripper step=121 cmd=+0.0276 measured=+0.0268
+[Pi0.5] gripper step=122 cmd=+0.0277 measured=+0.0268
+[Pi0.5] gripper step=123 cmd=+0.0277 measured=+0.0269
+[Pi0.5] gripper step=124 cmd=+0.0277 measured=+0.0270
+[Pi0.5] received query=5 elapsed=25
+[Pi0.5] merged query=5 step=125 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=5 predicted span_deg=[1.32 3.91 2.99 7.97 0.77 1.89]
+[Pi0.5] gripper query=5 predicted native_units full[50] min=+0.027 max=+0.028 play[25:50] min=+0.027 max=+0.028
+[Pi0.5] gripper query=5 predicted full +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.028 +0.028 +0.027 +0.028
+[Pi0.5] gripper query=5 predicted play +0.028 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.028 +0.028 +0.027 +0.028
+[Pi0.5] joints step=125 cmd_deg=[+5.54 +26.19 -55.20 +49.07 -5.04 +7.30] measured_deg=[+0.77 +23.98 -54.12 +42.88 -6.26 +8.30] max_error_deg=6.193
+[Pi0.5] gripper step=125 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=126 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=127 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=128 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=129 cmd=+0.0272 measured=+0.0271
+[Pi0.5] gripper step=130 cmd=+0.0273 measured=+0.0271
+[Pi0.5] gripper step=131 cmd=+0.0273 measured=+0.0271
+[Pi0.5] gripper step=132 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=133 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=134 cmd=+0.0274 measured=+0.0271
+[Pi0.5] gripper step=135 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=136 cmd=+0.0274 measured=+0.0271
+[Pi0.5] gripper step=137 cmd=+0.0273 measured=+0.0271
+[Pi0.5] gripper step=138 cmd=+0.0273 measured=+0.0271
+[Pi0.5] gripper step=139 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=140 cmd=+0.0274 measured=+0.0271
+[Pi0.5] gripper step=141 cmd=+0.0274 measured=+0.0271
+[Pi0.5] gripper step=142 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=143 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=144 cmd=+0.0274 measured=+0.0271
+[Pi0.5] gripper step=145 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=146 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=147 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=148 cmd=+0.0274 measured=+0.0271
+[Pi0.5] gripper step=149 cmd=+0.0276 measured=+0.0271
+[Pi0.5] received query=6 elapsed=25
+[Pi0.5] merged query=6 step=150 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=6 predicted span_deg=[3.08 6.73 2.65 9.37 1.38 7.02]
+[Pi0.5] gripper query=6 predicted native_units full[50] min=+0.027 max=+0.027 play[25:50] min=+0.027 max=+0.027
+[Pi0.5] gripper query=6 predicted full +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027
+[Pi0.5] gripper query=6 predicted play +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027
+[Pi0.5] joints step=150 cmd_deg=[+0.32 +26.09 -56.12 +51.19 -11.11 +14.77] measured_deg=[+4.65 +27.90 -55.79 +49.82 -6.18 +8.86] max_error_deg=5.904
+[Pi0.5] gripper step=150 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=151 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=152 cmd=+0.0273 measured=+0.0271
+[Pi0.5] gripper step=153 cmd=+0.0270 measured=+0.0271
+[Pi0.5] gripper step=154 cmd=+0.0268 measured=+0.0271
+[Pi0.5] gripper step=155 cmd=+0.0269 measured=+0.0271
+[Pi0.5] gripper step=156 cmd=+0.0271 measured=+0.0271
+[Pi0.5] gripper step=157 cmd=+0.0271 measured=+0.0271
+[Pi0.5] gripper step=158 cmd=+0.0267 measured=+0.0271
+[Pi0.5] gripper step=159 cmd=+0.0267 measured=+0.0271
+[Pi0.5] gripper step=160 cmd=+0.0269 measured=+0.0270
+[Pi0.5] gripper step=161 cmd=+0.0269 measured=+0.0269
+[Pi0.5] gripper step=162 cmd=+0.0271 measured=+0.0269
+[Pi0.5] gripper step=163 cmd=+0.0269 measured=+0.0269
+[Pi0.5] gripper step=164 cmd=+0.0269 measured=+0.0269
+[Pi0.5] gripper step=165 cmd=+0.0270 measured=+0.0269
+[Pi0.5] gripper step=166 cmd=+0.0268 measured=+0.0269
+[Pi0.5] gripper step=167 cmd=+0.0272 measured=+0.0269
+[Pi0.5] gripper step=168 cmd=+0.0271 measured=+0.0269
+[Pi0.5] gripper step=169 cmd=+0.0267 measured=+0.0269
+[Pi0.5] gripper step=170 cmd=+0.0270 measured=+0.0269
+[Pi0.5] gripper step=171 cmd=+0.0271 measured=+0.0269
+[Pi0.5] gripper step=172 cmd=+0.0271 measured=+0.0269
+[Pi0.5] gripper step=173 cmd=+0.0270 measured=+0.0269
+[Pi0.5] gripper step=174 cmd=+0.0272 measured=+0.0269
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=7 elapsed=25
+[Pi0.5] merged query=7 step=175 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=7 predicted span_deg=[0.88 5.22 2.99 4.91 3.24 3.87]
+[Pi0.5] gripper query=7 predicted native_units full[50] min=+0.027 max=+0.028 play[25:50] min=+0.027 max=+0.028
+[Pi0.5] gripper query=7 predicted full +0.027 +0.027 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.027 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.027 +0.027 +0.028 +0.028 +0.028 +0.028 +0.028 +0.027 +0.027 +0.027 +0.028 +0.028 +0.028 +0.028 +0.027 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.027 +0.028 +0.027 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028
+[Pi0.5] gripper query=7 predicted play +0.028 +0.028 +0.028 +0.028 +0.027 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.027 +0.028 +0.027 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028
+[Pi0.5] joints step=175 cmd_deg=[+4.76 +26.08 -58.08 +51.72 -7.72 +4.71] measured_deg=[+5.15 +27.26 -58.30 +51.22 -8.73 +11.36] max_error_deg=6.645
+[Pi0.5] gripper step=175 cmd=+0.0272 measured=+0.0269
+[Pi0.5] gripper step=176 cmd=+0.0272 measured=+0.0269
+[Pi0.5] gripper step=177 cmd=+0.0275 measured=+0.0269
+[Pi0.5] gripper step=178 cmd=+0.0275 measured=+0.0269
+[Pi0.5] gripper step=179 cmd=+0.0274 measured=+0.0269
+[Pi0.5] gripper step=180 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=181 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=182 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=183 cmd=+0.0278 measured=+0.0271
+[Pi0.5] gripper step=184 cmd=+0.0278 measured=+0.0271
+[Pi0.5] gripper step=185 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=186 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=187 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=188 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=189 cmd=+0.0275 measured=+0.0271
+[Pi0.5] gripper step=190 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=191 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=192 cmd=+0.0276 measured=+0.0271
+[Pi0.5] gripper step=193 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=194 cmd=+0.0279 measured=+0.0271
+[Pi0.5] gripper step=195 cmd=+0.0277 measured=+0.0271
+[Pi0.5] gripper step=196 cmd=+0.0278 measured=+0.0272
+[Pi0.5] gripper step=197 cmd=+0.0276 measured=+0.0272
+[Pi0.5] gripper step=198 cmd=+0.0277 measured=+0.0273
+[Pi0.5] gripper step=199 cmd=+0.0279 measured=+0.0273
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=8 elapsed=25
+[Pi0.5] merged query=8 step=200 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=8 predicted span_deg=[0.81 3.45 2.52 1.81 0.70 3.19]
+[Pi0.5] gripper query=8 predicted native_units full[50] min=+0.027 max=+0.028 play[25:50] min=+0.027 max=+0.028
+[Pi0.5] gripper query=8 predicted full +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027
+[Pi0.5] gripper query=8 predicted play +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.028 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027 +0.027
+[Pi0.5] joints step=200 cmd_deg=[+6.45 +30.22 -58.56 +54.01 -4.63 +6.51] measured_deg=[+6.48 +27.92 -57.25 +53.52 -5.53 +7.19] max_error_deg=2.300
+[Pi0.5] gripper step=200 cmd=+0.0279 measured=+0.0274
+[Pi0.5] gripper step=201 cmd=+0.0278 measured=+0.0274
+[Pi0.5] gripper step=202 cmd=+0.0276 measured=+0.0274
+[Pi0.5] gripper step=203 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=204 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=205 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=206 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=207 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=208 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=209 cmd=+0.0275 measured=+0.0274
+[Pi0.5] gripper step=210 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=211 cmd=+0.0272 measured=+0.0274
+[Pi0.5] gripper step=212 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=213 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=214 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=215 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=216 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=217 cmd=+0.0275 measured=+0.0274
+[Pi0.5] gripper step=218 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=219 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=220 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=221 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=222 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=223 cmd=+0.0274 measured=+0.0274
+[Pi0.5] received query=9 elapsed=24
+[Pi0.5] gripper step=224 cmd=+0.0273 measured=+0.0274
+[Pi0.5] merged query=9 step=225 configured_overlap=25 observed_steps=24
+[Pi0.5] joints query=9 predicted span_deg=[0.91 2.37 6.55 8.32 4.93 4.89]
+[Pi0.5] gripper query=9 predicted native_units full[50] min=+0.028 max=+0.028 play[25:50] min=+0.028 max=+0.028
+[Pi0.5] gripper query=9 predicted full +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028
+[Pi0.5] gripper query=9 predicted play +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028 +0.028
+[Pi0.5] joints step=225 cmd_deg=[+7.32 +33.87 -59.42 +54.36 -8.53 +7.68] measured_deg=[+6.82 +33.80 -57.91 +53.75 -6.28 +7.90] max_error_deg=2.248
+[Pi0.5] gripper step=225 cmd=+0.0273 measured=+0.0274
+[Pi0.5] gripper step=226 cmd=+0.0274 measured=+0.0274
+[Pi0.5] gripper step=227 cmd=+0.0277 measured=+0.0274
+[Pi0.5] gripper step=228 cmd=+0.0278 measured=+0.0274
+[Pi0.5] gripper step=229 cmd=+0.0276 measured=+0.0274
+[Pi0.5] gripper step=230 cmd=+0.0279 measured=+0.0274
+[Pi0.5] gripper step=231 cmd=+0.0278 measured=+0.0274
+[Pi0.5] gripper step=232 cmd=+0.0278 measured=+0.0274
+[Pi0.5] gripper step=233 cmd=+0.0277 measured=+0.0274
+[Pi0.5] gripper step=234 cmd=+0.0278 measured=+0.0274
+[Pi0.5] gripper step=235 cmd=+0.0279 measured=+0.0274
+[Pi0.5] gripper step=236 cmd=+0.0279 measured=+0.0274
+[Pi0.5] gripper step=237 cmd=+0.0279 measured=+0.0274
+[Pi0.5] gripper step=238 cmd=+0.0279 measured=+0.0274
+[Pi0.5] gripper step=239 cmd=+0.0280 measured=+0.0274
+[Pi0.5] gripper step=240 cmd=+0.0279 measured=+0.0274
+[Pi0.5] gripper step=241 cmd=+0.0277 measured=+0.0274
+[Pi0.5] gripper step=242 cmd=+0.0279 measured=+0.0275
+[Pi0.5] gripper step=243 cmd=+0.0280 measured=+0.0275
+[Pi0.5] gripper step=244 cmd=+0.0276 measured=+0.0275
+[Pi0.5] gripper step=245 cmd=+0.0277 measured=+0.0275
+[Pi0.5] gripper step=246 cmd=+0.0278 measured=+0.0275
+[Pi0.5] gripper step=247 cmd=+0.0276 measured=+0.0275
+[Pi0.5] gripper step=248 cmd=+0.0276 measured=+0.0275
+[Pi0.5] gripper step=249 cmd=+0.0284 measured=+0.0275
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=10 elapsed=25
+[Pi0.5] merged query=10 step=250 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=10 predicted span_deg=[1.75 2.17 2.85 2.33 2.21 1.95]
+[Pi0.5] gripper query=10 predicted native_units full[50] min=+0.029 max=+0.030 play[25:50] min=+0.029 max=+0.030
+[Pi0.5] gripper query=10 predicted full +0.029 +0.029 +0.029 +0.030 +0.029 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.029 +0.030 +0.030 +0.030 +0.029 +0.030 +0.029 +0.030 +0.029 +0.029 +0.029 +0.029 +0.030 +0.029 +0.029 +0.029 +0.029 +0.029 +0.029 +0.029 +0.029 +0.030 +0.029 +0.030 +0.029 +0.029 +0.029 +0.029 +0.029 +0.030 +0.029 +0.029 +0.029 +0.029 +0.030 +0.029 +0.030 +0.029 +0.030
+[Pi0.5] gripper query=10 predicted play +0.029 +0.029 +0.029 +0.029 +0.029 +0.029 +0.029 +0.030 +0.029 +0.030 +0.029 +0.029 +0.029 +0.029 +0.029 +0.030 +0.029 +0.029 +0.029 +0.029 +0.030 +0.029 +0.030 +0.029 +0.030
+[Pi0.5] joints step=250 cmd_deg=[+6.84 +34.30 -64.89 +62.84 -1.42 +3.36] measured_deg=[+7.10 +34.39 -63.57 +60.65 -7.69 +4.50] max_error_deg=6.271
+[Pi0.5] gripper step=250 cmd=+0.0284 measured=+0.0277
+[Pi0.5] gripper step=251 cmd=+0.0286 measured=+0.0278
+[Pi0.5] gripper step=252 cmd=+0.0287 measured=+0.0279
+[Pi0.5] gripper step=253 cmd=+0.0292 measured=+0.0279
+[Pi0.5] gripper step=254 cmd=+0.0289 measured=+0.0280
+[Pi0.5] gripper step=255 cmd=+0.0294 measured=+0.0283
+[Pi0.5] gripper step=256 cmd=+0.0294 measured=+0.0283
+[Pi0.5] gripper step=257 cmd=+0.0295 measured=+0.0285
+[Pi0.5] gripper step=258 cmd=+0.0295 measured=+0.0287
+[Pi0.5] gripper step=259 cmd=+0.0295 measured=+0.0288
+[Pi0.5] gripper step=260 cmd=+0.0291 measured=+0.0289
+[Pi0.5] gripper step=261 cmd=+0.0292 measured=+0.0290
+[Pi0.5] gripper step=262 cmd=+0.0290 measured=+0.0290
+[Pi0.5] gripper step=263 cmd=+0.0291 measured=+0.0290
+[Pi0.5] gripper step=264 cmd=+0.0293 measured=+0.0290
+[Pi0.5] gripper step=265 cmd=+0.0295 measured=+0.0290
+[Pi0.5] gripper step=266 cmd=+0.0295 measured=+0.0290
+[Pi0.5] gripper step=267 cmd=+0.0291 measured=+0.0291
+[Pi0.5] gripper step=268 cmd=+0.0295 measured=+0.0291
+[Pi0.5] gripper step=269 cmd=+0.0294 measured=+0.0292
+[Pi0.5] gripper step=270 cmd=+0.0297 measured=+0.0292
+[Pi0.5] gripper step=271 cmd=+0.0293 measured=+0.0292
+[Pi0.5] gripper step=272 cmd=+0.0295 measured=+0.0293
+[Pi0.5] gripper step=273 cmd=+0.0292 measured=+0.0293
+[Pi0.5] gripper step=274 cmd=+0.0295 measured=+0.0293
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=11 elapsed=25
+[Pi0.5] merged query=11 step=275 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=11 predicted span_deg=[0.84 4.13 2.14 1.34 1.77 3.56]
+[Pi0.5] gripper query=11 predicted native_units full[50] min=+0.030 max=+0.031 play[25:50] min=+0.030 max=+0.031
+[Pi0.5] gripper query=11 predicted full +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031
+[Pi0.5] gripper query=11 predicted play +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.030 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031
+[Pi0.5] joints step=275 cmd_deg=[+6.83 +43.60 -57.60 +54.78 -11.19 +7.14] measured_deg=[+6.28 +38.23 -63.63 +62.25 -6.68 +4.17] max_error_deg=7.470
+[Pi0.5] gripper step=275 cmd=+0.0295 measured=+0.0292
+[Pi0.5] gripper step=276 cmd=+0.0296 measured=+0.0292
+[Pi0.5] gripper step=277 cmd=+0.0298 measured=+0.0292
+[Pi0.5] gripper step=278 cmd=+0.0301 measured=+0.0292
+[Pi0.5] gripper step=279 cmd=+0.0301 measured=+0.0294
+[Pi0.5] gripper step=280 cmd=+0.0302 measured=+0.0295
+[Pi0.5] gripper step=281 cmd=+0.0300 measured=+0.0296
+[Pi0.5] gripper step=282 cmd=+0.0299 measured=+0.0297
+[Pi0.5] gripper step=283 cmd=+0.0301 measured=+0.0297
+[Pi0.5] gripper step=284 cmd=+0.0299 measured=+0.0297
+[Pi0.5] gripper step=285 cmd=+0.0301 measured=+0.0297
+[Pi0.5] gripper step=286 cmd=+0.0301 measured=+0.0297
+[Pi0.5] gripper step=287 cmd=+0.0301 measured=+0.0297
+[Pi0.5] gripper step=288 cmd=+0.0302 measured=+0.0297
+[Pi0.5] gripper step=289 cmd=+0.0301 measured=+0.0297
+[Pi0.5] gripper step=290 cmd=+0.0303 measured=+0.0297
+[Pi0.5] gripper step=291 cmd=+0.0303 measured=+0.0297
+[Pi0.5] gripper step=292 cmd=+0.0303 measured=+0.0298
+[Pi0.5] gripper step=293 cmd=+0.0303 measured=+0.0298
+[Pi0.5] gripper step=294 cmd=+0.0305 measured=+0.0298
+[Pi0.5] gripper step=295 cmd=+0.0306 measured=+0.0298
+[Pi0.5] gripper step=296 cmd=+0.0307 measured=+0.0299
+[Pi0.5] gripper step=297 cmd=+0.0309 measured=+0.0299
+[Pi0.5] gripper step=298 cmd=+0.0310 measured=+0.0300
+[Pi0.5] received query=12 elapsed=24
+[Pi0.5] gripper step=299 cmd=+0.0314 measured=+0.0302
+[Pi0.5] merged query=12 step=300 configured_overlap=25 observed_steps=24
+[Pi0.5] joints query=12 predicted span_deg=[0.83 3.41 1.43 2.22 2.39 4.85]
+[Pi0.5] gripper query=12 predicted native_units full[50] min=+0.029 max=+0.065 play[25:50] min=+0.055 max=+0.065
+[Pi0.5] gripper query=12 predicted full +0.029 +0.030 +0.030 +0.030 +0.029 +0.029 +0.029 +0.029 +0.030 +0.030 +0.030 +0.031 +0.031 +0.032 +0.033 +0.034 +0.035 +0.038 +0.040 +0.042 +0.046 +0.049 +0.051 +0.053 +0.055 +0.055 +0.056 +0.056 +0.056 +0.056 +0.056 +0.056 +0.056 +0.057 +0.058 +0.059 +0.060 +0.061 +0.062 +0.063 +0.064 +0.064 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.064
+[Pi0.5] gripper query=12 predicted play +0.055 +0.056 +0.056 +0.056 +0.056 +0.056 +0.056 +0.056 +0.057 +0.058 +0.059 +0.060 +0.061 +0.062 +0.063 +0.064 +0.064 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.064
+[Pi0.5] joints step=300 cmd_deg=[+5.48 +39.50 -61.02 +60.16 -10.71 +6.68] measured_deg=[+5.34 +43.60 -60.62 +59.08 -10.36 +6.67] max_error_deg=4.100
+[Pi0.5] gripper step=300 cmd=+0.0317 measured=+0.0302
+[Pi0.5] gripper step=301 cmd=+0.0356 measured=+0.0305
+[Pi0.5] gripper step=302 cmd=+0.0441 measured=+0.0310
+[Pi0.5] gripper step=303 cmd=+0.0526 measured=+0.0321
+[Pi0.5] gripper step=304 cmd=+0.0558 measured=+0.0359
+[Pi0.5] gripper step=305 cmd=+0.0561 measured=+0.0401
+[Pi0.5] gripper step=306 cmd=+0.0559 measured=+0.0440
+[Pi0.5] gripper step=307 cmd=+0.0564 measured=+0.0481
+[Pi0.5] gripper step=308 cmd=+0.0569 measured=+0.0499
+[Pi0.5] gripper step=309 cmd=+0.0575 measured=+0.0521
+[Pi0.5] gripper step=310 cmd=+0.0586 measured=+0.0532
+[Pi0.5] gripper step=311 cmd=+0.0597 measured=+0.0542
+[Pi0.5] gripper step=312 cmd=+0.0609 measured=+0.0556
+[Pi0.5] gripper step=313 cmd=+0.0621 measured=+0.0566
+[Pi0.5] gripper step=314 cmd=+0.0634 measured=+0.0576
+[Pi0.5] gripper step=315 cmd=+0.0641 measured=+0.0590
+[Pi0.5] gripper step=316 cmd=+0.0644 measured=+0.0600
+[Pi0.5] gripper step=317 cmd=+0.0648 measured=+0.0609
+[Pi0.5] gripper step=318 cmd=+0.0649 measured=+0.0620
+[Pi0.5] gripper step=319 cmd=+0.0650 measured=+0.0626
+[Pi0.5] gripper step=320 cmd=+0.0646 measured=+0.0633
+[Pi0.5] gripper step=321 cmd=+0.0646 measured=+0.0636
+[Pi0.5] gripper step=322 cmd=+0.0646 measured=+0.0638
+[Pi0.5] gripper step=323 cmd=+0.0646 measured=+0.0639
+[Pi0.5] gripper step=324 cmd=+0.0644 measured=+0.0640
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=13 elapsed=25
+[Pi0.5] merged query=13 step=325 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=13 predicted span_deg=[1.47 2.97 2.88 1.65 7.61 5.18]
+[Pi0.5] gripper query=13 predicted native_units full[50] min=+0.031 max=+0.052 play[25:50] min=+0.033 max=+0.052
+[Pi0.5] gripper query=13 predicted full +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.031 +0.032 +0.032 +0.032 +0.033 +0.033 +0.034 +0.034 +0.035 +0.036 +0.036 +0.036 +0.036 +0.036 +0.036 +0.036 +0.036 +0.037 +0.037 +0.038 +0.039 +0.041 +0.042 +0.045 +0.046 +0.047 +0.049 +0.051 +0.052
+[Pi0.5] gripper query=13 predicted play +0.033 +0.033 +0.034 +0.034 +0.035 +0.036 +0.036 +0.036 +0.036 +0.036 +0.036 +0.036 +0.036 +0.037 +0.037 +0.038 +0.039 +0.041 +0.042 +0.045 +0.046 +0.047 +0.049 +0.051 +0.052
+[Pi0.5] joints step=325 cmd_deg=[+5.37 +38.90 -63.22 +65.04 -9.79 +11.86] measured_deg=[+5.39 +39.34 -63.73 +64.47 -9.46 +10.73] max_error_deg=1.127
+[Pi0.5] gripper step=325 cmd=+0.0644 measured=+0.0640
+[Pi0.5] gripper step=326 cmd=+0.0598 measured=+0.0640
+[Pi0.5] gripper step=327 cmd=+0.0491 measured=+0.0640
+[Pi0.5] gripper step=328 cmd=+0.0388 measured=+0.0629
+[Pi0.5] gripper step=329 cmd=+0.0349 measured=+0.0600
+[Pi0.5] gripper step=330 cmd=+0.0356 measured=+0.0534
+[Pi0.5] gripper step=331 cmd=+0.0359 measured=+0.0487
+[Pi0.5] gripper step=332 cmd=+0.0358 measured=+0.0443
+[Pi0.5] gripper step=333 cmd=+0.0360 measured=+0.0422
+[Pi0.5] gripper step=334 cmd=+0.0361 measured=+0.0407
+[Pi0.5] gripper step=335 cmd=+0.0364 measured=+0.0391
+[Pi0.5] gripper step=336 cmd=+0.0361 measured=+0.0384
+[Pi0.5] gripper step=337 cmd=+0.0361 measured=+0.0379
+[Pi0.5] gripper step=338 cmd=+0.0370 measured=+0.0374
+[Pi0.5] gripper step=339 cmd=+0.0373 measured=+0.0371
+[Pi0.5] gripper step=340 cmd=+0.0383 measured=+0.0371
+[Pi0.5] gripper step=341 cmd=+0.0395 measured=+0.0371
+[Pi0.5] gripper step=342 cmd=+0.0406 measured=+0.0373
+[Pi0.5] gripper step=343 cmd=+0.0423 measured=+0.0380
+[Pi0.5] gripper step=344 cmd=+0.0446 measured=+0.0385
+[Pi0.5] gripper step=345 cmd=+0.0457 measured=+0.0399
+[Pi0.5] gripper step=346 cmd=+0.0474 measured=+0.0410
+[Pi0.5] gripper step=347 cmd=+0.0494 measured=+0.0427
+[Pi0.5] gripper step=348 cmd=+0.0506 measured=+0.0439
+[Pi0.5] gripper step=349 cmd=+0.0515 measured=+0.0452
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=14 elapsed=25
+[Pi0.5] merged query=14 step=350 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=14 predicted span_deg=[5.74 10.59 2.17 6.74 1.13 6.18]
+[Pi0.5] gripper query=14 predicted native_units full[50] min=+0.064 max=+0.070 play[25:50] min=+0.069 max=+0.070
+[Pi0.5] gripper query=14 predicted full +0.064 +0.064 +0.064 +0.064 +0.064 +0.065 +0.065 +0.065 +0.065 +0.066 +0.066 +0.066 +0.067 +0.067 +0.068 +0.068 +0.068 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] gripper query=14 predicted play +0.069 +0.070 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] joints step=350 cmd_deg=[+5.23 +48.88 -63.77 +59.66 -1.81 +11.24] measured_deg=[+5.21 +41.54 -62.88 +63.29 -6.06 +10.91] max_error_deg=7.341
+[Pi0.5] gripper step=350 cmd=+0.0515 measured=+0.0491
+[Pi0.5] gripper step=351 cmd=+0.0542 measured=+0.0494
+[Pi0.5] gripper step=352 cmd=+0.0605 measured=+0.0503
+[Pi0.5] gripper step=353 cmd=+0.0668 measured=+0.0514
+[Pi0.5] gripper step=354 cmd=+0.0695 measured=+0.0535
+[Pi0.5] gripper step=355 cmd=+0.0694 measured=+0.0577
+[Pi0.5] gripper step=356 cmd=+0.0694 measured=+0.0606
+[Pi0.5] gripper step=357 cmd=+0.0694 measured=+0.0627
+[Pi0.5] gripper step=358 cmd=+0.0694 measured=+0.0649
+[Pi0.5] gripper step=359 cmd=+0.0693 measured=+0.0659
+[Pi0.5] gripper step=360 cmd=+0.0694 measured=+0.0667
+[Pi0.5] gripper step=361 cmd=+0.0692 measured=+0.0675
+[Pi0.5] gripper step=362 cmd=+0.0692 measured=+0.0678
+[Pi0.5] gripper step=363 cmd=+0.0693 measured=+0.0681
+[Pi0.5] gripper step=364 cmd=+0.0693 measured=+0.0683
+[Pi0.5] gripper step=365 cmd=+0.0692 measured=+0.0685
+[Pi0.5] gripper step=366 cmd=+0.0691 measured=+0.0686
+[Pi0.5] gripper step=367 cmd=+0.0693 measured=+0.0687
+[Pi0.5] gripper step=368 cmd=+0.0692 measured=+0.0687
+[Pi0.5] gripper step=369 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=370 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=371 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=372 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=373 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=374 cmd=+0.0690 measured=+0.0688
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=15 elapsed=25
+[Pi0.5] merged query=15 step=375 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=15 predicted span_deg=[1.31 7.51 3.45 4.08 0.69 4.18]
+[Pi0.5] gripper query=15 predicted native_units full[50] min=+0.048 max=+0.070 play[25:50] min=+0.068 max=+0.070
+[Pi0.5] gripper query=15 predicted full +0.048 +0.048 +0.049 +0.050 +0.051 +0.053 +0.054 +0.057 +0.059 +0.061 +0.064 +0.065 +0.067 +0.067 +0.068 +0.068 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.070 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.068 +0.068 +0.068
+[Pi0.5] gripper query=15 predicted play +0.069 +0.069 +0.070 +0.069 +0.070 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.068 +0.068 +0.068
+[Pi0.5] joints step=375 cmd_deg=[+1.08 +51.79 -63.39 +58.47 -8.26 +17.44] measured_deg=[+1.98 +49.80 -63.45 +58.57 -1.82 +15.91] max_error_deg=6.436
+[Pi0.5] gripper step=375 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=376 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=377 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=378 cmd=+0.0694 measured=+0.0688
+[Pi0.5] gripper step=379 cmd=+0.0695 measured=+0.0688
+[Pi0.5] gripper step=380 cmd=+0.0695 measured=+0.0688
+[Pi0.5] gripper step=381 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=382 cmd=+0.0694 measured=+0.0688
+[Pi0.5] gripper step=383 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=384 cmd=+0.0694 measured=+0.0688
+[Pi0.5] gripper step=385 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=386 cmd=+0.0694 measured=+0.0688
+[Pi0.5] gripper step=387 cmd=+0.0692 measured=+0.0688
+[Pi0.5] gripper step=388 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=389 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=390 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=391 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=392 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=393 cmd=+0.0689 measured=+0.0688
+[Pi0.5] gripper step=394 cmd=+0.0688 measured=+0.0688
+[Pi0.5] gripper step=395 cmd=+0.0687 measured=+0.0688
+[Pi0.5] gripper step=396 cmd=+0.0686 measured=+0.0688
+[Pi0.5] gripper step=397 cmd=+0.0680 measured=+0.0688
+[Pi0.5] gripper step=398 cmd=+0.0683 measured=+0.0688
+[Pi0.5] gripper step=399 cmd=+0.0680 measured=+0.0688
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=16 elapsed=25
+[Pi0.5] merged query=16 step=400 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=16 predicted span_deg=[3.54 16.19 3.99 5.47 3.07 3.22]
+[Pi0.5] gripper query=16 predicted native_units full[50] min=+0.069 max=+0.070 play[25:50] min=+0.069 max=+0.069
+[Pi0.5] gripper query=16 predicted full +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] gripper query=16 predicted play +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] joints step=400 cmd_deg=[+5.36 +51.02 -67.00 +60.67 -5.69 +15.45] measured_deg=[+3.19 +50.84 -66.39 +61.32 -6.27 +16.18] max_error_deg=2.178
+[Pi0.5] gripper step=400 cmd=+0.0680 measured=+0.0684
+[Pi0.5] gripper step=401 cmd=+0.0682 measured=+0.0684
+[Pi0.5] gripper step=402 cmd=+0.0686 measured=+0.0684
+[Pi0.5] gripper step=403 cmd=+0.0692 measured=+0.0684
+[Pi0.5] gripper step=404 cmd=+0.0689 measured=+0.0684
+[Pi0.5] gripper step=405 cmd=+0.0691 measured=+0.0684
+[Pi0.5] gripper step=406 cmd=+0.0689 measured=+0.0684
+[Pi0.5] gripper step=407 cmd=+0.0688 measured=+0.0685
+[Pi0.5] gripper step=408 cmd=+0.0690 measured=+0.0685
+[Pi0.5] gripper step=409 cmd=+0.0689 measured=+0.0685
+[Pi0.5] gripper step=410 cmd=+0.0691 measured=+0.0685
+[Pi0.5] gripper step=411 cmd=+0.0694 measured=+0.0685
+[Pi0.5] gripper step=412 cmd=+0.0693 measured=+0.0685
+[Pi0.5] gripper step=413 cmd=+0.0694 measured=+0.0687
+[Pi0.5] gripper step=414 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=415 cmd=+0.0687 measured=+0.0688
+[Pi0.5] gripper step=416 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=417 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=418 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=419 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=420 cmd=+0.0688 measured=+0.0688
+[Pi0.5] gripper step=421 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=422 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=423 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=424 cmd=+0.0692 measured=+0.0688
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=17 elapsed=25
+[Pi0.5] merged query=17 step=425 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=17 predicted span_deg=[1.94 11.53 2.87 3.37 4.73 4.57]
+[Pi0.5] gripper query=17 predicted native_units full[50] min=+0.068 max=+0.070 play[25:50] min=+0.069 max=+0.070
+[Pi0.5] gripper query=17 predicted full +0.069 +0.068 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] gripper query=17 predicted play +0.069 +0.070 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] joints step=425 cmd_deg=[+2.93 +67.86 -67.69 +61.21 +1.22 +17.95] measured_deg=[+4.51 +54.02 -66.80 +58.76 -1.87 +17.38] max_error_deg=13.839
+[Pi0.5] gripper step=425 cmd=+0.0692 measured=+0.0688
+[Pi0.5] gripper step=426 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=427 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=428 cmd=+0.0695 measured=+0.0688
+[Pi0.5] gripper step=429 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=430 cmd=+0.0694 measured=+0.0688
+[Pi0.5] gripper step=431 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=432 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=433 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=434 cmd=+0.0697 measured=+0.0688
+[Pi0.5] gripper step=435 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=436 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=437 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=438 cmd=+0.0695 measured=+0.0688
+[Pi0.5] gripper step=439 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=440 cmd=+0.0692 measured=+0.0688
+[Pi0.5] gripper step=441 cmd=+0.0692 measured=+0.0688
+[Pi0.5] gripper step=442 cmd=+0.0689 measured=+0.0688
+[Pi0.5] gripper step=443 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=444 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=445 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=446 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=447 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=448 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=449 cmd=+0.0690 measured=+0.0688
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=18 elapsed=25
+[Pi0.5] merged query=18 step=450 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=18 predicted span_deg=[2.39 8.03 1.96 1.59 5.65 3.18]
+[Pi0.5] gripper query=18 predicted native_units full[50] min=+0.069 max=+0.070 play[25:50] min=+0.069 max=+0.070
+[Pi0.5] gripper query=18 predicted full +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.070 +0.070 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] gripper query=18 predicted play +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.070 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069 +0.069
+[Pi0.5] joints step=450 cmd_deg=[+2.08 +67.10 -69.31 +57.53 -2.05 +20.53] measured_deg=[+2.27 +64.19 -69.56 +57.50 +0.69 +20.11] max_error_deg=2.915
+[Pi0.5] gripper step=450 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=451 cmd=+0.0690 measured=+0.0688
+[Pi0.5] gripper step=452 cmd=+0.0691 measured=+0.0688
+[Pi0.5] gripper step=453 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=454 cmd=+0.0694 measured=+0.0688
+[Pi0.5] gripper step=455 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=456 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=457 cmd=+0.0692 measured=+0.0688
+[Pi0.5] gripper step=458 cmd=+0.0697 measured=+0.0688
+[Pi0.5] gripper step=459 cmd=+0.0693 measured=+0.0688
+[Pi0.5] gripper step=460 cmd=+0.0692 measured=+0.0689
+[Pi0.5] gripper step=461 cmd=+0.0693 measured=+0.0689
+[Pi0.5] gripper step=462 cmd=+0.0691 measured=+0.0689
+[Pi0.5] gripper step=463 cmd=+0.0694 measured=+0.0689
+[Pi0.5] gripper step=464 cmd=+0.0693 measured=+0.0689
+[Pi0.5] gripper step=465 cmd=+0.0690 measured=+0.0689
+[Pi0.5] gripper step=466 cmd=+0.0695 measured=+0.0689
+[Pi0.5] gripper step=467 cmd=+0.0691 measured=+0.0689
+[Pi0.5] gripper step=468 cmd=+0.0692 measured=+0.0689
+[Pi0.5] gripper step=469 cmd=+0.0693 measured=+0.0689
+[Pi0.5] gripper step=470 cmd=+0.0691 measured=+0.0689
+[Pi0.5] gripper step=471 cmd=+0.0693 measured=+0.0689
+[Pi0.5] gripper step=472 cmd=+0.0689 measured=+0.0689
+[Pi0.5] gripper step=473 cmd=+0.0688 measured=+0.0689
+[Pi0.5] gripper step=474 cmd=+0.0690 measured=+0.0689
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=19 elapsed=25
+[Pi0.5] merged query=19 step=475 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=19 predicted span_deg=[2.35 14.53 1.41 2.21 1.75 2.60]
+[Pi0.5] gripper query=19 predicted native_units full[50] min=+0.068 max=+0.069 play[25:50] min=+0.068 max=+0.069
+[Pi0.5] gripper query=19 predicted full +0.068 +0.069 +0.068 +0.068 +0.069 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.069 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] gripper query=19 predicted play +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] joints step=475 cmd_deg=[+6.78 +64.19 -66.64 +60.05 +4.11 +19.64] measured_deg=[+6.39 +66.17 -66.16 +60.26 +0.47 +19.07] max_error_deg=3.636
+[Pi0.5] gripper step=475 cmd=+0.0690 measured=+0.0689
+[Pi0.5] gripper step=476 cmd=+0.0689 measured=+0.0689
+[Pi0.5] gripper step=477 cmd=+0.0687 measured=+0.0689
+[Pi0.5] gripper step=478 cmd=+0.0683 measured=+0.0689
+[Pi0.5] gripper step=479 cmd=+0.0683 measured=+0.0689
+[Pi0.5] gripper step=480 cmd=+0.0682 measured=+0.0689
+[Pi0.5] gripper step=481 cmd=+0.0683 measured=+0.0688
+[Pi0.5] gripper step=482 cmd=+0.0680 measured=+0.0687
+[Pi0.5] gripper step=483 cmd=+0.0684 measured=+0.0687
+[Pi0.5] gripper step=484 cmd=+0.0683 measured=+0.0686
+[Pi0.5] gripper step=485 cmd=+0.0683 measured=+0.0686
+[Pi0.5] gripper step=486 cmd=+0.0684 measured=+0.0686
+[Pi0.5] gripper step=487 cmd=+0.0683 measured=+0.0685
+[Pi0.5] gripper step=488 cmd=+0.0685 measured=+0.0685
+[Pi0.5] gripper step=489 cmd=+0.0680 measured=+0.0684
+[Pi0.5] gripper step=490 cmd=+0.0682 measured=+0.0684
+[Pi0.5] gripper step=491 cmd=+0.0685 measured=+0.0685
+[Pi0.5] gripper step=492 cmd=+0.0685 measured=+0.0685
+[Pi0.5] gripper step=493 cmd=+0.0683 measured=+0.0685
+[Pi0.5] gripper step=494 cmd=+0.0684 measured=+0.0685
+[Pi0.5] gripper step=495 cmd=+0.0684 measured=+0.0685
+[Pi0.5] gripper step=496 cmd=+0.0683 measured=+0.0685
+[Pi0.5] gripper step=497 cmd=+0.0682 measured=+0.0685
+[Pi0.5] gripper step=498 cmd=+0.0682 measured=+0.0685
+[Pi0.5] gripper step=499 cmd=+0.0682 measured=+0.0685
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=20 elapsed=25
+[Pi0.5] merged query=20 step=500 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=20 predicted span_deg=[2.29 14.75 1.56 3.92 1.83 3.73]
+[Pi0.5] gripper query=20 predicted native_units full[50] min=+0.068 max=+0.069 play[25:50] min=+0.068 max=+0.069
+[Pi0.5] gripper query=20 predicted full +0.068 +0.069 +0.068 +0.069 +0.069 +0.069 +0.069 +0.069 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.069 +0.069 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] gripper query=20 predicted play +0.069 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] joints step=500 cmd_deg=[+0.54 +78.77 -71.63 +60.05 +2.63 +23.00] measured_deg=[+5.25 +66.01 -71.27 +59.87 +3.15 +23.18] max_error_deg=12.762
+[Pi0.5] gripper step=500 cmd=+0.0682 measured=+0.0685
+[Pi0.5] gripper step=501 cmd=+0.0683 measured=+0.0685
+[Pi0.5] gripper step=502 cmd=+0.0684 measured=+0.0685
+[Pi0.5] gripper step=503 cmd=+0.0682 measured=+0.0685
+[Pi0.5] gripper step=504 cmd=+0.0683 measured=+0.0685
+[Pi0.5] gripper step=505 cmd=+0.0684 measured=+0.0685
+[Pi0.5] gripper step=506 cmd=+0.0681 measured=+0.0685
+[Pi0.5] gripper step=507 cmd=+0.0679 measured=+0.0685
+[Pi0.5] gripper step=508 cmd=+0.0683 measured=+0.0685
+[Pi0.5] gripper step=509 cmd=+0.0684 measured=+0.0685
+[Pi0.5] gripper step=510 cmd=+0.0684 measured=+0.0685
+[Pi0.5] gripper step=511 cmd=+0.0682 measured=+0.0685
+[Pi0.5] gripper step=512 cmd=+0.0686 measured=+0.0685
+[Pi0.5] gripper step=513 cmd=+0.0678 measured=+0.0685
+[Pi0.5] gripper step=514 cmd=+0.0681 measured=+0.0685
+[Pi0.5] gripper step=515 cmd=+0.0683 measured=+0.0684
+[Pi0.5] gripper step=516 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=517 cmd=+0.0680 measured=+0.0683
+[Pi0.5] gripper step=518 cmd=+0.0683 measured=+0.0684
+[Pi0.5] gripper step=519 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=520 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=521 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=522 cmd=+0.0685 measured=+0.0683
+[Pi0.5] gripper step=523 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=524 cmd=+0.0681 measured=+0.0683
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=21 elapsed=25
+[Pi0.5] merged query=21 step=525 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=21 predicted span_deg=[7.72 15.32 2.89 4.43 2.12 6.99]
+[Pi0.5] gripper query=21 predicted native_units full[50] min=+0.068 max=+0.069 play[25:50] min=+0.068 max=+0.069
+[Pi0.5] gripper query=21 predicted full +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.069 +0.069 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.069 +0.068 +0.069 +0.068 +0.069 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.069 +0.069 +0.069 +0.068 +0.069 +0.068
+[Pi0.5] gripper query=21 predicted play +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.069 +0.068 +0.069 +0.068 +0.069 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.069 +0.069 +0.069 +0.068 +0.069 +0.068
+[Pi0.5] joints step=525 cmd_deg=[+5.64 +80.26 -69.27 +56.73 +2.70 +22.72] measured_deg=[+1.73 +76.44 -68.94 +57.00 +2.74 +22.82] max_error_deg=3.910
+[Pi0.5] gripper step=525 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=526 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=527 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=528 cmd=+0.0685 measured=+0.0683
+[Pi0.5] gripper step=529 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=530 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=531 cmd=+0.0686 measured=+0.0683
+[Pi0.5] gripper step=532 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=533 cmd=+0.0686 measured=+0.0683
+[Pi0.5] gripper step=534 cmd=+0.0685 measured=+0.0683
+[Pi0.5] gripper step=535 cmd=+0.0686 measured=+0.0683
+[Pi0.5] gripper step=536 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=537 cmd=+0.0687 measured=+0.0683
+[Pi0.5] gripper step=538 cmd=+0.0680 measured=+0.0683
+[Pi0.5] gripper step=539 cmd=+0.0686 measured=+0.0683
+[Pi0.5] gripper step=540 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=541 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=542 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=543 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=544 cmd=+0.0686 measured=+0.0683
+[Pi0.5] gripper step=545 cmd=+0.0689 measured=+0.0683
+[Pi0.5] gripper step=546 cmd=+0.0688 measured=+0.0683
+[Pi0.5] gripper step=547 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=548 cmd=+0.0686 measured=+0.0683
+[Pi0.5] gripper step=549 cmd=+0.0683 measured=+0.0683
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=22 elapsed=25
+[Pi0.5] merged query=22 step=550 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=22 predicted span_deg=[8.50 7.12 1.99 1.82 2.88 1.22]
+[Pi0.5] gripper query=22 predicted native_units full[50] min=+0.068 max=+0.069 play[25:50] min=+0.068 max=+0.069
+[Pi0.5] gripper query=22 predicted full +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] gripper query=22 predicted play +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] joints step=550 cmd_deg=[-0.90 +79.64 -73.75 +64.07 +1.90 +18.07] measured_deg=[+1.66 +80.53 -71.31 +60.04 +1.72 +18.44] max_error_deg=4.030
+[Pi0.5] gripper step=550 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=551 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=552 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=553 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=554 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=555 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=556 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=557 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=558 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=559 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=560 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=561 cmd=+0.0683 measured=+0.0683
+[Pi0.5] gripper step=562 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=563 cmd=+0.0684 measured=+0.0683
+[Pi0.5] gripper step=564 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=565 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=566 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=567 cmd=+0.0680 measured=+0.0683
+[Pi0.5] gripper step=568 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=569 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=570 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=571 cmd=+0.0679 measured=+0.0683
+[Pi0.5] gripper step=572 cmd=+0.0681 measured=+0.0683
+[Pi0.5] gripper step=573 cmd=+0.0678 measured=+0.0683
+[Pi0.5] gripper step=574 cmd=+0.0677 measured=+0.0683
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=23 elapsed=25
+[Pi0.5] merged query=23 step=575 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=23 predicted span_deg=[5.89 13.97 1.06 0.77 3.93 3.32]
+[Pi0.5] gripper query=23 predicted native_units full[50] min=+0.067 max=+0.069 play[25:50] min=+0.067 max=+0.068
+[Pi0.5] gripper query=23 predicted full +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.069 +0.068 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.067
+[Pi0.5] gripper query=23 predicted play +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.067
+[Pi0.5] joints step=575 cmd_deg=[-6.36 +82.26 -67.68 +58.00 +2.36 +22.84] measured_deg=[-5.80 +79.14 -72.93 +63.86 +1.51 +18.93] max_error_deg=5.856
+[Pi0.5] gripper step=575 cmd=+0.0677 measured=+0.0681
+[Pi0.5] gripper step=576 cmd=+0.0677 measured=+0.0680
+[Pi0.5] gripper step=577 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=578 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=579 cmd=+0.0683 measured=+0.0680
+[Pi0.5] gripper step=580 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=581 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=582 cmd=+0.0682 measured=+0.0680
+[Pi0.5] gripper step=583 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=584 cmd=+0.0679 measured=+0.0680
+[Pi0.5] gripper step=585 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=586 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=587 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=588 cmd=+0.0679 measured=+0.0680
+[Pi0.5] gripper step=589 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=590 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=591 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=592 cmd=+0.0677 measured=+0.0680
+[Pi0.5] gripper step=593 cmd=+0.0676 measured=+0.0680
+[Pi0.5] gripper step=594 cmd=+0.0675 measured=+0.0680
+[Pi0.5] gripper step=595 cmd=+0.0676 measured=+0.0680
+[Pi0.5] gripper step=596 cmd=+0.0678 measured=+0.0679
+[Pi0.5] gripper step=597 cmd=+0.0675 measured=+0.0679
+[Pi0.5] gripper step=598 cmd=+0.0673 measured=+0.0679
+[Pi0.5] gripper step=599 cmd=+0.0674 measured=+0.0679
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=24 elapsed=25
+[Pi0.5] merged query=24 step=600 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=24 predicted span_deg=[2.71 9.84 1.31 2.47 2.50 2.84]
+[Pi0.5] gripper query=24 predicted native_units full[50] min=+0.068 max=+0.069 play[25:50] min=+0.068 max=+0.069
+[Pi0.5] gripper query=24 predicted full +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.069 +0.068 +0.069 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] gripper query=24 predicted play +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.069 +0.068 +0.068 +0.068 +0.069 +0.068 +0.069 +0.069 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] joints step=600 cmd_deg=[-3.88 +93.06 -72.46 +59.79 -1.73 +22.35] measured_deg=[-3.90 +88.77 -71.05 +59.72 +0.00 +22.90] max_error_deg=4.289
+[Pi0.5] gripper step=600 cmd=+0.0674 measured=+0.0675
+[Pi0.5] gripper step=601 cmd=+0.0675 measured=+0.0675
+[Pi0.5] gripper step=602 cmd=+0.0679 measured=+0.0675
+[Pi0.5] gripper step=603 cmd=+0.0681 measured=+0.0675
+[Pi0.5] gripper step=604 cmd=+0.0682 measured=+0.0675
+[Pi0.5] gripper step=605 cmd=+0.0683 measured=+0.0675
+[Pi0.5] gripper step=606 cmd=+0.0682 measured=+0.0676
+[Pi0.5] gripper step=607 cmd=+0.0682 measured=+0.0677
+[Pi0.5] gripper step=608 cmd=+0.0684 measured=+0.0677
+[Pi0.5] gripper step=609 cmd=+0.0682 measured=+0.0677
+[Pi0.5] gripper step=610 cmd=+0.0681 measured=+0.0678
+[Pi0.5] gripper step=611 cmd=+0.0686 measured=+0.0677
+[Pi0.5] gripper step=612 cmd=+0.0684 measured=+0.0678
+[Pi0.5] gripper step=613 cmd=+0.0685 measured=+0.0680
+[Pi0.5] gripper step=614 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=615 cmd=+0.0685 measured=+0.0680
+[Pi0.5] gripper step=616 cmd=+0.0685 measured=+0.0680
+[Pi0.5] gripper step=617 cmd=+0.0686 measured=+0.0681
+[Pi0.5] gripper step=618 cmd=+0.0686 measured=+0.0680
+[Pi0.5] gripper step=619 cmd=+0.0685 measured=+0.0680
+[Pi0.5] gripper step=620 cmd=+0.0684 measured=+0.0680
+[Pi0.5] gripper step=621 cmd=+0.0682 measured=+0.0680
+[Pi0.5] gripper step=622 cmd=+0.0684 measured=+0.0680
+[Pi0.5] gripper step=623 cmd=+0.0684 measured=+0.0680
+[Pi0.5] gripper step=624 cmd=+0.0685 measured=+0.0680
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=25 elapsed=25
+[Pi0.5] merged query=25 step=625 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=25 predicted span_deg=[2.29 8.46 1.32 2.04 2.54 3.06]
+[Pi0.5] gripper query=25 predicted native_units full[50] min=+0.067 max=+0.068 play[25:50] min=+0.068 max=+0.068
+[Pi0.5] gripper query=25 predicted full +0.068 +0.068 +0.068 +0.068 +0.067 +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] gripper query=25 predicted play +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] joints step=625 cmd_deg=[-7.78 +90.22 -73.27 +65.48 +0.48 +22.53] measured_deg=[-6.41 +92.88 -73.43 +64.24 -0.51 +21.86] max_error_deg=2.664
+[Pi0.5] gripper step=625 cmd=+0.0685 measured=+0.0680
+[Pi0.5] gripper step=626 cmd=+0.0684 measured=+0.0680
+[Pi0.5] gripper step=627 cmd=+0.0682 measured=+0.0680
+[Pi0.5] gripper step=628 cmd=+0.0682 measured=+0.0680
+[Pi0.5] gripper step=629 cmd=+0.0682 measured=+0.0680
+[Pi0.5] gripper step=630 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=631 cmd=+0.0679 measured=+0.0680
+[Pi0.5] gripper step=632 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=633 cmd=+0.0679 measured=+0.0680
+[Pi0.5] gripper step=634 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=635 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=636 cmd=+0.0679 measured=+0.0680
+[Pi0.5] gripper step=637 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=638 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=639 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=640 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=641 cmd=+0.0683 measured=+0.0680
+[Pi0.5] gripper step=642 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=643 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=644 cmd=+0.0676 measured=+0.0680
+[Pi0.5] gripper step=645 cmd=+0.0678 measured=+0.0680
+[Pi0.5] gripper step=646 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=647 cmd=+0.0682 measured=+0.0680
+[Pi0.5] gripper step=648 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=649 cmd=+0.0682 measured=+0.0680
+[Pi0.5] received query=26 elapsed=25
+[Pi0.5] merged query=26 step=650 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=26 predicted span_deg=[1.21 7.12 0.66 2.13 0.88 1.25]
+[Pi0.5] gripper query=26 predicted native_units full[50] min=+0.066 max=+0.068 play[25:50] min=+0.066 max=+0.068
+[Pi0.5] gripper query=26 predicted full +0.067 +0.067 +0.067 +0.068 +0.068 +0.067 +0.068 +0.068 +0.068 +0.067 +0.067 +0.067 +0.068 +0.067 +0.068 +0.067 +0.067 +0.067 +0.067 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.068 +0.067 +0.068 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.068 +0.068 +0.068 +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.066
+[Pi0.5] gripper query=26 predicted play +0.068 +0.067 +0.068 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.068 +0.068 +0.068 +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.066
+[Pi0.5] joints step=650 cmd_deg=[-5.06 +96.88 -72.27 +61.28 -1.76 +24.20] measured_deg=[-7.18 +93.42 -72.12 +64.76 -0.92 +24.81] max_error_deg=3.487
+[Pi0.5] gripper step=650 cmd=+0.0682 measured=+0.0680
+[Pi0.5] gripper step=651 cmd=+0.0681 measured=+0.0680
+[Pi0.5] gripper step=652 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=653 cmd=+0.0676 measured=+0.0680
+[Pi0.5] gripper step=654 cmd=+0.0676 measured=+0.0680
+[Pi0.5] gripper step=655 cmd=+0.0673 measured=+0.0679
+[Pi0.5] gripper step=656 cmd=+0.0673 measured=+0.0679
+[Pi0.5] gripper step=657 cmd=+0.0674 measured=+0.0677
+[Pi0.5] gripper step=658 cmd=+0.0675 measured=+0.0676
+[Pi0.5] gripper step=659 cmd=+0.0674 measured=+0.0676
+[Pi0.5] gripper step=660 cmd=+0.0675 measured=+0.0676
+[Pi0.5] gripper step=661 cmd=+0.0675 measured=+0.0675
+[Pi0.5] gripper step=662 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=663 cmd=+0.0674 measured=+0.0676
+[Pi0.5] gripper step=664 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=665 cmd=+0.0675 measured=+0.0676
+[Pi0.5] gripper step=666 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=667 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=668 cmd=+0.0677 measured=+0.0676
+[Pi0.5] gripper step=669 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=670 cmd=+0.0672 measured=+0.0676
+[Pi0.5] gripper step=671 cmd=+0.0673 measured=+0.0676
+[Pi0.5] gripper step=672 cmd=+0.0670 measured=+0.0674
+[Pi0.5] gripper step=673 cmd=+0.0667 measured=+0.0674
+[Pi0.5] received query=27 elapsed=24
+[Pi0.5] gripper step=674 cmd=+0.0664 measured=+0.0673
+[Pi0.5] merged query=27 step=675 configured_overlap=25 observed_steps=24
+[Pi0.5] joints query=27 predicted span_deg=[0.74 7.68 1.87 3.77 1.02 2.71]
+[Pi0.5] gripper query=27 predicted native_units full[50] min=+0.068 max=+0.068 play[25:50] min=+0.068 max=+0.068
+[Pi0.5] gripper query=27 predicted full +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] gripper query=27 predicted play +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068
+[Pi0.5] joints step=675 cmd_deg=[-6.58 +98.30 -75.73 +62.96 -1.53 +23.16] measured_deg=[-5.98 +98.10 -75.60 +62.90 -1.43 +22.29] max_error_deg=0.867
+[Pi0.5] gripper step=675 cmd=+0.0664 measured=+0.0671
+[Pi0.5] gripper step=676 cmd=+0.0666 measured=+0.0670
+[Pi0.5] gripper step=677 cmd=+0.0673 measured=+0.0669
+[Pi0.5] gripper step=678 cmd=+0.0678 measured=+0.0669
+[Pi0.5] gripper step=679 cmd=+0.0678 measured=+0.0670
+[Pi0.5] gripper step=680 cmd=+0.0680 measured=+0.0671
+[Pi0.5] gripper step=681 cmd=+0.0678 measured=+0.0672
+[Pi0.5] gripper step=682 cmd=+0.0681 measured=+0.0673
+[Pi0.5] gripper step=683 cmd=+0.0680 measured=+0.0673
+[Pi0.5] gripper step=684 cmd=+0.0679 measured=+0.0675
+[Pi0.5] gripper step=685 cmd=+0.0678 measured=+0.0675
+[Pi0.5] gripper step=686 cmd=+0.0677 measured=+0.0675
+[Pi0.5] gripper step=687 cmd=+0.0679 measured=+0.0675
+[Pi0.5] gripper step=688 cmd=+0.0679 measured=+0.0675
+[Pi0.5] gripper step=689 cmd=+0.0676 measured=+0.0675
+[Pi0.5] gripper step=690 cmd=+0.0677 measured=+0.0675
+[Pi0.5] gripper step=691 cmd=+0.0679 measured=+0.0675
+[Pi0.5] gripper step=692 cmd=+0.0680 measured=+0.0675
+[Pi0.5] gripper step=693 cmd=+0.0679 measured=+0.0675
+[Pi0.5] gripper step=694 cmd=+0.0681 measured=+0.0675
+[Pi0.5] gripper step=695 cmd=+0.0682 measured=+0.0675
+[Pi0.5] gripper step=696 cmd=+0.0679 measured=+0.0675
+[Pi0.5] gripper step=697 cmd=+0.0681 measured=+0.0676
+[Pi0.5] gripper step=698 cmd=+0.0680 measured=+0.0676
+[Pi0.5] gripper step=699 cmd=+0.0677 measured=+0.0676
+[Pi0.5] received query=28 elapsed=25
+[Pi0.5] merged query=28 step=700 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=28 predicted span_deg=[0.99 7.96 1.66 0.95 0.55 1.31]
+[Pi0.5] gripper query=28 predicted native_units full[50] min=+0.067 max=+0.068 play[25:50] min=+0.067 max=+0.068
+[Pi0.5] gripper query=28 predicted full +0.067 +0.067 +0.067 +0.067 +0.067 +0.068 +0.068 +0.068 +0.067 +0.068 +0.068 +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.068 +0.067 +0.067 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067
+[Pi0.5] gripper query=28 predicted play +0.068 +0.068 +0.068 +0.068 +0.067 +0.068 +0.067 +0.067 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067
+[Pi0.5] joints step=700 cmd_deg=[-6.71 +99.71 -72.78 +61.53 -0.20 +26.62] measured_deg=[-6.62 +97.94 -73.56 +62.26 +0.00 +26.43] max_error_deg=1.772
+[Pi0.5] gripper step=700 cmd=+0.0677 measured=+0.0676
+[Pi0.5] gripper step=701 cmd=+0.0675 measured=+0.0676
+[Pi0.5] gripper step=702 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=703 cmd=+0.0677 measured=+0.0676
+[Pi0.5] gripper step=704 cmd=+0.0674 measured=+0.0676
+[Pi0.5] gripper step=705 cmd=+0.0675 measured=+0.0676
+[Pi0.5] gripper step=706 cmd=+0.0673 measured=+0.0675
+[Pi0.5] gripper step=707 cmd=+0.0674 measured=+0.0675
+[Pi0.5] gripper step=708 cmd=+0.0677 measured=+0.0675
+[Pi0.5] gripper step=709 cmd=+0.0675 measured=+0.0674
+[Pi0.5] gripper step=710 cmd=+0.0674 measured=+0.0675
+[Pi0.5] gripper step=711 cmd=+0.0673 measured=+0.0675
+[Pi0.5] gripper step=712 cmd=+0.0673 measured=+0.0675
+[Pi0.5] gripper step=713 cmd=+0.0674 measured=+0.0675
+[Pi0.5] gripper step=714 cmd=+0.0673 measured=+0.0675
+[Pi0.5] gripper step=715 cmd=+0.0673 measured=+0.0675
+[Pi0.5] gripper step=716 cmd=+0.0675 measured=+0.0675
+[Pi0.5] gripper step=717 cmd=+0.0676 measured=+0.0674
+[Pi0.5] gripper step=718 cmd=+0.0672 measured=+0.0674
+[Pi0.5] gripper step=719 cmd=+0.0669 measured=+0.0674
+[Pi0.5] gripper step=720 cmd=+0.0671 measured=+0.0674
+[Pi0.5] gripper step=721 cmd=+0.0673 measured=+0.0672
+[Pi0.5] gripper step=722 cmd=+0.0670 measured=+0.0672
+[Pi0.5] gripper step=723 cmd=+0.0668 measured=+0.0672
+[Pi0.5] received query=29 elapsed=24
+[Pi0.5] gripper step=724 cmd=+0.0669 measured=+0.0671
+[Pi0.5] merged query=29 step=725 configured_overlap=25 observed_steps=24
+[Pi0.5] joints query=29 predicted span_deg=[1.24 7.05 1.51 0.89 1.31 1.30]
+[Pi0.5] gripper query=29 predicted native_units full[50] min=+0.067 max=+0.068 play[25:50] min=+0.067 max=+0.068
+[Pi0.5] gripper query=29 predicted full +0.067 +0.067 +0.067 +0.067 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.068 +0.067 +0.067 +0.067 +0.067 +0.068 +0.067 +0.068 +0.067 +0.067 +0.067 +0.067 +0.068 +0.067 +0.068 +0.068 +0.067 +0.067 +0.068 +0.068 +0.068 +0.068 +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.068 +0.067 +0.068
+[Pi0.5] gripper query=29 predicted play +0.067 +0.067 +0.068 +0.067 +0.068 +0.068 +0.067 +0.067 +0.068 +0.068 +0.068 +0.068 +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.068 +0.067 +0.068
+[Pi0.5] joints step=725 cmd_deg=[-4.74 +104.63 -78.45 +63.56 -1.06 +23.01] measured_deg=[-4.73 +101.57 -74.68 +63.15 -1.57 +25.36] max_error_deg=3.768
+[Pi0.5] gripper step=725 cmd=+0.0671 measured=+0.0670
+[Pi0.5] gripper step=726 cmd=+0.0671 measured=+0.0670
+[Pi0.5] gripper step=727 cmd=+0.0675 measured=+0.0670
+[Pi0.5] gripper step=728 cmd=+0.0673 measured=+0.0670
+[Pi0.5] gripper step=729 cmd=+0.0676 measured=+0.0670
+[Pi0.5] gripper step=730 cmd=+0.0676 measured=+0.0670
+[Pi0.5] gripper step=731 cmd=+0.0673 measured=+0.0670
+[Pi0.5] gripper step=732 cmd=+0.0674 measured=+0.0672
+[Pi0.5] gripper step=733 cmd=+0.0677 measured=+0.0672
+[Pi0.5] gripper step=734 cmd=+0.0676 measured=+0.0672
+[Pi0.5] gripper step=735 cmd=+0.0675 measured=+0.0673
+[Pi0.5] gripper step=736 cmd=+0.0677 measured=+0.0674
+[Pi0.5] gripper step=737 cmd=+0.0675 measured=+0.0674
+[Pi0.5] gripper step=738 cmd=+0.0677 measured=+0.0675
+[Pi0.5] gripper step=739 cmd=+0.0676 measured=+0.0675
+[Pi0.5] gripper step=740 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=741 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=742 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=743 cmd=+0.0677 measured=+0.0676
+[Pi0.5] gripper step=744 cmd=+0.0675 measured=+0.0676
+[Pi0.5] gripper step=745 cmd=+0.0677 measured=+0.0676
+[Pi0.5] gripper step=746 cmd=+0.0674 measured=+0.0676
+[Pi0.5] gripper step=747 cmd=+0.0676 measured=+0.0676
+[Pi0.5] gripper step=748 cmd=+0.0673 measured=+0.0676
+[Pi0.5] gripper step=749 cmd=+0.0675 measured=+0.0676
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=30 elapsed=25
+[Pi0.5] merged query=30 step=750 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=30 predicted span_deg=[0.72 5.60 1.52 1.11 2.55 1.73]
+[Pi0.5] gripper query=30 predicted native_units full[50] min=+0.067 max=+0.067 play[25:50] min=+0.067 max=+0.067
+[Pi0.5] gripper query=30 predicted full +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067
+[Pi0.5] gripper query=30 predicted play +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067
+[Pi0.5] joints step=750 cmd_deg=[-4.94 +102.51 -75.71 +62.08 +0.37 +27.68] measured_deg=[-4.84 +104.31 -77.53 +61.97 +0.58 +23.54] max_error_deg=4.141
+[Pi0.5] gripper step=750 cmd=+0.0675 measured=+0.0676
+[Pi0.5] gripper step=751 cmd=+0.0674 measured=+0.0676
+[Pi0.5] gripper step=752 cmd=+0.0673 measured=+0.0676
+[Pi0.5] gripper step=753 cmd=+0.0671 measured=+0.0676
+[Pi0.5] gripper step=754 cmd=+0.0671 measured=+0.0676
+[Pi0.5] gripper step=755 cmd=+0.0672 measured=+0.0676
+[Pi0.5] gripper step=756 cmd=+0.0670 measured=+0.0674
+[Pi0.5] gripper step=757 cmd=+0.0669 measured=+0.0674
+[Pi0.5] gripper step=758 cmd=+0.0671 measured=+0.0674
+[Pi0.5] gripper step=759 cmd=+0.0671 measured=+0.0673
+[Pi0.5] gripper step=760 cmd=+0.0671 measured=+0.0673
+[Pi0.5] gripper step=761 cmd=+0.0672 measured=+0.0673
+[Pi0.5] gripper step=762 cmd=+0.0672 measured=+0.0673
+[Pi0.5] gripper step=763 cmd=+0.0673 measured=+0.0673
+[Pi0.5] gripper step=764 cmd=+0.0673 measured=+0.0673
+[Pi0.5] gripper step=765 cmd=+0.0674 measured=+0.0673
+[Pi0.5] gripper step=766 cmd=+0.0673 measured=+0.0673
+[Pi0.5] gripper step=767 cmd=+0.0673 measured=+0.0673
+[Pi0.5] gripper step=768 cmd=+0.0675 measured=+0.0673
+[Pi0.5] gripper step=769 cmd=+0.0675 measured=+0.0673
+[Pi0.5] gripper step=770 cmd=+0.0675 measured=+0.0673
+[Pi0.5] gripper step=771 cmd=+0.0675 measured=+0.0673
+[Pi0.5] gripper step=772 cmd=+0.0673 measured=+0.0673
+[Pi0.5] gripper step=773 cmd=+0.0672 measured=+0.0673
+[Pi0.5] gripper step=774 cmd=+0.0672 measured=+0.0673
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=31 elapsed=25
+[Pi0.5] merged query=31 step=775 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=31 predicted span_deg=[0.85 5.83 1.54 1.71 1.50 3.86]
+[Pi0.5] gripper query=31 predicted native_units full[50] min=+0.067 max=+0.068 play[25:50] min=+0.067 max=+0.068
+[Pi0.5] gripper query=31 predicted full +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067
+[Pi0.5] gripper query=31 predicted play +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067
+[Pi0.5] joints step=775 cmd_deg=[-3.10 +105.65 -76.56 +63.16 +0.89 +24.15] measured_deg=[-3.00 +104.67 -77.08 +63.47 +0.00 +24.79] max_error_deg=0.980
+[Pi0.5] gripper step=775 cmd=+0.0672 measured=+0.0673
+[Pi0.5] gripper step=776 cmd=+0.0674 measured=+0.0673
+[Pi0.5] gripper step=777 cmd=+0.0677 measured=+0.0674
+[Pi0.5] gripper step=778 cmd=+0.0680 measured=+0.0675
+[Pi0.5] gripper step=779 cmd=+0.0681 measured=+0.0676
+[Pi0.5] gripper step=780 cmd=+0.0681 measured=+0.0677
+[Pi0.5] gripper step=781 cmd=+0.0680 measured=+0.0680
+[Pi0.5] gripper step=782 cmd=+0.0680 measured=+0.0682
+[Pi0.5] gripper step=783 cmd=+0.0681 measured=+0.0685
+[Pi0.5] gripper step=784 cmd=+0.0680 measured=+0.0685
+[Pi0.5] gripper step=785 cmd=+0.0679 measured=+0.0686
+[Pi0.5] gripper step=786 cmd=+0.0681 measured=+0.0688
+[Pi0.5] gripper step=787 cmd=+0.0681 measured=+0.0691
+[Pi0.5] gripper step=788 cmd=+0.0679 measured=+0.0687
+[Pi0.5] gripper step=789 cmd=+0.0679 measured=+0.0687
+[Pi0.5] gripper step=790 cmd=+0.0681 measured=+0.0685
+[Pi0.5] gripper step=791 cmd=+0.0682 measured=+0.0684
+[Pi0.5] gripper step=792 cmd=+0.0680 measured=+0.0684
+[Pi0.5] gripper step=793 cmd=+0.0682 measured=+0.0683
+[Pi0.5] gripper step=794 cmd=+0.0678 measured=+0.0683
+[Pi0.5] gripper step=795 cmd=+0.0679 measured=+0.0683
+[Pi0.5] gripper step=796 cmd=+0.0680 measured=+0.0683
+[Pi0.5] gripper step=797 cmd=+0.0678 measured=+0.0683
+[Pi0.5] gripper step=798 cmd=+0.0678 measured=+0.0683
+[Pi0.5] gripper step=799 cmd=+0.0673 measured=+0.0683
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=32 elapsed=25
+[Pi0.5] merged query=32 step=800 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=32 predicted span_deg=[1.57 4.30 0.98 2.22 1.63 3.48]
+[Pi0.5] gripper query=32 predicted native_units full[50] min=+0.065 max=+0.067 play[25:50] min=+0.065 max=+0.067
+[Pi0.5] gripper query=32 predicted full +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.066 +0.066 +0.066 +0.067 +0.066 +0.066 +0.067 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.065 +0.065
+[Pi0.5] gripper query=32 predicted play +0.066 +0.066 +0.067 +0.066 +0.066 +0.067 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.065 +0.065
+[Pi0.5] joints step=800 cmd_deg=[-4.37 +108.98 -78.57 +60.60 +1.65 +27.47] measured_deg=[-4.05 +108.03 -78.07 +60.85 +1.27 +27.07] max_error_deg=0.942
+[Pi0.5] gripper step=800 cmd=+0.0673 measured=+0.0676
+[Pi0.5] gripper step=801 cmd=+0.0672 measured=+0.0676
+[Pi0.5] gripper step=802 cmd=+0.0669 measured=+0.0674
+[Pi0.5] gripper step=803 cmd=+0.0665 measured=+0.0674
+[Pi0.5] gripper step=804 cmd=+0.0665 measured=+0.0673
+[Pi0.5] gripper step=805 cmd=+0.0667 measured=+0.0671
+[Pi0.5] gripper step=806 cmd=+0.0663 measured=+0.0670
+[Pi0.5] gripper step=807 cmd=+0.0664 measured=+0.0669
+[Pi0.5] gripper step=808 cmd=+0.0661 measured=+0.0668
+[Pi0.5] gripper step=809 cmd=+0.0663 measured=+0.0668
+[Pi0.5] gripper step=810 cmd=+0.0658 measured=+0.0666
+[Pi0.5] gripper step=811 cmd=+0.0663 measured=+0.0665
+[Pi0.5] gripper step=812 cmd=+0.0660 measured=+0.0664
+[Pi0.5] gripper step=813 cmd=+0.0661 measured=+0.0664
+[Pi0.5] gripper step=814 cmd=+0.0660 measured=+0.0663
+[Pi0.5] gripper step=815 cmd=+0.0661 measured=+0.0663
+[Pi0.5] gripper step=816 cmd=+0.0662 measured=+0.0661
+[Pi0.5] gripper step=817 cmd=+0.0661 measured=+0.0661
+[Pi0.5] gripper step=818 cmd=+0.0657 measured=+0.0661
+[Pi0.5] gripper step=819 cmd=+0.0659 measured=+0.0661
+[Pi0.5] gripper step=820 cmd=+0.0661 measured=+0.0661
+[Pi0.5] gripper step=821 cmd=+0.0657 measured=+0.0661
+[Pi0.5] gripper step=822 cmd=+0.0658 measured=+0.0661
+[Pi0.5] gripper step=823 cmd=+0.0654 measured=+0.0661
+[Pi0.5] gripper step=824 cmd=+0.0648 measured=+0.0661
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=33 elapsed=25
+[Pi0.5] merged query=33 step=825 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=33 predicted span_deg=[1.37 7.16 1.49 1.30 1.10 3.22]
+[Pi0.5] gripper query=33 predicted native_units full[50] min=+0.064 max=+0.068 play[25:50] min=+0.064 max=+0.067
+[Pi0.5] gripper query=33 predicted full +0.067 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.068 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.067 +0.066 +0.067 +0.067 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.065 +0.065 +0.065 +0.064 +0.064
+[Pi0.5] gripper query=33 predicted play +0.067 +0.067 +0.067 +0.066 +0.067 +0.067 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.066 +0.065 +0.065 +0.065 +0.064 +0.064
+[Pi0.5] joints step=825 cmd_deg=[-3.52 +107.82 -78.67 +61.41 -0.52 +28.05] measured_deg=[-4.08 +107.89 -78.89 +60.20 +1.15 +27.87] max_error_deg=1.663
+[Pi0.5] gripper step=825 cmd=+0.0648 measured=+0.0656
+[Pi0.5] gripper step=826 cmd=+0.0652 measured=+0.0655
+[Pi0.5] gripper step=827 cmd=+0.0658 measured=+0.0652
+[Pi0.5] gripper step=828 cmd=+0.0659 measured=+0.0653
+[Pi0.5] gripper step=829 cmd=+0.0666 measured=+0.0653
+[Pi0.5] gripper step=830 cmd=+0.0665 measured=+0.0654
+[Pi0.5] gripper step=831 cmd=+0.0661 measured=+0.0657
+[Pi0.5] gripper step=832 cmd=+0.0661 measured=+0.0658
+[Pi0.5] gripper step=833 cmd=+0.0661 measured=+0.0658
+[Pi0.5] gripper step=834 cmd=+0.0659 measured=+0.0658
+[Pi0.5] gripper step=835 cmd=+0.0662 measured=+0.0658
+[Pi0.5] gripper step=836 cmd=+0.0660 measured=+0.0658
+[Pi0.5] gripper step=837 cmd=+0.0663 measured=+0.0658
+[Pi0.5] gripper step=838 cmd=+0.0661 measured=+0.0658
+[Pi0.5] gripper step=839 cmd=+0.0662 measured=+0.0658
+[Pi0.5] gripper step=840 cmd=+0.0658 measured=+0.0658
+[Pi0.5] gripper step=841 cmd=+0.0662 measured=+0.0658
+[Pi0.5] gripper step=842 cmd=+0.0662 measured=+0.0658
+[Pi0.5] gripper step=843 cmd=+0.0659 measured=+0.0658
+[Pi0.5] gripper step=844 cmd=+0.0657 measured=+0.0659
+[Pi0.5] gripper step=845 cmd=+0.0655 measured=+0.0659
+[Pi0.5] gripper step=846 cmd=+0.0651 measured=+0.0659
+[Pi0.5] gripper step=847 cmd=+0.0649 measured=+0.0657
+[Pi0.5] gripper step=848 cmd=+0.0643 measured=+0.0657
+[Pi0.5] gripper step=849 cmd=+0.0637 measured=+0.0656
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=34 elapsed=25
+[Pi0.5] merged query=34 step=850 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=34 predicted span_deg=[1.17 3.61 2.17 1.14 0.66 2.75]
+[Pi0.5] gripper query=34 predicted native_units full[50] min=+0.029 max=+0.066 play[25:50] min=+0.029 max=+0.065
+[Pi0.5] gripper query=34 predicted full +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.066 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.065 +0.064 +0.065 +0.065 +0.065 +0.064 +0.063 +0.062 +0.059 +0.057 +0.054 +0.050 +0.047 +0.042 +0.038 +0.033 +0.031 +0.029 +0.029 +0.030 +0.029 +0.029
+[Pi0.5] gripper query=34 predicted play +0.065 +0.065 +0.065 +0.065 +0.064 +0.065 +0.065 +0.065 +0.064 +0.063 +0.062 +0.059 +0.057 +0.054 +0.050 +0.047 +0.042 +0.038 +0.033 +0.031 +0.029 +0.029 +0.030 +0.029 +0.029
+[Pi0.5] joints step=850 cmd_deg=[-4.52 +111.08 -80.69 +61.47 +2.10 +24.36] measured_deg=[-4.08 +107.89 -78.95 +60.23 +1.15 +27.87] max_error_deg=3.512
+[Pi0.5] gripper step=850 cmd=+0.0637 measured=+0.0646
+[Pi0.5] gripper step=851 cmd=+0.0639 measured=+0.0644
+[Pi0.5] gripper step=852 cmd=+0.0644 measured=+0.0642
+[Pi0.5] gripper step=853 cmd=+0.0647 measured=+0.0642
+[Pi0.5] gripper step=854 cmd=+0.0645 measured=+0.0642
+[Pi0.5] gripper step=855 cmd=+0.0648 measured=+0.0643
+[Pi0.5] gripper step=856 cmd=+0.0647 measured=+0.0643
+[Pi0.5] gripper step=857 cmd=+0.0645 measured=+0.0644
+[Pi0.5] gripper step=858 cmd=+0.0644 measured=+0.0644
+[Pi0.5] gripper step=859 cmd=+0.0633 measured=+0.0644
+[Pi0.5] gripper step=860 cmd=+0.0617 measured=+0.0644
+[Pi0.5] gripper step=861 cmd=+0.0593 measured=+0.0641
+[Pi0.5] gripper step=862 cmd=+0.0569 measured=+0.0635
+[Pi0.5] gripper step=863 cmd=+0.0540 measured=+0.0621
+[Pi0.5] gripper step=864 cmd=+0.0505 measured=+0.0608
+[Pi0.5] gripper step=865 cmd=+0.0466 measured=+0.0582
+[Pi0.5] gripper step=866 cmd=+0.0424 measured=+0.0563
+[Pi0.5] gripper step=867 cmd=+0.0380 measured=+0.0526
+[Pi0.5] gripper step=868 cmd=+0.0334 measured=+0.0500
+[Pi0.5] gripper step=869 cmd=+0.0309 measured=+0.0456
+[Pi0.5] gripper step=870 cmd=+0.0292 measured=+0.0426
+[Pi0.5] gripper step=871 cmd=+0.0291 measured=+0.0397
+[Pi0.5] gripper step=872 cmd=+0.0297 measured=+0.0365
+[Pi0.5] gripper step=873 cmd=+0.0294 measured=+0.0351
+[Pi0.5] gripper step=874 cmd=+0.0287 measured=+0.0344
+[Pi0.5] Waiting for inference; holding last target (request timeout 667 ms)
+[Pi0.5] received query=35 elapsed=25
+[Pi0.5] merged query=35 step=875 configured_overlap=25 observed_steps=25
+[Pi0.5] joints query=35 predicted span_deg=[1.56 2.49 1.15 0.76 0.43 2.46]
+[Pi0.5] gripper query=35 predicted native_units full[50] min=+0.033 max=+0.064 play[25:50] min=+0.033 max=+0.062
+[Pi0.5] gripper query=35 predicted full +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.064 +0.063 +0.063 +0.063 +0.063 +0.063 +0.063 +0.063 +0.062 +0.062 +0.062 +0.062 +0.061 +0.062 +0.061 +0.060 +0.060 +0.059 +0.058 +0.056 +0.054 +0.051 +0.048 +0.045 +0.042 +0.040 +0.038 +0.036 +0.035 +0.034 +0.034 +0.034 +0.034 +0.033 +0.033
+[Pi0.5] gripper query=35 predicted play +0.062 +0.062 +0.061 +0.062 +0.061 +0.060 +0.060 +0.059 +0.058 +0.056 +0.054 +0.051 +0.048 +0.045 +0.042 +0.040 +0.038 +0.036 +0.035 +0.034 +0.034 +0.034 +0.034 +0.033 +0.033
+[Pi0.5] joints step=875 cmd_deg=[-4.46 +107.98 -78.80 +60.01 +0.59 +29.84] measured_deg=[-4.08 +107.89 -78.95 +60.23 +1.15 +27.91] max_error_deg=1.927
+[Pi0.5] gripper step=875 cmd=+0.0287 measured=+0.0340
+[Pi0.5] gripper step=876 cmd=+0.0337 measured=+0.0340
+[Pi0.5] gripper step=877 cmd=+0.0450 measured=+0.0341
+[Pi0.5] gripper step=878 cmd=+0.0567 measured=+0.0347
+[Pi0.5] gripper step=879 cmd=+0.0612 measured=+0.0371
+[Pi0.5] gripper step=880 cmd=+0.0602 measured=+0.0423
+[Pi0.5] gripper step=881 cmd=+0.0599 measured=+0.0470
+[Pi0.5] gripper step=882 cmd=+0.0588 measured=+0.0502
+[Pi0.5] gripper step=883 cmd=+0.0575 measured=+0.0534
+[Pi0.5] gripper step=884 cmd=+0.0557 measured=+0.0547
+[Pi0.5] gripper step=885 cmd=+0.0537 measured=+0.0553
+[Pi0.5] gripper step=886 cmd=+0.0508 measured=+0.0554
+[Pi0.5] gripper step=887 cmd=+0.0482 measured=+0.0551
+[Pi0.5] gripper step=888 cmd=+0.0454 measured=+0.0536
+[Pi0.5] gripper step=889 cmd=+0.0424 measured=+0.0523
+[Pi0.5] gripper step=890 cmd=+0.0398 measured=+0.0497
+[Pi0.5] gripper step=891 cmd=+0.0379 measured=+0.0479
+[Pi0.5] gripper step=892 cmd=+0.0359 measured=+0.0450
+[Pi0.5] gripper step=893 cmd=+0.0350 measured=+0.0431
+[Pi0.5] gripper step=894 cmd=+0.0343 measured=+0.0413
+[Pi0.5] gripper step=895 cmd=+0.0339 measured=+0.0393
+[Pi0.5] gripper step=896 cmd=+0.0337 measured=+0.0383
+[Pi0.5] gripper step=897 cmd=+0.0336 measured=+0.0370
+[Pi0.5] gripper step=898 cmd=+0.0333 measured=+0.0364
+[Pi0.5] gripper step=899 cmd=+0.0332 measured=+0.0361
+[Pi0.5] Policy loaded. r: new run, q/x: unload and quit

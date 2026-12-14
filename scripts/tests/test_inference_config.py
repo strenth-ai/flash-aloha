@@ -214,20 +214,6 @@ def test_direct_passes_execution_blending_and_recording_to_existing_runner(tmp_p
     assert calls[0]['record_dagger_corrections'] and not calls[0]['record_rollout']
 
 
-@pytest.mark.parametrize('trained', [True, False])
-def test_native_server_publishes_actual_rtc_training_declarations(trained):
-    import torch
-    from inference.serve_policy import LocalPolicyServer
-    from test_policy_server import make_config, make_stats, DummyFlowPolicy
-    config = make_config(policy_class='Flow')
-    config['policy_config'].update(training_time_rtc=trained,
-        training_time_rtc_min_delay=0, training_time_rtc_max_delay=10)
-    server = LocalPolicyServer(policy=DummyFlowPolicy(), stats=make_stats(), config=config,
-        ckpt_path='dummy.ckpt', host='localhost', port=8000, device=torch.device('cpu'), use_fill_in=False)
-    assert server.metadata['training_time_rtc'] is trained
-    assert server.metadata['training_time_rtc_max_delay'] == 10
-
-
 def test_remote_uses_config_and_checks_real_server_metadata(tmp_path):
     from inference import inference_remote
     path = write_config(tmp_path, document('remote'))
@@ -262,19 +248,6 @@ assert not {{'torch', 'inference.inference_direct', 'inference.inference_remote'
     result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, cwd=tmp_path)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)['checkpoint_verified'] is True
-
-
-def test_training_configs_explicitly_declare_rtc_and_export_it(tmp_path, monkeypatch):
-    from config.training_args import build_parser
-    from policy.imitate_episodes_train import validate_training_time_rtc_args
-    for name, enabled in [('single_arm_flow', True)]:
-        args = vars(build_parser().parse_args(['--training-config', name]))
-        assert args['training_time_rtc'] is enabled
-        assert args['no_training_time_rtc'] is not enabled
-    args = vars(build_parser().parse_args(['--training-config', 'single_arm_flow', '--no-training-time-rtc']))
-    assert validate_training_time_rtc_args(args, 100)['training_time_rtc'] is False
-    args = vars(build_parser().parse_args(['--training-config', 'single_arm_flow', '--no_training_time_rtc']))
-    assert args['training_time_rtc'] is False
 
 
 def direct_rtc(**rtc):
@@ -399,16 +372,3 @@ def test_direct_rtc_prefix_is_the_previous_plans_next_unexecuted_actions():
     np.testing.assert_array_equal(rtc_planned_prefix(plan, 10, 50, 15)[0, :, 0], np.arange(60, 75))
     assert rtc_planned_prefix(plan, 10, 110, 15).shape[1] == 8  # only what remains
     assert rtc_planned_prefix(plan, 10, 118, 15) is None
-
-
-def test_launcher_accepts_checkpoints_copied_from_the_training_machine(tmp_path):
-    from config.run import check_checkpoint
-    metadata_path = tmp_path / 'model/all_configs.json'
-    metadata_path.parent.mkdir()
-    # Saved by training on another machine: that host's path, not where the copy now lives.
-    metadata_path.write_text(json.dumps({'ckpt_dir': '/scr/elsewhere/model'}))
-    plan = {'checkpoint_config': str(metadata_path)}
-    with pytest.raises(ValueError, match='statistics not found'):
-        check_checkpoint(plan)
-    (tmp_path / 'model/dataset_stats.pkl').write_bytes(b'')
-    check_checkpoint(plan)

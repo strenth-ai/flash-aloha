@@ -41,7 +41,7 @@ plotting loads Matplotlib only when requested by the tracking helper.
 
 `visualization/visualize_episode.py --action_replay` calls
 `replay_utils.replay_arx_actions`. The collector's review replay
-(`recording_replay.replay_take`, also used by `recording/replay_practice.py`)
+(`recording_replay.replay_take`)
 does not use this module; it sends rows through the collector backend's `replay_rows`
 ([docs/recording_review_replay.md](../../docs/recording_review_replay.md)).
 

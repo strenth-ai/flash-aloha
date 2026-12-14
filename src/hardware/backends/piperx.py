@@ -35,6 +35,7 @@ class PiperXAdapter(ManagedArm):
         self._adapter = None
         self._teaching = False
         self._stream_started = False
+        self._zero_commanded = False
         super().__init__(ArmDescription(role, model, 'piperx', 7, 200.0), **options)
 
     def _connect(self):
@@ -44,8 +45,19 @@ class PiperXAdapter(ManagedArm):
             tcp_offset_m=self._tcp_offset_m,
             rest_on_connect=False,
         )
+        # A reconnected SDK can still contain the previous session's feedback.
+        deadline = time.monotonic() + 1.0
+        while True:
+            try:
+                self._adapter.get_gripper_width()
+                break
+            except TimeoutError:
+                if time.monotonic() >= deadline:
+                    raise
+                time.sleep(.01)
         self._teaching = bool(self._adapter.teaching())
         self._stream_started = False
+        self._zero_commanded = False
 
     def set_teaching_mode(self, enabled: bool = True, *, timeout: float = 15.0,
                           soft_timeout_s: float = 1.0, prompt: bool = True,
@@ -62,6 +74,7 @@ class PiperXAdapter(ManagedArm):
             self._adapter.enable_can(timeout=timeout)
             self._teaching = False
             self._stream_started = False
+            self._zero_commanded = False
             return False
 
         if self._adapter.teaching():
@@ -133,6 +146,7 @@ class PiperXAdapter(ManagedArm):
         return ArmState(qpos, qvel, np.full(7, age), np.full(7, host_time))
 
     def _submit_target(self, target, *, interval_s):
+        self._zero_commanded = False
         if self._teaching:
             self.set_teaching_mode(False)
         if not self._stream_started:
@@ -142,12 +156,15 @@ class PiperXAdapter(ManagedArm):
         self._adapter.control_gripper(float(target[6]))
 
     def _submit_safe_stop(self, *, interval_s):
-        if self._adapter is not None and not self._teaching:
-            self._adapter.abort()
+        """Command zero once; watchdog/exit refreshes must not restart the move."""
+        if self._adapter is not None and not self._teaching and not self._zero_commanded:
             self._stream_started = False
+            self._adapter.move_to_rest()
+            self._zero_commanded = True
 
     def _home(self):
         self._adapter.move_to_rest()
+        self._zero_commanded = True
         self._teaching = False
         self._stream_started = False
 
@@ -156,4 +173,5 @@ class PiperXAdapter(ManagedArm):
             adapter, self._adapter = self._adapter, None
             self._teaching = False
             self._stream_started = False
+            self._zero_commanded = False
             adapter.close()

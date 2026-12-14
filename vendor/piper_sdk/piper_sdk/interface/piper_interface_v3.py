@@ -33,7 +33,7 @@ class C_PiperInterface_V3(C_PiperInterface_V2):
     -------
     `can_name`: str
 
-        CAN port name. Default is `can4`.
+        CAN port name. Default is `can0`.
 
     `judge_flag`: bool
 
@@ -130,7 +130,7 @@ class C_PiperInterface_V3(C_PiperInterface_V2):
                     f"{self.ik_joint_states}\n")
 
     def __init__(self,
-                    can_name:str="can4",
+                    can_name:str="can0",
                     judge_flag=True,
                     can_auto_init=True,
                     # reconnect_after_disconnection:bool = False,

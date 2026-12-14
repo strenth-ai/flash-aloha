@@ -1,11 +1,12 @@
-# Local 50-action checkpoint: 10 executed steps plus 40 overlap steps (~667 ms) at 60 Hz.
+# Fixed-overlap scheduling needs execution >= overlap; 25 + 25 fits the 50-action horizon.
 schema_version: 1
 task: piperx_single
 execution:
-  chunk_steps: 10
-  first_chunk_steps: 10
-  async_inference: true
-  overlap_steps: 40
+  chunk_steps: 25
+  first_chunk_steps: 25
+  async_inference: True
+  overlap_steps: 25
+  inference_timeout_ms: 667
 blending:
   method: sigmoid
   steps: 5

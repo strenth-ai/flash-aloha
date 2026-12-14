@@ -1,17 +1,15 @@
-# Calibration files
+# PiperX calibration files
 
-Measured files are not checked in. The cameras on this rig are the RealSense
-serials in `src/config/cameras/cam_config.yaml`, and capture runs at 640×480.
-Produce the files below for this robot before a projected mask, a tuned exposure,
-or a saved start pose is used.
+The camera serials are configured in `src/config/cameras/cam_config.yaml`.
+PiperX projected masks use camera intrinsics/extrinsics under `masking/piperx/`
+and the robot model under `urdf/`.
 
-| File | What it is | How to produce your own |
-| --- | --- | --- |
-| `camera_params.npz` | Saved camera controls (exposure, gain, ...) per camera | `python scripts/cameras/tune_cameras.py` |
-| `start_position.npz` | Shared start pose (SDK joint radians, gripper width in metres) | `uv run scripts/setup/set_up_recording.py` (per-task poses go to `start_positions/<task>.npz`) |
-| `masking/` | Masking config, camera intrinsics and extrinsics for projected masks | See [`masking/README.md`](masking/README.md) |
+- `masking/piperx/masking.yaml`: base PiperX mask configuration.
+- `masking/piperx/masking.tuned.yaml`: tuned mask used by dataset conversion and local Pi0.5 rollout.
+- `masking/`: calibration measurements, saved views, and mask definitions.
+- `start_positions/` and `start_position.npz`: retained legacy poses for existing configurations.
 
-Gravity masses and friction terms are not stored here: the ARX tuners
-(`uv run scripts/tune.py gravity L5 can4`, then `friction`) save them in the model's
-URDF under `src/hardware/arx5-sdk/models/`; see
-[`docs/arm_bringup.md`](../docs/arm_bringup.md#tuning-details).
+PiperX collection uses teaching mode. The local Pi0.5 rollout holds the freshly
+measured pose at startup and does not require a saved start-position file.
+See [camera calibration](../docs/calibration.md),
+[mask conventions](masking/README.md), and [Pi0.5 rollout](../pi_rollout/README.md).

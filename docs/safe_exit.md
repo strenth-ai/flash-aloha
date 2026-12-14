@@ -3,6 +3,14 @@
 Every flash_aloha workflow that moves a real arm has the same exit
 for failures. It is implemented once in `src/hardware/safe_exit.py`.
 
+The damping behavior below describes the ARX paths. The PiperX backend's shared
+safe-stop operation commands `PiperAdapter.move_to_rest()` once: all six joints
+to zero at speed 30, with the gripper closed, without calling `abort()`. The
+Pi0.5 rollout handles PiperX failures by issuing that command immediately and
+then cleaning up; it does not wait for `h` or verify physical arrival. A failed
+zero command is reported without an emergency-stop fallback. Controller safety
+faults are not automatically cleared.
+
 ## What triggers it
 
 Any catchable failure while an arm is under control:
@@ -54,7 +62,7 @@ damping and homes normally.
 | `visualize_episode.py --action_replay` | `reset_to_home()` |
 | `inference_direct.py`, `inference_remote.py` (legacy rollouts) | `reset_to_home()` |
 | `record_hardware.py`, `inference_remote.py --shared-hardware` | the ARX adapter's native home (`reset_to_home()`) |
-| `scripts/practice.py`, `set_up_recording.py`, `hold_start_position.py`, `calibrate_arx_arm.py`, `calibrate_masking.py`, `tune_masking.py --live` | `reset_to_home()` |
+| `calibrate_arx_arm.py`, `calibrate_masking.py`, `tune_masking.py --live` | `reset_to_home()` |
 
 The collector's replay `1` stop key is a deliberate stop, not a failure: it
 damps and `h` returns to the start position for the review.

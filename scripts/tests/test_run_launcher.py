@@ -8,14 +8,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import _launcher  # noqa: E402
-import infer  # noqa: E402
 import record  # noqa: E402
-import tune  # noqa: E402
 import visualize  # noqa: E402
 from config.run import build_parser, build_plan  # noqa: E402
 
 
-@pytest.mark.parametrize('launcher', [infer, record, tune, visualize])
+@pytest.mark.parametrize('launcher', [record, visualize])
 def test_every_mode_runs_an_existing_src_entry_point(launcher):
     for mode, (path, _) in launcher.MODES.items():
         assert (ROOT / path).is_file(), mode
@@ -25,10 +23,10 @@ def test_every_mode_runs_an_existing_src_entry_point(launcher):
 
 def test_unknown_or_missing_mode_prints_usage_and_fails(capsys):
     with pytest.raises(SystemExit) as missing:
-        _launcher.main('summary', infer.MODES, [])
-    assert missing.value.code == 2 and 'direct' in capsys.readouterr().out
+        _launcher.main('summary', record.MODES, [])
+    assert missing.value.code == 2 and 'single' in capsys.readouterr().out
     with pytest.raises(SystemExit, match="unknown mode 'bogus'"):
-        _launcher.main('summary', infer.MODES, ['bogus'])
+        _launcher.main('summary', record.MODES, ['bogus'])
 
 
 def plan(*argv):
@@ -38,30 +36,18 @@ def plan(*argv):
     return [Path(part).name if part.startswith(str(ROOT)) else part for part in command[1:]]
 
 
-def test_collect_and_train_use_the_launchers():
+def test_collect_uses_the_recording_launcher():
     assert plan('collect', 'arx_left_wrist_only')[:2] == ['record.py', 'single']
-    assert plan('train', 'single_arm_flow') == [
-        'imitate_episodes_train.py', '--training-config', 'single_arm_flow.yaml']
 
 
-def test_infer_selects_direct_or_remote_by_profile_backend():
-    direct = plan('infer', 'single_arm_flow', '--policy-step', '7')
-    assert direct[:2] == ['infer.py', 'direct']
-    assert Path(direct[direct.index('--config') + 1]).name == 'all_configs.json'  # ckpts may be a symlink
-    assert direct[-2:] == ['--policy_step', '7']
-    remote = plan('infer', 'single_arm_flow', '--inference-config', 'single_arm_remote',
-                  '--remote_host', 'gpu-box')
-    assert remote[:2] == ['infer.py', 'remote'] and '--config' not in remote
-    assert remote[-2:] == ['--remote_host', 'gpu-box']  # undeclared options pass through
-    with pytest.raises(ValueError, match='checkpoint step'):
-        plan('infer', 'single_arm_flow', '--inference-config', 'single_arm_remote', '--policy-step', '5')
-
-
-def test_serve_passes_checkpoint_and_extra_options():
-    command = plan('serve', 'single_arm_flow', '--device', 'cuda:0')
-    assert command[:2] == ['infer.py', 'serve']
-    assert Path(command[command.index('--config') + 1]).name == 'all_configs.json'
-    assert command[-2:] == ['--device', 'cuda:0']
+def test_piperx_collection_dry_run_prints_a_serializable_command(capsys):
+    import json
+    from config.run import main
+    main(['collect', 'piperx_single', '--dry-run'])
+    resolved = json.loads(capsys.readouterr().out)
+    assert Path(resolved['command'][1]).name == 'record_piperx.py'
+    assert resolved['task'] == 'piperx_single'
+    assert all(isinstance(part, str) for part in resolved['command'])
 
 
 def test_view_and_replay_resolve_robot_from_the_task():
@@ -72,10 +58,8 @@ def test_view_and_replay_resolve_robot_from_the_task():
     assert plan('replay', 'arx_right', '3')[-2:] == ['--review_replay', '3']
 
 
-def test_tuning_is_gravity_then_friction_on_the_arx_tuners():
-    assert list(tune.MODES) == ['gravity', 'friction']
-    assert all((ROOT / path).is_file() for path, _ in tune.MODES.values())
-    arx = tune.command(['gravity', 'L5', 'can4'])
-    assert arx[-3:] == [str(ROOT / 'src/hardware/arx5-sdk/python/examples/tune_gravity_compensation.py'), 'L5', 'can4']
-    friction = tune.command(['friction', 'L5', 'can1'])
-    assert friction[-3:] == [str(ROOT / 'src/hardware/arx5-sdk/python/examples/tune_gripper_friction_compensation.py'), 'L5', 'can1']
+@pytest.mark.parametrize('workflow', ['train', 'infer', 'serve'])
+def test_removed_workflows_are_rejected(workflow):
+    with pytest.raises(SystemExit) as error:
+        build_parser().parse_args([workflow, 'piperx_single'])
+    assert error.value.code == 2

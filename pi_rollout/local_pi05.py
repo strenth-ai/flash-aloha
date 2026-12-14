@@ -11,7 +11,7 @@ import numpy as np
 from contracts.action_rate_contract import resolve_rate
 from contracts.standard_image_processing import lerobot_pi05_native_chw
 from hardware.arm_factory import hardware_robot_contract
-from inference.policy_chunks import validate_overlap_budget
+from inference.policy_chunks import inference_timeout_s, validate_async_window, validate_overlap_budget
 from inference.policy_transport import TimingStats
 
 
@@ -94,6 +94,8 @@ class LocalPi05Runtime:
             raise ValueError("Execution chunk plus overlap must fit the checkpoint horizon")
         if args.async_inference:
             validate_overlap_budget(args.fps, args.async_prefetch_steps, args.max_inference_delay_ms)
+            validate_async_window(args.query_frequency, args.async_prefetch_steps, self.horizon)
+            inference_timeout_s(args)
         self.timing = TimingStats(enabled=args.timing, interval=args.timing_interval)
 
         if policy is None:

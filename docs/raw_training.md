@@ -1,19 +1,15 @@
-# Training and viewing raw episodes
+# PiperX dataset conversion, masking, and episode readers
 
-The standard ACT/Flow trainer reads independent raw recordings directly. Set
-`data.directory` in the task YAML to the recording root, or to one raw stream
-directory. Use `scripts/policy/imitate_episodes_train.py` for native training.
-No zipping, Zarr episode creation, or decoded-image dataset is required. Task FPS and
-chunk durations retain the existing shared collection/training/inference contract.
-The specialized route recipes and external OpenPI trainers retain their own
-input formats; this change adds raw support to the standard trainer.
+The standalone ACT/Flow trainer has been removed. For the PiperX workflow, convert
+collected recordings to LeRobot format, apply calibrated masks, and train the
+Pi0.5 checkpoint with your chosen trainer before running `pi_rollout/`.
 
-To create a local LeRobot v2.1 dataset for OpenPI from PiperX recordings, run
-the following from `pi_training/`:
+To create a local LeRobot v3.0 dataset for OpenPI from PiperX recordings, run
+the following from the repository root with the shared `.venv`:
 
 ```bash
-uv run examples/piperx/convert_to_lerobot_dataset.py \
-  --data-dir ../data/piperx_single \
+uv run python pi_training/examples/piperx/convert_to_lerobot_dataset.py \
+  --data-dir data/piperx_single \
   --repo-id <namespace>/piperx-single
 ```
 
@@ -24,10 +20,10 @@ Source timestamps are retained, camera images remain at native resolution, and
 no FPS-based frame matching or resizing is performed.
 
 To copy an existing local LeRobot dataset with PiperX calibration masks applied
-to its camera videos, run this from `pi_training/`:
+to its camera videos, run this from the repository root with the shared `.venv`:
 
 ```bash
-uv run examples/piperx/convert_to_masked_dataset.py \
+uv run python pi_training/examples/piperx/convert_to_masked_dataset.py \
   --source-dir /path/to/lerobot/dataset \
   --repo-id <namespace>/piperx-single-masked \
   --masking-strategy end_effector
@@ -41,9 +37,12 @@ camera feature names must end in the calibrated names `video_overhead` and
 `video_left`. It validates source timing with a half-frame tolerance to allow
 capture timestamp jitter while retaining the original timestamps.
 
+The masking input must already use LeRobot v3.0; older datasets are rejected
+without modifying them. Keep an untouched copy before using LeRobot's separate
+v2.1-to-v3.0 migration tool.
+
 Both PiperX exporters save their playback `tolerance_s` in `meta/info.json`
-(half a frame period: 0.008333333 seconds at 60 FPS). The local LeRobot trainer
-in `lerobot_env2` uses this declaration when `--tolerance_s` is omitted; an
+(half a frame period: 0.008333333 seconds at 60 FPS). The shared local LeRobot checkout uses this declaration in its dataset factory when `--tolerance_s` is omitted; an
 explicit flag takes precedence. Datasets without the declaration retain the
 trainer's 0.0001-second default. The v2.1-to-v3.0 converter preserves the field.
 This tolerance checks exported video playback times. It does not change the

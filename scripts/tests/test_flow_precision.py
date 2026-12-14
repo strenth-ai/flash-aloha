@@ -164,11 +164,6 @@ def test_training_is_always_bf16():
             build_parser().parse_args([flag])
     recipe = load_training_config('single_arm_flow')
     assert 'precision' not in recipe.document['training'] and 'bf16' not in recipe.document['training']
-    import inspect
-    from policy import imitate_episodes_train
-    source = inspect.getsource(imitate_episodes_train.main_train)
-    assert source.count("'precision': 'bf16'") == 3  # Flow and ACT policy_config, checkpoint config
-    assert 'autocast' not in inspect.getsource(imitate_episodes_train.train_bc)
 
 
 @cuda
@@ -248,12 +243,3 @@ def test_single_arm_flow_recipe_trains_from_the_imagenet_backbone():
     from config.training_args import build_parser
     args = build_parser().parse_args(['--training-config', 'single_arm_flow'])
     assert args.pretrained_backbone_weights == 'IMAGENET1K_V1'
-
-
-def test_training_never_starts_the_backbone_from_scratch():
-    from config.training_args import build_parser
-    from policy.imitate_episodes_train import main_train
-    assert build_parser().parse_args([]).pretrained_backbone_weights == 'IMAGENET1K_V1'
-    for weights in (None, ''):
-        with pytest.raises(ValueError, match='pretrained backbone'):
-            main_train({'pretrained_backbone_weights': weights})

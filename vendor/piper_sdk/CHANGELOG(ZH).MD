@@ -69,7 +69,7 @@ Bug修复
   - 说明 V3 IK 关节反馈需要先切到 MOVE P 并发送末端位姿控制指令后才会开始反馈
 - 📃 docs(demo): 增加 V3 MOVE P 后读取 IK 反馈示例，区分触发并读取与仅读取 IK 反馈的使用场景
 - 📃 docs(demo): 统一 V2/V3 中 Piper、Piper L、Piper X 的末端零位、初始位和测试位姿参考，并在运动示例中复用初始位姿定义
-- 📃 docs(demo): 统一 demo 使用显式 `can_name="can4"` 初始化接口，并补充手动创建串口/PCIe CAN bus 时 `can_auto_init` 和 `judge_flag` 的说明
+- 📃 docs(demo): 统一 demo 使用显式 `can_name="can0"` 初始化接口，并补充手动创建串口/PCIe CAN bus 时 `can_auto_init` 和 `judge_flag` 的说明
 - 📃 docs(protocol): 更新 V2/V3 MIT 帧位段说明、夹爪力矩说明、安装位置说明以及 SDK 侧旧版本法兰限位说明
 - 📃 docs(protocol): 明确 `max_joint_spd` 随固件版本变化的单位和 raw 范围
   - 说明 `max_joint_spd` 在 V1.5-8 之前，不包括 V1.5-8，单位为 `0.001 rad/s`；V1.5-8 及之后，包括 V1.5-8，单位为 `0.01 rad/s`
@@ -359,7 +359,7 @@ Version 0.3.0
 - 在`C_STD_CAN` 类中初始化`rx_message`为`Message()`类型
 - 修改了获取反馈信息时间戳的位置，从interface中获取当前系统时间修改到进入解码函数中获取时间戳，以增加数据时间戳的精准性
 - 添加了 `piper_param_manager` 文件，其中包含角度和夹持器范围限制，并对反馈和控制消息应用约束
-  - 使用interface中的形参来打开sdk限制功能：`piper = C_PiperInterface_V2("can4", start_sdk_joint_limit=True, start_sdk_gripper_limit=True)`
+  - 使用interface中的形参来打开sdk限制功能：`piper = C_PiperInterface_V2("can0", start_sdk_joint_limit=True, start_sdk_gripper_limit=True)`
   - 如果反馈或控制消息超出设定的限制，则值将被限制在边界值内
   - 程序内已经存在了默认限制，要自定义配置限制范围，请使用 `SetSDKJointLimitParam` 和 `SetSDKGripperRangeParam` 函数设置软件约束
   
@@ -573,7 +573,7 @@ Version 0.1.12
 
 ##### 2.1 特性
 
-- 增加了类的条件实例化特性，条件为传入interface的`can_name`，如在循环中重复`piper=C_PiperInterface(can_name="can4")`，仅仅只会创建一次实例，之后的实例化会因为识别到已经重复创建了`can_name="can4"`实例而不会重复创建
+- 增加了类的条件实例化特性，条件为传入interface的`can_name`，如在循环中重复`piper=C_PiperInterface(can_name="can0")`，仅仅只会创建一次实例，之后的实例化会因为识别到已经重复创建了`can_name="can0"`实例而不会重复创建
 - 类内增加了帧率计算，可以通过下面的`isOk`函数判断can传输是否正常，反馈值为True则表明数据正常传输，如果为False则说明数据断开
 - 增加了正解，通过扩展DH参数来计算每个关节相对base_link的位姿，通过`GetFK`函数获取，反馈link1~link6的位姿，是一个6*6的列表，第-1位为link6的位姿
 

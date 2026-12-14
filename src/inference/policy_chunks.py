@@ -42,9 +42,9 @@ class AsyncOpenPIQueryWorker:
     def start(self) -> None:
         self._thread.start()
 
-    def stop(self) -> None:
+    def stop(self, *, timeout: float | None = 2.0) -> None:
         self._stop_event.set()
-        self._thread.join(timeout=2.0)
+        self._thread.join(timeout=timeout)
 
     def reset(self) -> None:
         drained_requests = self._drain(self._requests)
@@ -82,7 +82,8 @@ class AsyncOpenPIQueryWorker:
             if (error is None and self._submitted_at is not None and self._in_flight
                     and self._max_delay_s is not None
                     and timing_now() - self._submitted_at >= self._max_delay_s):
-                error = InferenceDelayExceeded('Policy request exceeded configured overlap; increase overlap before resuming')
+                error = InferenceDelayExceeded(
+                    f'Policy request exceeded configured inference timeout ({self._max_delay_s * 1000:.1f} ms)')
         if error is not None:
             if isinstance(error, InferenceDelayExceeded):
                 raise error
@@ -188,8 +189,8 @@ class AsyncOpenPIQueryWorker:
                 latency_s = timing_now() - request['submitted_at']
                 if self._max_delay_s is not None and latency_s >= self._max_delay_s:
                     raise InferenceDelayExceeded(
-                        f'Policy response took {latency_s * 1000:.1f} ms; overlap is '
-                        f'{self._max_delay_s * 1000:.1f} ms. Increase overlap before resuming.')
+                        f'Policy response took {latency_s * 1000:.1f} ms; inference timeout is '
+                        f'{self._max_delay_s * 1000:.1f} ms.')
                 with self._lock:
                     active_session = request["session_id"] == self._session_id
                     if active_session:
@@ -277,7 +278,10 @@ def select_action_from_openpi_chunk(
     chunk_start_index: int,
 ) -> np.ndarray:
     chunk_length = all_actions.shape[1]
-    action_ind = min(max(0, elapsed_from_chunk_update) + chunk_start_index, chunk_length - 1)
+    action_ind = max(0, elapsed_from_chunk_update) + chunk_start_index
+    if action_ind >= chunk_length:
+        raise InferenceDelayExceeded(
+            'Policy action chunk exhausted before the next handoff; refusing to repeat the last target')
     return all_actions[:, action_ind].copy()
 
 def rtc_prefix_length(rtc_metadata: dict[str, Any] | None) -> int:
@@ -356,7 +360,18 @@ def should_submit_async_query(
 
 
 class InferenceDelayExceeded(RuntimeError):
-    """The configured overlap cannot cover this policy response."""
+    """Inference exceeded its request deadline or available action coverage."""
+
+
+def inference_timeout_s(args, *, overlap_steps=None):
+    timeout_ms = getattr(args, 'inference_timeout_ms', None)
+    if timeout_ms is None:
+        overlap_steps = args.async_prefetch_steps if overlap_steps is None else overlap_steps
+        return overlap_steps / args.fps
+    timeout_s = float(timeout_ms) / 1000
+    if not np.isfinite(timeout_s) or timeout_s <= 0:
+        raise ValueError('Inference timeout must be finite and positive')
+    return timeout_s
 
 
 def validate_overlap_budget(fps, overlap_steps, max_delay_ms=None):
@@ -370,13 +385,24 @@ def validate_overlap_budget(fps, overlap_steps, max_delay_ms=None):
             raise ValueError('Configured overlap must be greater than the maximum inference delay')
 
 
+def validate_async_window(execution_steps, overlap_steps, horizon):
+    """The current executable window must cover inference for its successor."""
+    if execution_steps < overlap_steps:
+        raise ValueError(
+            f'Async execution window ({execution_steps} steps) must cover configured overlap '
+            f'({overlap_steps} steps); otherwise the last action would repeat. '
+            f'A {horizon}-action horizon supports at most {horizon // 2} overlap steps.')
+    if execution_steps + overlap_steps > horizon:
+        raise ValueError('Execution window plus overlap exceeds the policy horizon')
+
+
 def maybe_merge_async_result(args, *, pending_async_result, all_actions, t,
         current_chunk_step, current_chunk_update_t, current_chunk_start_index,
         async_prefetch_steps, timing_stats=None, log_prefix='', include_query_total=False):
     """All policies resume at the configured overlap, never an observed delay.
 
-    A latency budget overrun invalidates the response instead of silently
-    executing a stale continuation or changing the configured overlap.
+    The request timeout is separate from this action-step alignment. A caller
+    allowing a longer timeout must hold without advancing its action clock.
     """
     validate_overlap_budget(args.fps, async_prefetch_steps,
                             getattr(args, 'max_inference_delay_ms', None))
@@ -389,13 +415,12 @@ def maybe_merge_async_result(args, *, pending_async_result, all_actions, t,
     if elapsed < async_prefetch_steps:
         return unchanged
     latency = result.get('latency_s', result.get('query_timing', {}).get('query_total'))
-    if latency is not None and latency >= async_prefetch_steps / args.fps:
+    timeout_s = inference_timeout_s(args, overlap_steps=async_prefetch_steps)
+    if latency is not None and latency >= timeout_s:
         raise InferenceDelayExceeded(
-            f'Policy response took {latency * 1000:.1f} ms; configured overlap '
-            f'is {async_prefetch_steps / args.fps * 1000:.1f} ms. Increase overlap before resuming.')
+            f'Policy response took {latency * 1000:.1f} ms; inference timeout is {timeout_s * 1000:.1f} ms.')
     chunk = result['action_chunk']
-    if chunk.shape[1] < async_prefetch_steps + args.query_frequency:
-        raise ValueError('Policy horizon must cover configured overlap plus the execution window')
+    validate_async_window(args.query_frequency, async_prefetch_steps, chunk.shape[1])
     start = timing_now()
     window, offset, update = merge_openpi_chunk(new_action_chunk=chunk, t=t,
         current_chunk_size=args.query_frequency, new_chunk_start_index=async_prefetch_steps)

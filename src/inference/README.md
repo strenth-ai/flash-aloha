@@ -1,13 +1,15 @@
-# Inference
+# Shared inference code
 
-- `inference_direct.py`: loads an ACT or Flow checkpoint locally and runs the robot; chunk blending, lookahead and direct RTC.
-- `inference_remote.py`: robot-side WebSocket client of a policy server; asynchronous fixed-overlap RTC, recording and generic DAgger.
-- `serve_policy.py`: model server for ACT and Flow checkpoints with NumPy/MessagePack transport.
-- `policy_chunks.py`: chunk scheduling, overlap checks and RTC prefix handling.
-- `policy_transport.py`: transport and timing helpers.
+The PiperX operator entry point is
+[`pi_rollout/pi05_rollout.py`](../../pi_rollout/README.md).
+The standalone ACT/Flow server and its mode launcher have been removed.
 
-The operator entry point is `scripts/infer.py` (modes `direct`, `remote`, `serve`). See the repository README
-for complete commands and the differences between direct and remote
-execution. Both modes reuse the capture, image, action and recording contracts.
-The remote client also talks to an OpenPI server (for example Pi0.5) that
-advertises the client image contract; see `docs/image_preprocessing.md`.
+- `inference_direct.py`: shared image, control, and runtime helpers still imported by Pi0.5 rollout.
+- `inference_remote.py`: shared `PolicyRuntime`, metadata validation, and episode helpers.
+- `shared_hardware.py`: shared start-action validation and hardware integration helpers.
+- `policy_chunks.py`: asynchronous scheduling, overlap checks, and RTC prefix handling.
+- `policy_transport.py`: WebSocket transport and timing helpers.
+
+These modules reuse the capture, image, action, and recording contracts. Keep
+their transitive dependencies even when a module's original name refers to
+another policy workflow.

@@ -32,7 +32,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from camera_utils.camera_timing import CameraTimingError, require_camera_timestamps, validate_shared_clock_contract
+from camera_utils.camera_timing import CameraTimingError, TimingLimits, require_camera_timestamps, validate_shared_clock_contract
 from contracts import capture_gc
 
 SOURCE_HEADER = struct.Struct('Qd')
@@ -127,6 +127,24 @@ class ImageRing:
                               buffer=self.mapping, offset=offset + SLOT_HEADER.size).copy()
         finally:
             self._unlock(slot)
+
+    def reference_before(self, latest, stamp):
+        """Newest retained frame at/before stamp, bounded by the published bundle."""
+        selected = None
+        for slot in range(self.slots):
+            if not self._lock(slot, False):
+                continue
+            try:
+                offset = slot * self.stride
+                generation, number, captured, received = SLOT_HEADER.unpack(
+                    self.mapping[offset:offset + SLOT_HEADER.size])
+                if (0 < generation <= latest['generation'] and captured <= stamp
+                        and (selected is None or generation > selected['generation'])):
+                    selected = dict(slot=slot, generation=generation, frame_number=number,
+                                    capture_timestamp=captured, consumer_received_timestamp=received)
+            finally:
+                self._unlock(slot)
+        return selected
 
     def close(self):
         if self.mapping is not None:
@@ -357,10 +375,20 @@ class RobotMQCameraCache:
             missing = [name for name in names if name not in packets or name not in self.rings]
             if missing:
                 raise CameraTimingError(f'Required timestamped camera frames are not available: {missing}')
+            packets = {name: packets[name] for name in names}
+            limits = TimingLimits.from_env()
+            if validate and packets:
+                # Unequal camera rates/USB jitter can make the latest pair skewed
+                # even though a fresh aligned pair is already in the rings.
+                upper = min(p['capture_timestamp'] for p in packets.values()) + limits.max_skew_seconds
+                for name, packet in packets.items():
+                    if packet['capture_timestamp'] > upper:
+                        packets[name] = self.rings[name].reference_before(packet, upper) or packet
             references = {name: {key: packets[name][key] for key in (
                 'frame_number', 'capture_timestamp', 'consumer_received_timestamp')} for name in names}
             if validate:
-                require_camera_timestamps({name: ref['capture_timestamp'] for name, ref in references.items()}, now=cutoff)
+                require_camera_timestamps({name: ref['capture_timestamp'] for name, ref in references.items()},
+                                          now=cutoff, limits=limits)
             observation = dict(snapshot_timestamp=cutoff, cameras=references)
             images = {name: self.rings[name].copy(packets[name]) for name in names} if copy_images else {}
             return images, observation

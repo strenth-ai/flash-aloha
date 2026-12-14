@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Convert Flash-Aloha raw PiperX recordings to a local LeRobot v2.1 dataset.
+"""Convert Flash-Aloha raw PiperX recordings to a local LeRobot v3 dataset.
 
-Run from ``pi_training``:
-    uv run examples/piperx/convert_to_lerobot_dataset.py \
-        --data-dir ../data/piperx_single \
+Run from the repository root in the shared environment:
+    uv run python pi_training/examples/piperx/convert_to_lerobot_dataset.py \
+        --data-dir data/piperx_single \
         --repo-id <namespace>/piperx-single
 
 The dataset is written under ``HF_LEROBOT_HOME``. This script never uploads it.
@@ -11,14 +11,15 @@ The dataset is written under ``HF_LEROBOT_HOME``. This script never uploads it.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import sys
 
-from lerobot.common.constants import HF_LEROBOT_HOME
-from lerobot.common.datasets.lerobot_dataset import LeRobotDataset
+from lerobot.configs import RGBEncoderConfig
+from lerobot.utils.constants import HF_LEROBOT_HOME
+from lerobot.datasets.lerobot_dataset import LeRobotDataset
 import numpy as np
-import tyro
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _SOURCE_ROOT = _REPO_ROOT / "src"
@@ -29,6 +30,7 @@ from data_processing.episode_data import clear_episode_cache  # noqa: E402
 from data_processing.episode_data import open_episode  # noqa: E402
 from recording.recording_alignment import audit_episode_data  # noqa: E402
 from contracts.standard_image_processing import lerobot_pi05_native_rgb  # noqa: E402
+from data_processing.lerobot_export import save_episode_with_timestamps  # noqa: E402
 
 IMAGE_WRITER_THREADS = 4
 MAX_TIMESTEP_ERROR_FRACTION = 0.5
@@ -177,17 +179,17 @@ def _features(camera_shapes: dict[str, tuple[int, int]]) -> dict:
         "observation.state": {
             "dtype": "float32",
             "shape": (7,),
-            "names": [joint_names],
+            "names": joint_names,
         },
         "observation.velocity": {
             "dtype": "float32",
             "shape": (7,),
-            "names": [joint_names],
+            "names": joint_names,
         },
         "action": {
             "dtype": "float32",
             "shape": (7,),
-            "names": [joint_names],
+            "names": joint_names,
         },
     }
     for camera, (height, width) in camera_shapes.items():
@@ -234,9 +236,11 @@ def main(
         use_videos=True,
         tolerance_s=MAX_TIMESTEP_ERROR_FRACTION / fps,
         image_writer_threads=IMAGE_WRITER_THREADS,
+        video_backend="pyav",
+        rgb_encoder=RGBEncoderConfig(vcodec="h264", crf=23),
     )
     # Carry the export's playback tolerance into training without changing capture timestamps.
-    dataset.meta.info["tolerance_s"] = dataset.tolerance_s
+    dataset.meta.info.tolerance_s = dataset.tolerance_s
 
     try:
         for recording_dir, manifest in recordings:
@@ -251,28 +255,16 @@ def main(
                         "observation.state": np.asarray(episode.qpos[index], dtype=np.float32),
                         "observation.velocity": np.asarray(episode.qvel[index], dtype=np.float32),
                         "action": np.asarray(episode.actions[index], dtype=np.float32),
-                        "timestamp": np.asarray(
-                            [episode.timestamps[index]], dtype=np.float32
-                        ),
                         "task": recording_task,
                     }
                     for camera in cameras:
                         # The shared raw reader returns BGR; LeRobot stores RGB.
                         frame[f"observation.images.{camera}"] = lerobot_pi05_native_rgb(images[camera])
                     dataset.add_frame(frame)
-            # LeRobot v2.1 validates timestamp features as shape (1,), but its
-            # episode sync check expects a flat timestamp column.
-            dataset.episode_buffer["timestamp"] = [
-                float(value[0]) for value in dataset.episode_buffer["timestamp"]
-            ]
-            dataset.save_episode()
+                save_episode_with_timestamps(dataset, episode.timestamps)
             clear_episode_cache()
-
-        dataset.stop_image_writer()
-    except BaseException:
-        dataset.stop_image_writer()
-        raise
     finally:
+        dataset.finalize()
         clear_episode_cache()
 
     print(f"Saved {dataset.num_episodes} episode(s) locally to {output_path}")
@@ -280,4 +272,9 @@ def main(
 
 
 if __name__ == "__main__":
-    tyro.cli(main)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--repo-id", required=True)
+    parser.add_argument("--task", help="Task label; defaults to each recording's metadata")
+    parser.add_argument("--dry-run", action="store_true")
+    main(**vars(parser.parse_args()))

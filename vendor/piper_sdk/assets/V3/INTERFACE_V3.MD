@@ -14,7 +14,7 @@ For protocol and message differences, see [ChangeLog-V3](./CHANGELOG-V3.MD).
 
 ```python
 def __init__(self,
-             can_name: str = "can4",
+             can_name: str = "can0",
              judge_flag: bool = True,
              can_auto_init: bool = True,
              dh_is_offset: int = 0x01,
@@ -27,7 +27,7 @@ def __init__(self,
 
 | Parameter | Default | Description |
 |---|---|---|
-| `can_name` | `"can4"` | CAN port name |
+| `can_name` | `"can0"` | CAN port name |
 | `judge_flag` | `True` | Whether to check the CAN port. Set to `False` when using hardware that cannot be checked by the default method, such as some PCIe-to-CAN modules |
 | `can_auto_init` | `True` | Whether to initialize the CAN port automatically |
 | `dh_is_offset` | `0x01` | Whether the J1-J2 DH parameter has a 2 degree offset; `0` means no offset, `1` means offset applied |
@@ -108,7 +108,7 @@ Example:
 ```python
 from piper_sdk import C_PiperInterface_V3
 
-piper = C_PiperInterface_V3("can4")
+piper = C_PiperInterface_V3("can0")
 piper.ConnectPort()
 piper.MotionCtrl_2(ctrl_mode=0x01, move_mode=0x06, move_spd_rate_ctrl=50, is_mit_mode=0xAD)
 ```
@@ -270,7 +270,7 @@ Minimal V3 example:
 ```python
 from piper_sdk import C_PiperInterface_V3
 
-piper = C_PiperInterface_V3("can4")
+piper = C_PiperInterface_V3("can0")
 piper.ConnectPort()
 piper.EnableArm(7)
 piper.MotionCtrl_2(ctrl_mode=0x01, move_mode=0x01, move_spd_rate_ctrl=50)

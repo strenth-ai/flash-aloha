@@ -56,7 +56,7 @@ def test_piperx_task_config_and_arm_factory():
 def test_piperx_read_state_and_submit_target(monkeypatch):
     monkeypatch.setattr('hardware.backends.piperx.time.time', lambda: 1e12 + 0.01)
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(False,))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     arm.connect()
     try:
         state = arm.read_state()
@@ -76,7 +76,7 @@ def test_piperx_read_state_and_submit_target(monkeypatch):
 def test_piperx_reconnect_waits_for_first_fresh_gripper_feedback():
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(False,))
     instance.get_gripper_width.side_effect = [TimeoutError('Gripper feedback is stale'), .04]
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     arm.connect()
     try:
         assert instance.get_gripper_width.call_count == 2
@@ -91,7 +91,7 @@ def test_piperx_missing_gripper_feedback_still_fails_startup(monkeypatch):
     instance.get_gripper_width.side_effect = TimeoutError('Gripper feedback is stale')
     ticks = iter([0., 2.])
     monkeypatch.setattr('hardware.backends.piperx.time.monotonic', lambda: next(ticks))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     with pytest.raises(TimeoutError, match='Gripper feedback is stale'):
         arm.connect()
     instance.close.assert_called_once_with()
@@ -100,7 +100,7 @@ def test_piperx_missing_gripper_feedback_still_fails_startup(monkeypatch):
 
 def test_piperx_teaching_mode_software_and_physical_fallback(capsys):
     cls, instance, arm_sdk = _fake_adapter_cls(teaching_seq=(False, False, True))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     arm.connect()
     try:
         assert arm.set_teaching_mode(True, timeout=2.0, poll_interval_s=0.0) is True
@@ -115,7 +115,7 @@ def test_piperx_teaching_mode_software_and_physical_fallback(capsys):
 
     # Physical button prompt when software teach doesn't engage within soft_timeout_s
     cls2, _, arm_sdk2 = _fake_adapter_cls(teaching_seq=(False, False, True))
-    arm2 = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls2)
+    arm2 = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls2)
     arm2.connect()
     try:
         assert arm2.set_teaching_mode(
@@ -130,7 +130,7 @@ def test_piperx_teaching_mode_software_and_physical_fallback(capsys):
 def test_joint_stream_emits_json_and_closes(monkeypatch):
     monkeypatch.setattr('hardware.backends.piperx.time.time', lambda: 1e12 + 0.01)
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(True, True))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     lines = []
     count = joint_stream.stream_joint_angles(
         arm,
@@ -154,13 +154,13 @@ def test_shm_writer_reader_and_staleness():
 
     shm_name = 'test_piperx_shm_unit'
     now = [100.0]
-    writer = PiperXJointStreamWriter('can0', 'left', name=shm_name)
+    writer = PiperXJointStreamWriter('can4', 'left', name=shm_name)
     try:
         qpos = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.05]
         qvel = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.0]
         writer.write(qpos, qvel, teaching=True, timestamp=now[0])
 
-        reader = PiperXJointStreamReader('can0', 'left', max_age_s=0.2, name=shm_name, clock=lambda: now[0])
+        reader = PiperXJointStreamReader('can4', 'left', max_age_s=0.2, name=shm_name, clock=lambda: now[0])
         try:
             snap = reader.read()
             assert snap['qpos'] == pytest.approx(qpos)
@@ -174,7 +174,7 @@ def test_shm_writer_reader_and_staleness():
             reader.close()
     finally:
         writer.close(unlink=True)
-    assert shm_stream_available('can0', 'left', name=shm_name) is False
+    assert shm_stream_available('can4', 'left', name=shm_name) is False
 
 
 def test_record_piperx_reads_from_shm_stream(monkeypatch):
@@ -183,16 +183,16 @@ def test_record_piperx_reads_from_shm_stream(monkeypatch):
 
     monkeypatch.setattr('hardware.backends.piperx.time.time', lambda: 1e12 + 0.01)
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(True, True))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     shm_name = 'test_piperx_stream_to_collector'
 
     # Keep SHM alive after stream_joint_angles by testing writer -> reader -> collect_take
-    writer = PiperXJointStreamWriter('can0', 'left', name=shm_name)
+    writer = PiperXJointStreamWriter('can4', 'left', name=shm_name)
     try:
         arm.connect()
         state = arm.read_state()
         writer.write(state.qpos, state.qvel, teaching=True)
-        reader = PiperXJointStreamReader('can0', 'left', max_age_s=1.0, name=shm_name)
+        reader = PiperXJointStreamReader('can4', 'left', max_age_s=1.0, name=shm_name)
         try:
             samples = []
             saved = collect_take(
@@ -228,7 +228,7 @@ def test_piperx_rollout_failure_commands_zero_once_without_abort(source):
 
     now = [10.0]
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(False,))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls, clock=lambda: now[0])
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls, clock=lambda: now[0])
     hardware = HardwareRuntime({'left': arm})
     hardware.connect()
     # Exercise watchdog expiry deterministically, without its background thread racing.
@@ -273,7 +273,7 @@ def test_piperx_zero_failure_preserves_original_error_without_abort(capsys):
 
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(False,))
     instance.move_to_rest.side_effect = OSError('CAN disconnected')
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     hardware = HardwareRuntime({'left': arm})
     hardware.connect()
     original = CameraTimingError('camera stopped')
@@ -293,7 +293,7 @@ def test_piperx_zero_failure_preserves_original_error_without_abort(capsys):
 
 def test_piperx_zero_can_be_commanded_again_after_new_motion():
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(False,))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     arm.connect()
     try:
         arm.submit_safe_stop(interval_s=.01)
@@ -313,7 +313,7 @@ def test_piperx_intentional_quit_does_not_command_zero():
     from pi_rollout.pi05_rollout import rollout_failure_exit
 
     cls, instance, _ = _fake_adapter_cls(teaching_seq=(False,))
-    arm = PiperXAdapter('left', 'PiperX', 'can0', adapter_cls=cls)
+    arm = PiperXAdapter('left', 'PiperX', 'can4', adapter_cls=cls)
     hardware = HardwareRuntime({'left': arm})
     hardware.connect()
     try:

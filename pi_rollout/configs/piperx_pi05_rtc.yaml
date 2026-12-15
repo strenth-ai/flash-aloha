@@ -1,0 +1,18 @@
+# Guided RTC for an ordinary Pi0.5 checkpoint; no trained RTC required.
+# Reserve five future actions: 25 execution + 20 overlap + 5 soft/blend = 50.
+schema_version: 1
+task: piperx_single
+execution:
+  chunk_steps: 25
+  first_chunk_steps: 25
+  async_inference: true
+  overlap_steps: 20
+  inference_timeout_ms: 967
+blending:
+  method: sigmoid
+  steps: 5
+rtc:
+  enabled: true
+  mode: guided
+  guidance_weight: 10.0
+  soft_steps: 5

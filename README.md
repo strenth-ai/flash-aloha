@@ -22,7 +22,7 @@ The setup synchronizes `uv.lock` and installs the host's matching PyKDL extensio
 On this Ubuntu 24.04 system, the native dependency is `python3-pykdl` plus
 `liborocos-kdl1.5`. See [shared environment details](docs/shared_environment.md).
 
-The [PiperX task](src/config/tasks/piperx_single.yaml) selects `can0`,
+The [PiperX task](src/config/tasks/piperx_single.yaml) selects `can4`,
 `video_overhead` and `video_left`, 60 Hz actions, and `data/piperx_single`.
 Match it and [the camera configuration](src/config/cameras/cam_config.yaml) to
 your physical setup. See [arm bring-up](docs/arm_bringup.md).

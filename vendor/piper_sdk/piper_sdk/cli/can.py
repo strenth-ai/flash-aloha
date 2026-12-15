@@ -44,8 +44,8 @@ def _build_parser():
     activate_parser.add_argument(
         "can_name",
         nargs="?",
-        default="can0",
-        help="Target CAN interface name after activation. Default: can0.",
+        default="can4",
+        help="Target CAN interface name after activation. Default: can4.",
     )
     activate_parser.add_argument(
         "bitrate",

@@ -726,10 +726,10 @@ class ARXBackend:
         self.controller_config.background_send_recv = True
         configure_controller(self.controller_config)
         if ctx.double_arm:
-            interfaces = {"left": ctx.can_interface_left or "can0", "right": ctx.can_interface_right or "can1"}
+            interfaces = {"left": ctx.can_interface_left or "can4", "right": ctx.can_interface_right or "can1"}
         else:
             # In single-arm mode `can_interface_left` is the active arm's interface.
-            interfaces = {ctx.arx_single_arm_side or "left": ctx.can_interface_left or "can0"}
+            interfaces = {ctx.arx_single_arm_side or "left": ctx.can_interface_left or "can4"}
         self.start_position_applied = False
         self.before_home = None  # Collector hook, e.g. stop cameras before a home move.
         self._closed = False

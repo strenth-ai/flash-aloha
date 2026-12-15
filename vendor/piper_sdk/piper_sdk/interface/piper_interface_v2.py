@@ -355,7 +355,7 @@ class C_PiperInterface_V2():
     _lock = threading.Lock()
 
     def __new__(cls,
-                can_name:str="can0",
+                can_name:str="can4",
                 judge_flag=True,
                 can_auto_init=True,
                 # reconnect_after_disconnection:bool = False,
@@ -383,7 +383,7 @@ class C_PiperInterface_V2():
         cls._JOINT_INDEX_LIST = [i for i in range(1, cls._JOINT_NUMS + 1)] + [255]
 
     def __init__(self,
-                can_name:str="can0",
+                can_name:str="can4",
                 judge_flag=True,
                 can_auto_init=True,
                 # reconnect_after_disconnection:bool = False,
@@ -583,7 +583,7 @@ class C_PiperInterface_V2():
         self._tx_local.msg = value
 
     @classmethod
-    def get_instance(cls, can_name="can0", judge_flag=True, can_auto_init=True):
+    def get_instance(cls, can_name="can4", judge_flag=True, can_auto_init=True):
         '''Get a class instance object
 
         Returns:

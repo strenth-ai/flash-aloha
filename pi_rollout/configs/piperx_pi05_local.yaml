@@ -6,9 +6,9 @@ execution:
   first_chunk_steps: 25
   async_inference: True
   overlap_steps: 25
-  inference_timeout_ms: 667
+  inference_timeout_ms: 967
 blending:
   method: sigmoid
-  steps: 5
+  steps: 10
 rtc:
   enabled: false

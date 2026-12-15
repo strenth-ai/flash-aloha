@@ -219,14 +219,14 @@ Enter the password, and if the CAN module is inserted into the computer and dete
 
 ```bash
 Both ethtool and can-utils are installed.
-Interface can0 is connected to USB port 3-1.4:1.0
+Interface can4 is connected to USB port 3-1.4:1.0
 ```
 
 If there are multiple modules, the output will look like this:
 
 ```bash
 Both ethtool and can-utils are installed.
-Interface can0 is connected to USB port 3-1.4:1.0
+Interface can4 is connected to USB port 3-1.4:1.0
 Interface can1 is connected to USB port 3-1.1:1.0
 ```
 
@@ -239,7 +239,7 @@ If the CAN module has already been activated with a different name, for example 
 ```bash
 Both ethtool and can-utils are installed.
 Interface can_piper is connected to USB port 3-1.4:1.0
-Interface can0 is connected to USB port 3-1.1:1.0
+Interface can4 is connected to USB port 3-1.1:1.0
 ```
 
 If no CAN module is detected, only the following will be output:
@@ -269,10 +269,10 @@ The package also installs bash completion for `piper-can`. In a new terminal, ty
 Simply execute:
 
 ```bash
-piper-can activate can0 1000000
+piper-can activate can4 1000000
 ```
 
-Here, `can0` can be replaced with any name, and `1000000` is the baud rate, which cannot be changed.
+Here, `can4` can be replaced with any name, and `1000000` is the baud rate, which cannot be changed.
 
 #### 2.2.2 PC has multiple USB-to-CAN modules connected, but only one module is activated at a time
 
@@ -324,7 +324,7 @@ piper-can find
 
 Record the value of the second CAN module's `USB port`, for example `3-1.1:1.0`
 
-Note: **If not previously activated, the first module will default to "can0," and the second will be "can1." If previously activated, the names will be the ones used before.**
+Note: **If not previously activated, the first module will default to "can4," and the second will be "can1." If previously activated, the names will be the ones used before.**
 
 #### 2.3.2 Predefine USB ports, target interface names, and their bitrates
 
@@ -360,7 +360,7 @@ Run `ifconfig` to check if `can_left` and `can_right` are present.
 
 Start with the simplest way to read the joint angle of the robot arm
 
-Firmware/interface note: examples that use `C_PiperInterface` are for the legacy/default interface. For firmware version `1.8-8` and later, use `C_PiperInterface_V3` instead, for example `piper = C_PiperInterface_V3("can0")`. See [Interface_V3 README](./assets/V3/INTERFACE_V3.MD) for V3-specific behavior.
+Firmware/interface note: examples that use `C_PiperInterface` are for the legacy/default interface. For firmware version `1.8-8` and later, use `C_PiperInterface_V3` instead, for example `piper = C_PiperInterface_V3("can4")`. See [Interface_V3 README](./assets/V3/INTERFACE_V3.MD) for V3-specific behavior.
 
 ```python
 import time
@@ -390,7 +390,7 @@ if __name__ == "__main__":
     #               LogLevel.SILENT
     #   log_to_file(bool -> default False): Whether to enable the log writing function, True to enable, default to disable
     #   log_file_path(str -> default False): Set the path to write the log file, the default is the log folder under the sdk path
-    piper = C_PiperInterface(can_name="can0",
+    piper = C_PiperInterface(can_name="can4",
                                 judge_flag=False,
                                 can_auto_init=True,
                                 dh_is_offset=1,
@@ -426,7 +426,7 @@ import time
 from piper_sdk import *
 
 if __name__ == "__main__":
-    piper = C_PiperInterface("can0")
+    piper = C_PiperInterface("can4")
     piper.ConnectPort()
     time.sleep(0.025) # It takes time to read the firmware feedback frame, otherwise -0x4AF will be fed back
     print(piper.GetPiperFirmwareVersion())
@@ -441,7 +441,7 @@ if __name__ == "__main__":
 - The `C_PiperInterface` class can accept the activated CAN interface name during instantiation, which can be obtained from `ifconfig`.
 - Use `C_PiperInterface_V3` for firmware version `1.8-8` and later. If an example uses `C_PiperInterface`, replace it with `C_PiperInterface_V3` when running on V3 firmware/protocol.
 - If a message is not sent with the feedback `SendCanMessage(SEND_MESSAGE_FAILED (100017))` the CAN module might not be successfully connected. Check the connection and power cycle the robot arm before retrying.
-- The SDK's interface will check if the built-in CAN module is activated after creating the instance. For other CAN devices, set the second parameter to False, for example: `piper = C_PiperInterface_V2("can0", False)`.
+- The SDK's interface will check if the built-in CAN module is activated after creating the instance. For other CAN devices, set the second parameter to False, for example: `piper = C_PiperInterface_V2("can4", False)`.
 - **The MIT protocol for controlling individual joints is an advanced feature; misuse of this protocol can damage the robot arm!**
 
 ## Contact Us

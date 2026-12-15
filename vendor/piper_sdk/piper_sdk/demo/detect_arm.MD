@@ -46,5 +46,5 @@ echo $PIPER_SDK_PATH
 注意`PIPER_SDK_PATH`是由上述指令获取
 
 ```bash
-python3 $PIPER_SDK_PATH/piper_sdk/demo/detect_arm.py --can_port can0 --hz 10 --req_flag 1
+python3 $PIPER_SDK_PATH/piper_sdk/demo/detect_arm.py --can_port can4 --hz 10 --req_flag 1
 ```

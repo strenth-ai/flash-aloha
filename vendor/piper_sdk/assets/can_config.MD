@@ -32,7 +32,7 @@ First, set up the shell script parameters properly.
 Simply execute:
 
 ```bash
-piper-can activate can0 1000000
+piper-can activate can4 1000000
 ```
 
 ##### PC with multiple USB-to-CAN modules inserted
@@ -44,12 +44,12 @@ Unplug all CAN modules.
 Insert only the CAN module connected to the robotic arm into the PC, then execute:
 
 ```shell
-sudo ethtool -i can0 | grep bus
+sudo ethtool -i can4 | grep bus
 ```
 
 Record the `bus-info` value, e.g., `1-2:1.0`.
 
-**Note:** Usually, the first inserted CAN module defaults to `can0`. If no CAN device is found, use `piper-can find` to check the corresponding CAN name for the USB address.
+**Note:** Usually, the first inserted CAN module defaults to `can4`. If no CAN device is found, use `piper-can find` to check the corresponding CAN name for the USB address.
 
 Assuming the recorded `bus-info` value is `1-2:1.0`, execute the following command to check if the CAN device is successfully activated:
 
@@ -72,7 +72,7 @@ In `can_config.sh`, the `EXPECTED_CAN_COUNT` parameter represents the number of 
 First, insert one CAN module into the PC and execute:
 
 ```shell
-sudo ethtool -i can0 | grep bus
+sudo ethtool -i can4 | grep bus
 ```
 
 Record the `bus-info` value, e.g., `1-2:1.0`.
@@ -83,7 +83,7 @@ Next, insert another CAN module (ensure it is plugged into a different USB port 
 sudo ethtool -i can1 | grep bus
 ```
 
-**Note:** Typically, the first inserted CAN module will be `can0`, and the second will be `can1`. If no CAN device is found, use `piper-can find` to check the corresponding CAN name for the USB address.
+**Note:** Typically, the first inserted CAN module will be `can4`, and the second will be `can1`. If no CAN device is found, use `piper-can find` to check the corresponding CAN name for the USB address.
 
 Assume the recorded `bus-info` values are `1-2:1.0` and `1-4:1.0`.
 

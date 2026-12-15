@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # The default CAN name can be set by the user via command-line parameters.
-DEFAULT_CAN_NAME="${1:-can0}"
+DEFAULT_CAN_NAME="${1:-can4}"
 
 # The default bitrate for a single CAN module can be set by the user via command-line parameters.
 DEFAULT_BITRATE="${2:-1000000}"
@@ -47,7 +47,7 @@ if [ "$CURRENT_CAN_COUNT" -ne "1" ]; then
         done
         printf '%s\n' " Error: The number of CAN modules detected by the system ($CURRENT_CAN_COUNT) does not match the expected number (1). "
         printf '%s\n' " Please add the USB hardware address parameter, such as: "
-        printf '%s\n' " piper-can activate can0 1000000 --usb-port 1-2:1.0"
+        printf '%s\n' " piper-can activate can4 1000000 --usb-port 1-2:1.0"
         echo "-------------------ERROR-----------------------"
         exit 1
     fi

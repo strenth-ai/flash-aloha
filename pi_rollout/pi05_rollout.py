@@ -153,6 +153,7 @@ class SmoothedPolicySession:
 
         self.runtime = runtime
         self.args = runtime.args
+        self.debug = getattr(self.args, "_debug_recorder", None)
         self.blending_method = blending_method
         self.mixing_steps = int(mixing_steps)
         self.temporal_agg = bool(temporal_agg)
@@ -215,6 +216,18 @@ class SmoothedPolicySession:
         self.prev_action = None
         self.prev_prev_action = None
         self.waiting_for_chunk = False
+        if self.debug is not None:
+            self.debug.reset(self.generation)
+
+    def _log_prediction(self, chunk, *, query_index, play_start, play_end, label,
+                        query_qpos=None, observed_at_step=None):
+        if self.debug is None:
+            log_gripper_prediction(chunk, query_index=query_index, play_start=play_start,
+                                   play_end=play_end, label=label)
+        else:
+            self.debug.prediction(chunk, generation=self.generation, query_index=query_index,
+                                  step=self.step, play_start=play_start, play_end=play_end,
+                                  query_qpos=query_qpos, observed_at_step=observed_at_step)
 
     def close(self) -> None:
         if self.worker:
@@ -274,8 +287,9 @@ class SmoothedPolicySession:
                 query_index=self.queries,
                 rtc_metadata={},
             )
-            log_gripper_prediction(
-                actions, query_index=self.queries, play_start=0, play_end=1, label="predicted"
+            self._log_prediction(
+                actions, query_index=self.queries, play_start=0, play_end=1, label="predicted",
+                query_qpos=qpos, observed_at_step=self.step,
             )
             self.queries += 1
             self.aggregator.add_chunk(self.step, actions)
@@ -291,12 +305,14 @@ class SmoothedPolicySession:
             )
             if self.actions is None and self.pending is not None:
                 raw_chunk = np.asarray(self.pending["action_chunk"])
-                log_gripper_prediction(
+                self._log_prediction(
                     raw_chunk,
                     query_index=int(self.pending["query_index"]),
                     play_start=0,
                     play_end=self.args.query_frequency,
                     label="predicted",
+                    query_qpos=self.pending.get("query_qpos"),
+                    observed_at_step=self.pending.get("submit_rollout_index"),
                 )
                 self.full_actions = raw_chunk.copy()
                 self.actions, self.chunk_start = policy_chunks.merge_sync_openpi_chunk(
@@ -330,12 +346,14 @@ class SmoothedPolicySession:
                     log_prefix="[Pi0.5]",
                 )
                 if merged_update_step != prev_update_step:
-                    log_gripper_prediction(
+                    self._log_prediction(
                         raw_new,
                         query_index=query_index,
                         play_start=self.args.async_prefetch_steps,
                         play_end=self.args.async_prefetch_steps + self.args.query_frequency,
                         label="predicted",
+                        query_qpos=self.pending.get("query_qpos"),
+                        observed_at_step=self.pending.get("submit_rollout_index"),
                     )
                     rtc_boundary = policy_chunks.rtc_prefix_length(self.pending.get("rtc_metadata"))
                     elapsed = self.step - prev_update_step
@@ -347,6 +365,10 @@ class SmoothedPolicySession:
                     )
                     # Chunk steps now start after the skipped prefix, including for blending/RTC.
                     self.full_actions = raw_new[:, self.args.async_prefetch_steps:].copy()
+                    if self.args.rtc:
+                        # Future conditioning must follow commands after blending,
+                        # including when a new query starts before the fade ends.
+                        self.full_actions[:, :merged_actions.shape[1]] = merged_actions
                 self.pending = pending_after
                 self.actions = merged_actions
                 self.chunk_start = merged_start
@@ -394,12 +416,13 @@ class SmoothedPolicySession:
                     query_index=self.queries,
                     rtc_metadata=rtc,
                 )
-                log_gripper_prediction(
+                self._log_prediction(
                     actions,
                     query_index=self.queries,
                     play_start=0,
                     play_end=self.args.query_frequency,
                     label="predicted",
+                    query_qpos=qpos, observed_at_step=self.step,
                 )
                 merged, next_start = policy_chunks.merge_sync_openpi_chunk(
                     new_action_chunk=actions,
@@ -413,6 +436,8 @@ class SmoothedPolicySession:
                         rtc_boundary=policy_chunks.rtc_prefix_length(rtc),
                     )
                 self.full_actions = np.asarray(actions).copy()
+                if self.args.rtc:
+                    self.full_actions[:, :merged.shape[1]] = merged
                 self.actions, self.chunk_start = merged, next_start
                 self.update_step, self.chunk_step = self.step, 0
             self.queries += 1
@@ -551,14 +576,22 @@ def load_pi05_args(config_path: str | Path, cli_args: argparse.Namespace) -> arg
         checkpoint_fps=getattr(cli_args, "checkpoint_fps", None),
         device=getattr(cli_args, "device", "cuda"),
         start_position_path=cli_args.start_position_path,
+        debug=bool(getattr(cli_args, "debug", False)),
+        debug_file=getattr(cli_args, "debug_file", "/tmp/pi05-rollout-debug.json"),
     )
+
+
+def create_local_runtime(args):
+    """Select the local backend while sharing capture, controls, and safe exit."""
+    from pi_rollout.local_pi05 import LocalPi05Runtime
+
+    return getattr(args, "_local_runtime_factory", LocalPi05Runtime)(args)
 
 
 def run_dry_run(args: argparse.Namespace) -> None:
     """Exercise smoothed Pi0.5 scheduling against recorded episodes without hardware."""
     if args.local_checkpoint:
-        from pi_rollout.local_pi05 import LocalPi05Runtime
-        runtime = LocalPi05Runtime(args)
+        runtime = create_local_runtime(args)
         client = runtime.client
     else:
         client = WebsocketOpenPIClient(args.remote_host, args.remote_port, args.api_key)
@@ -597,8 +630,9 @@ def run_dry_run(args: argparse.Namespace) -> None:
                     warm_images, warm_qpos = session._policy_inputs(warm)
                     warm_prompt = str(row_metadata(data, 0).get("openpi_prompt", args.prompt))
                     for index in range(args.live_startup_warmup_steps):
-                        runtime.query(client, warm_images, warm_qpos, warm_prompt,
-                                      query_index=index, rtc_metadata={})
+                        getattr(runtime, "warmup_query", runtime.query)(
+                            client, warm_images, warm_qpos, warm_prompt,
+                            query_index=index, rtc_metadata={})
                     session.reset()
                 for row in range(min(len(rows), args.async_dry_run_steps)):
                     def observe():
@@ -614,6 +648,9 @@ def run_dry_run(args: argparse.Namespace) -> None:
                     if action is not None:
                         if not np.isfinite(action).all():
                             raise ValueError("Dry-run action is non-finite")
+                        if session.debug is not None:
+                            session.debug.target(action.reshape(-1), generation=session.generation,
+                                                 step=session.step, kind="dry_run_no_hardware")
                         session.committed(action)
                     if args.async_inference:
                         time.sleep(1.0 / args.fps)
@@ -664,11 +701,12 @@ def rollout_controls():
 
 def run_persistent(args: argparse.Namespace) -> None:
     """Keep local model weights resident while live runs are stopped or retried."""
-    from pi_rollout.local_pi05 import LocalPi05Runtime
-
-    policy = LocalPi05Runtime(args)
+    policy = create_local_runtime(args)
     with rollout_controls() as inputs:
         while True:
+            debug = getattr(args, "_debug_recorder", None)
+            if debug is not None:
+                debug.set_phase("idle_menu")
             print("[Pi0.5] Policy loaded. r: new run, q/x: unload and quit")
             try:
                 key = inputs.get()
@@ -683,7 +721,9 @@ def run_persistent(args: argparse.Namespace) -> None:
                     return
             except KeyboardInterrupt:
                 print("[Pi0.5] Run interrupted; policy remains loaded")
-            except Exception:
+            except Exception as exc:
+                if debug is not None:
+                    debug.record_error("run_failed", exc)
                 traceback.print_exc()
                 print("[Pi0.5] Run failed; policy remains loaded. Fix the issue, then press r.")
             # Keys typed during cleanup must not start another run.
@@ -753,10 +793,8 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
 
     with ExitStack() as cleanup:
         if args.local_checkpoint:
-            from pi_rollout.local_pi05 import LocalPi05Runtime
-
             if policy is None:
-                policy = LocalPi05Runtime(args)
+                policy = create_local_runtime(args)
             client = policy.client
             if args.async_inference and args.live_startup_warmup_steps < 2:
                 raise ValueError("Local async rollout needs at least two warm-up queries")
@@ -766,6 +804,13 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
             policy = PolicyRuntime(args, client)
         robot = args._yaml_task.as_dict()["robot"]
         hardware = HardwareRuntime(build_arms(robot))
+        debug = getattr(args, "_debug_recorder", None)
+        if debug is not None:
+            if robot["type"] != "piperx":
+                raise ValueError("Live --debug SDK/feedback capture currently requires the PiperX backend")
+            debug.begin_run()
+            for arm in hardware.arms.values():
+                arm.set_debug_recorder(debug)
         hardware.require_policy(
             policy.hardware_metadata if args.local_checkpoint else client.server_metadata
         )
@@ -816,6 +861,18 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
         dt = hardware.interval_s
         dual = len(hardware.arms) == 2
 
+        def submit(target, kind):
+            if debug is None:
+                arms.submit(target)
+            else:
+                if kind.endswith("hold"):
+                    debug.set_phase(kind)
+                else:
+                    debug.target(np.asarray(target).reshape(-1), generation=session.generation,
+                                 step=session.step, kind=kind)
+                with debug.command_scope(generation=session.generation, step=session.step, kind=kind):
+                    arms.submit(target)
+
         def capture():
             return hardware.capture(policy.cameras, include_images=True)
 
@@ -854,7 +911,7 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
                             )
 
                 warm_up(
-                    lambda index: policy.query(
+                    lambda index: getattr(policy, "warmup_query", policy.query)(
                         client, warm_images, warm_qpos, args.prompt,
                         query_index=index, rtc_metadata=policy.rtc_metadata(),
                     )[1],
@@ -935,7 +992,7 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
                         elif recorder:
                             (recorder.pause if paused else recorder.resume)(2)
                     if paused:
-                        arms.submit(hold)
+                        submit(hold, "paused_hold")
                     else:
                         latest_obs = None
 
@@ -950,16 +1007,16 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
                         else:
                             action = session.tick(observe, args.prompt)
                         if action is None:
-                            arms.submit(hold)
+                            submit(hold, "inference_hold")
                         else:
                             if latest_obs is None:
                                 latest_obs = capture()
                             for interp_step in session.build_gap_steps(action, latest_obs.qpos):
                                 step_begin = timing_now()
-                                arms.submit(interp_step[0])
+                                submit(interp_step[0], "gap_interpolation")
                                 wait_until_loop_deadline(step_begin, dt)
                             target = action[0]
-                            if args.local_checkpoint and session.chunk_step == 0:
+                            if debug is None and args.local_checkpoint and session.chunk_step == 0:
                                 commanded_deg = np.rad2deg(target[:6])
                                 measured_deg = np.rad2deg(np.asarray(latest_obs.qpos).reshape(-1)[:6])
                                 cmd_text = " ".join(f"{value:+.2f}" for value in commanded_deg)
@@ -969,12 +1026,13 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
                                     f"[Pi0.5] joints step={session.step} cmd_deg=[{cmd_text}] "
                                     f"measured_deg=[{measured_text}] max_error_deg={error_deg:.3f}"
                                 )
-                            measured_gripper = float(np.asarray(latest_obs.qpos).reshape(-1)[6])
-                            print(
-                                f"[Pi0.5] gripper step={session.step} "
-                                f"cmd={float(target[6]):+.4f} measured={measured_gripper:+.4f}"
-                            )
-                            arms.submit(target)
+                            if debug is None:
+                                measured_gripper = float(np.asarray(latest_obs.qpos).reshape(-1)[6])
+                                print(
+                                    f"[Pi0.5] gripper step={session.step} "
+                                    f"cmd={float(target[6]):+.4f} measured={measured_gripper:+.4f}"
+                                )
+                            submit(target, "temporal_aggregation" if session.temporal_agg else "policy")
                             if args.local_checkpoint:
                                 hold = np.asarray(target).copy()
                             if recorder:
@@ -1000,7 +1058,7 @@ def run_live(args: argparse.Namespace, *, policy=None, inputs: Queue[str] | None
                     return key
 
 
-def main() -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config",
@@ -1011,6 +1069,8 @@ def main() -> int:
     parser.add_argument("--remote-port", type=int, default=None)
     parser.add_argument("--local-checkpoint", default=None, help="Load a LeRobot Pi0.5 checkpoint in this process")
     parser.add_argument("--persistent", action="store_true", help="Keep a local policy loaded between live runs and recoverable errors")
+    parser.add_argument("--debug", action="store_true", help="Overwrite a latest-only action-chain JSON snapshot")
+    parser.add_argument("--debug-file", default="/tmp/pi05-rollout-debug.json", help="Latest snapshot path for --debug")
     parser.add_argument("--checkpoint-fps", type=float, default=None, help="Assert the checkpoint training action rate; does not set rollout FPS")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--api-key", default=None)
@@ -1035,6 +1095,11 @@ def main() -> int:
     parser.add_argument("--dry-run-episodes", type=int, default=1)
     parser.add_argument("--dry-run-steps", type=int, default=50)
     parser.add_argument("--dry-run-dataset-dir", default=None)
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
     cli_args = parser.parse_args()
     if cli_args.persistent and (not cli_args.local_checkpoint or cli_args.dry_run):
         parser.error("--persistent requires --local-checkpoint and live mode")
@@ -1043,12 +1108,29 @@ def main() -> int:
         "piperx_pi05_local.yaml" if cli_args.local_checkpoint else "piperx_pi05_remote.yaml"
     )
     args = load_pi05_args(config_path, cli_args)
-    if cli_args.dry_run:
-        run_dry_run(args)
-    elif cli_args.persistent:
-        run_persistent(args)
-    else:
-        run_live(args)
+    return execute_rollout(args, dry_run=cli_args.dry_run)
+
+
+def execute_rollout(args, *, dry_run=False) -> int:
+    """Run a configured backend with the common debug and cleanup lifecycle."""
+    with ExitStack() as cleanup:
+        if args.debug:
+            from pi_rollout.debug_snapshot import DebugRecorder
+
+            args._debug_recorder = DebugRecorder(args.debug_file)
+            cleanup.callback(args._debug_recorder.close)
+            print(f"[Pi0.5 Debug] Latest snapshot: {args._debug_recorder.path}", flush=True)
+        try:
+            if dry_run:
+                run_dry_run(args)
+            elif args.persistent:
+                run_persistent(args)
+            else:
+                run_live(args)
+        except Exception as exc:
+            if args.debug:
+                args._debug_recorder.record_error("rollout_failed", exc)
+            raise
     return 0
 
 

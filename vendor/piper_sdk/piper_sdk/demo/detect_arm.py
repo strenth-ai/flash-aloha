@@ -1,6 +1,6 @@
 # terminal_monitor.py
-# python3 piper_sdk/demo/detect_arm.py --can_port can0 --hz 10 --req_flag 0
-# python3 piper_sdk/demo/detect_arm.py --can_port can0 --hz 10 --req_flag 1
+# python3 piper_sdk/demo/detect_arm.py --can_port can4 --hz 10 --req_flag 0
+# python3 piper_sdk/demo/detect_arm.py --can_port can4 --hz 10 --req_flag 1
 import time
 import argparse
 from enum import Enum, auto
@@ -16,7 +16,7 @@ except ImportError:
     import msvcrt
 
 parser = argparse.ArgumentParser(description="Piper Terminal Table Monitor")
-parser.add_argument("--can_port", type=str, default="can0", help="CAN port name")
+parser.add_argument("--can_port", type=str, default="can4", help="CAN port name")
 parser.add_argument("--hz", type=float, default=10, help="Refresh rate (Hz), range: 0.5 ~ 200")
 parser.add_argument("--req_flag", type=int, default=1, help=", 0 or 1")
 args = parser.parse_args()

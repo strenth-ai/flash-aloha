@@ -54,12 +54,12 @@ When the same V3 CAN interface was constructed more than once, the V2 base const
 This can happen in one process when multiple modules independently request the same CAN interface:
 
 ```python
-piper1 = C_PiperInterface_V3("can0")
+piper1 = C_PiperInterface_V3("can4")
 piper1.ConnectPort()
 
 # Later, another module, service, monitor, or reconnect path does this:
 # 之后，另一个模块、服务、监控逻辑或重连路径又执行：
-piper2 = C_PiperInterface_V3("can0")
+piper2 = C_PiperInterface_V3("can4")
 ```
 
 由于该类按 `can_name` 做单例，`piper1 is piper2` 为 true。第二次构造理论上应该是 no-op，但修复前会重置共享对象上的 V3 运行时状态。

@@ -81,7 +81,7 @@ class C_STD_CAN():
             return f"{self.name}: {self.value}"
     
     def __init__(self, 
-                 channel_name:str="can0", 
+                 channel_name:str="can4", 
                  bustype="socketcan", 
                  expected_bitrate:int=1000000,
                  judge_flag:bool=True, 
@@ -349,7 +349,7 @@ class C_STD_CAN():
 
 ## 示例代码
 # if __name__ == "__main__":
-#     can_name = "can0"
+#     can_name = "can4"
 #     try:
 #         can_obj = C_STD_CAN(channel_name=can_name)
 #         print("CAN bus initialized successfully.")
@@ -365,7 +365,7 @@ class C_STD_CAN():
 #         print(f"An unexpected error occurred: {e}")
 
 # if __name__ == "__main__":
-#     can_name = "vcan0"
+#     can_name = "vcan4"
 #     bus = C_STD_CAN(can_name, "socketcan", 1000000,False, True)
 #     while True:
 #         start_time = time.time()

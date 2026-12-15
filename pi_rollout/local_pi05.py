@@ -107,6 +107,7 @@ class LocalPi05Runtime:
             if config.type != "pi05":
                 raise ValueError("Checkpoint did not load as Pi0.5")
             config.device = args.device
+            self.configure_policy(config)
             if str(config.device).startswith("cuda") and not torch.cuda.is_available():
                 raise RuntimeError("CUDA is unavailable in this Python environment")
             policy = PI05Policy.from_pretrained(checkpoint, config=config, local_files_only=True)
@@ -118,6 +119,18 @@ class LocalPi05Runtime:
         self.preprocessor = preprocessor
         self.postprocessor = postprocessor
         self._model_lock = threading.Lock()
+
+    def configure_policy(self, config):
+        """Allow a separate rollout backend to configure the model before loading."""
+
+    def predict_batch(self, batch, rtc_metadata):
+        import torch
+
+        if rtc_metadata:
+            raise ValueError("Trained RTC metadata is unsupported by this checkpoint")
+        with torch.inference_mode():
+            prepared = self.preprocessor(batch)
+            return self.postprocessor(self.policy.predict_action_chunk(prepared))
 
     def reset(self):
         with self._model_lock:
@@ -142,8 +155,6 @@ class LocalPi05Runtime:
         velocity = np.asarray(images["observation.velocity"], dtype=np.float32)
         if position.shape != (7,) or velocity.shape != (7,) or not np.isfinite(position).all() or not np.isfinite(velocity).all():
             raise ValueError("Captured PiperX state/velocity must be finite 7D vectors")
-        if rtc_metadata:
-            raise ValueError("Trained RTC metadata is unsupported by this checkpoint")
         batch = {
             "observation.state": torch.from_numpy(position.copy()).unsqueeze(0),
             "observation.velocity": torch.from_numpy(velocity.copy()).unsqueeze(0),
@@ -155,10 +166,8 @@ class LocalPi05Runtime:
             if frame.shape != (480, 640, 3) or frame.dtype != np.uint8:
                 raise ValueError(f"{name} must be a native 480x640 BGR uint8 frame")
             batch[f"observation.images.{name}"] = torch.from_numpy(lerobot_pi05_native_chw(frame)).unsqueeze(0)
-        with self._model_lock, torch.inference_mode():
-            prepared = self.preprocessor(batch)
-            predicted = self.policy.predict_action_chunk(prepared)
-            actions = self.postprocessor(predicted)
+        with self._model_lock:
+            actions = self.predict_batch(batch, rtc_metadata)
         if not isinstance(actions, torch.Tensor) or tuple(actions.shape) != (1, self.horizon, 7) or not torch.isfinite(actions).all():
             raise ValueError("Pi0.5 postprocessor did not return a finite 50x7 action chunk")
         result = actions.detach().to(device="cpu", dtype=torch.float32).numpy()

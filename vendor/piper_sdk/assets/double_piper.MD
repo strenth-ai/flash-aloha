@@ -15,13 +15,13 @@
     ```python
     # Set the robot arm as the master arm
     from piper_sdk import *
-    C_PiperInterface(can_name='can0', judge_flag=True).MasterSlaveConfig(0xFA, 0, 0, 0)
+    C_PiperInterface(can_name='can4', judge_flag=True).MasterSlaveConfig(0xFA, 0, 0, 0)
     ```
 
     ```python
     # Set the robot arm as a slave arm
     from piper_sdk import *
-    C_PiperInterface(can_name='can0', judge_flag=True).MasterSlaveConfig(0xFC, 0, 0, 0)
+    C_PiperInterface(can_name='can4', judge_flag=True).MasterSlaveConfig(0xFC, 0, 0, 0)
     ```
 
 2. Connect the two robotic arms to a CAN module, and connect the CANs of the master and slave arms.

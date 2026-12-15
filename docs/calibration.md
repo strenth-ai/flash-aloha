@@ -24,7 +24,7 @@ Do the camera steps in this order:
 | Checkerboard | Wrist and overhead extrinsics | **10 × 7 inner corners** (11 × 8 squares), square side **20 mm**. One A4 sheet, landscape |
 | Both RealSense cameras connected | All camera steps | Serials already in `cam_config.yaml` |
 | Flat, rigid backing | Both boards | Tape each print to a stiff panel so it cannot bend |
-| Left arm, motor power on | Extrinsics | SocketCAN `can0` (PiperX) |
+| Left arm, motor power on | Extrinsics | SocketCAN `can4` (PiperX) |
 | A display | Every step that opens a window | Click the OpenCV window before pressing keys |
 
 Print each board at 100% scale on one A4 sheet in landscape. Do not fit to page.
@@ -77,7 +77,7 @@ for every view. The PiperX backend enters teaching mode for hand-guided capture.
 .venv/bin/python scripts/setup/calibrate_masking.py wrist-camera --arm left --backend piperx --masking-config calibration/masking/piperx/masking.yaml
 ```
 
-That opens the arm through `can0` (use `--can-interface` if on another CAN port).
+That opens the arm through `can4` (use `--can-interface` if on another CAN port).
 
 Guide the arm by hand so the wrist camera sees the full checkerboard. Click the
 `Masking calibration` window:

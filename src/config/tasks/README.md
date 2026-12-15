@@ -8,8 +8,8 @@ Two examples are included:
 
 | File | Setup |
 | --- | --- |
-| [`single_arm.yaml`](single_arm.yaml) | One ARX arm (left, `can0`), two cameras, 60 Hz |
-| [`bimanual.yaml`](bimanual.yaml) | Two ARX arms (`can0`, `can1`), three cameras, 60 Hz |
+| [`single_arm.yaml`](single_arm.yaml) | One ARX arm (left, `can4`), two cameras, 60 Hz |
+| [`bimanual.yaml`](bimanual.yaml) | Two ARX arms (`can4`, `can1`), three cameras, 60 Hz |
 
 A task has one or two arms: copy the arm block you need. Tasks are
 selected by name (the file's stem) or by path (`--task-config`). To keep your own task

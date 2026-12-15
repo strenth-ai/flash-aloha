@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 import math
 from pathlib import Path
 import sys
@@ -36,7 +37,12 @@ class PiperXAdapter(ManagedArm):
         self._teaching = False
         self._stream_started = False
         self._zero_commanded = False
+        self._debug_recorder = None
         super().__init__(ArmDescription(role, model, 'piperx', 7, 200.0), **options)
+
+    def set_debug_recorder(self, recorder):
+        """Attach before connect; only --debug observes SDK traffic/feedback."""
+        self._debug_recorder = recorder
 
     def _connect(self):
         adapter_cls = self._adapter_cls or _load_piper_adapter()
@@ -58,6 +64,9 @@ class PiperXAdapter(ManagedArm):
         self._teaching = bool(self._adapter.teaching())
         self._stream_started = False
         self._zero_commanded = False
+
+        if self._debug_recorder is not None:
+            self._debug_recorder.attach_sdk(self._adapter.robot.arm, self._description.role)
 
     def set_teaching_mode(self, enabled: bool = True, *, timeout: float = 15.0,
                           soft_timeout_s: float = 1.0, prompt: bool = True,
@@ -143,27 +152,43 @@ class PiperXAdapter(ManagedArm):
         host_time = self._clock() - age
         qpos = np.array([*joints, gripper], dtype=float)
         qvel = self._read_joint_velocities()
+        if self._debug_recorder is not None:
+            sdk = self._adapter.robot.arm
+            try:
+                self._debug_recorder.feedback(self._description.role, qpos, qvel, joint_msg,
+                                              sdk.GetArmGripperMsgs(), sdk.GetArmStatus(),
+                                              sdk.GetArmLowSpdInfoMsgs())
+            except Exception as exc:
+                self._debug_recorder.record_error('feedback_capture', exc)
         return ArmState(qpos, qvel, np.full(7, age), np.full(7, host_time))
 
     def _submit_target(self, target, *, interval_s):
-        self._zero_commanded = False
-        if self._teaching:
-            self.set_teaching_mode(False)
-        if not self._stream_started:
-            self._adapter.start_joint_stream(speed=100)
-            self._stream_started = True
-        self._adapter.stream_joints(tuple(float(v) for v in target[:6]))
-        self._adapter.control_gripper(float(target[6]))
+        debug = self._debug_recorder
+        with (debug.capture_command(self._description.role, target) if debug else nullcontext()):
+            self._zero_commanded = False
+            if self._teaching:
+                self.set_teaching_mode(False)
+            if not self._stream_started:
+                self._adapter.start_joint_stream(speed=100)
+                self._stream_started = True
+            self._adapter.stream_joints(tuple(float(v) for v in target[:6]))
+            self._adapter.control_gripper(float(target[6]))
 
     def _submit_safe_stop(self, *, interval_s):
         """Command zero once; watchdog/exit refreshes must not restart the move."""
         if self._adapter is not None and not self._teaching and not self._zero_commanded:
             self._stream_started = False
-            self._adapter.move_to_rest()
+            debug = self._debug_recorder
+            with (debug.capture_command(self._description.role, np.zeros(7), kind='safe_stop_zero')
+                  if debug else nullcontext()):
+                self._adapter.move_to_rest()
             self._zero_commanded = True
 
     def _home(self):
-        self._adapter.move_to_rest()
+        debug = self._debug_recorder
+        with (debug.capture_command(self._description.role, np.zeros(7), kind='home_zero')
+              if debug else nullcontext()):
+            self._adapter.move_to_rest()
         self._zero_commanded = True
         self._teaching = False
         self._stream_started = False
@@ -171,6 +196,8 @@ class PiperXAdapter(ManagedArm):
     def _close(self):
         if self._adapter is not None:
             adapter, self._adapter = self._adapter, None
+            if self._debug_recorder is not None:
+                self._debug_recorder.detach_sdk(self._description.role)
             self._teaching = False
             self._stream_started = False
             self._zero_commanded = False

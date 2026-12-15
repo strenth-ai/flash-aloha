@@ -6,16 +6,16 @@ Stop arm controllers before reconfiguring CAN. Identify the USB-CAN interface:
 ip -br link
 ```
 
-For the configured `can0` adapter, bring native SocketCAN up at 1 Mbit/s:
+For the configured `can4` adapter, bring native SocketCAN up at 1 Mbit/s:
 
 ```bash
-sudo ip link set can0 down
-sudo ip link set can0 type can bitrate 1000000
-sudo ip link set can0 up
-ip -details -statistics link show can0
+sudo ip link set can4 down
+sudo ip link set can4 type can bitrate 1000000
+sudo ip link set can4 up
+ip -details -statistics link show can4
 ```
 
-`scripts/setup/activate_arm 0` performs the same interface setup for `can0`.
+`scripts/setup/activate_arm 0` performs the same interface setup for `can4`.
 Match the adapter to `robot.arms.left.can_interface` in
 [`piperx_single.yaml`](../src/config/tasks/piperx_single.yaml).
 The backend must be `robot.type: piperx`, with `model: PiperX`.

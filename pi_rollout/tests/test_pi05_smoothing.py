@@ -218,6 +218,7 @@ def test_smoothed_session_async_blending_and_temporal_agg():
 def test_smoothed_session_async_worker_blends_on_handoff():
     cfg_path = REPO_ROOT / "pi_rollout" / "configs" / "piperx_pi05_remote.yaml"
     args = load_pi05_args(cfg_path, _make_cli_args(blending_method="linear", mixing_steps=4, rtc=False))
+    args.async_inference = True  # Exercise the worker independently of the operator's YAML setting.
     args.query_frequency = 10
     args.first_chunk_size = 10
     args.async_prefetch_steps = 5

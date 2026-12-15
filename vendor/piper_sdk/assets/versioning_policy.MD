@@ -256,7 +256,7 @@ SemVer 只明确规定 `0.y.z` 处于开发阶段，并没有像 `X > 0` 一样�
 ```python
 from piper_sdk import C_PiperInterface_V2
 
-piper = C_PiperInterface_V2("can0")
+piper = C_PiperInterface_V2("can4")
 ```
 
 而新协议通过以下方式主动选择：
@@ -264,7 +264,7 @@ piper = C_PiperInterface_V2("can0")
 ```python
 from piper_sdk import C_PiperInterface_V3
 
-piper = C_PiperInterface_V3("can0")
+piper = C_PiperInterface_V3("can4")
 ```
 
 则它属于兼容的新功能：

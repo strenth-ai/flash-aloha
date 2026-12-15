@@ -17,3 +17,4 @@ wandb/
 src/hardware/arx5-sdk/build*/
 src/hardware/arx5-sdk/python/*.so
 src/hardware/arx5-sdk/Testing/
+/eval/
